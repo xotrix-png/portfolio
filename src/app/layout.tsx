@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import {
+  Fraunces,
+  Inter_Tight,
+  JetBrains_Mono,
+  Cormorant_Garamond,
+} from "next/font/google";
+import "./globals.css";
+import { LenisProvider } from "@/components/LenisProvider";
+import { SiteCursor } from "@/components/cursor/SiteCursor";
+
+const fraunces = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  style: ["italic"],
+  weight: "variable",
+  axes: ["SOFT", "opsz"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  subsets: ["latin", "cyrillic"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin", "cyrillic"],
+  style: ["italic"],
+  weight: ["300"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Nikita — Designer & Developer",
+  description:
+    "Independent designer and developer. Brands and websites that refuse to look like a template.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable} ${cormorant.variable}`}
+    >
+      <body>
+        <LenisProvider>{children}</LenisProvider>
+        <SiteCursor />
+      </body>
+    </html>
+  );
+}

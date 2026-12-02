@@ -1,0 +1,845 @@
+.section {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  --lx: 0px;
+  --ly: 0px;
+  --lr: 160px;
+  --photo-lx: 0px;
+  --photo-ly: 0px;
+  --photo-lr: 96px;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+  overflow: hidden;
+  transform-origin: top left;
+  will-change: transform;
+}
+
+.desktop {
+  width: 1920px;
+  height: 1080px;
+  display: none;
+}
+
+.mobile {
+  width: 390px;
+  height: 844px;
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .desktop {
+    display: block;
+  }
+  .mobile {
+    display: none;
+  }
+}
+
+/* Shared type */
+.mono {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.mono b {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.serif {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 30, "opsz" 144;
+}
+
+.ruItalic {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.ox {
+  color: var(--ox);
+}
+
+.a {
+  position: absolute;
+}
+
+.sl b {
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 300;
+  color: var(--ox);
+  font-size: 1.9em;
+  line-height: 0;
+  margin-right: 0.3em;
+  vertical-align: -0.18em;
+}
+
+.rule {
+  position: absolute;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+}
+
+.crop {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  z-index: 9;
+}
+
+.cropTl {
+  border-left: 1px solid var(--ink);
+  border-top: 1px solid var(--ink);
+}
+
+.cropTr {
+  border-right: 1px solid var(--ink);
+  border-top: 1px solid var(--ink);
+}
+
+.cropBl {
+  border-left: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.cropBr {
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+/* Header labels */
+.labelL {
+  left: 64px;
+  top: 80px;
+  z-index: 5;
+}
+
+.labelC {
+  left: 50%;
+  top: 80px;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.labelR {
+  right: 64px;
+  top: 80px;
+  z-index: 5;
+}
+
+/* Fig. 02 */
+.figWrap {
+  left: 64px;
+  top: 140px;
+  width: 260px;
+  height: 325px;
+  z-index: 4;
+  overflow: hidden;
+  background: transparent;
+}
+
+.figStack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.figHalftone,
+.figColorImg {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.figHalftone {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.figColor {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(
+    circle var(--photo-lr) at var(--photo-lx) var(--photo-ly),
+    #000 99%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--photo-lr) at var(--photo-lx) var(--photo-ly),
+    #000 99%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.figWrap[data-active] .figColor {
+  opacity: 1;
+}
+
+.figColorImg {
+  transform: scale(1.1);
+  will-change: transform;
+}
+
+.caption {
+  left: 64px;
+  top: 484px;
+  width: 260px;
+  line-height: 1.6;
+  z-index: 5;
+}
+
+.figNote {
+  left: 64px;
+  top: 560px;
+  width: 260px;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--ink);
+  z-index: 5;
+}
+
+.lineMask {
+  overflow: hidden;
+  display: block;
+}
+
+.lineInner {
+  display: block;
+}
+
+/* Manifesto text — ink develop via --p (0..1) */
+.textBlock {
+  left: 420px;
+  top: 128px;
+  width: 1436px;
+  height: 547px;
+  z-index: 8;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 600;
+  font-size: 94px;
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #121211;
+}
+
+.textLine {
+  display: block;
+  white-space: nowrap;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  margin-right: 0.18em;
+  vertical-align: baseline;
+  --p: 0;
+}
+
+.wordDot {
+  display: inline-block;
+  color: rgba(119, 114, 106, 0.6);
+  -webkit-text-fill-color: rgba(119, 114, 106, 0.6);
+  -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 50%);
+  mask-image: radial-gradient(circle, #000 45%, transparent 50%);
+  -webkit-mask-size: 5px 5px;
+  mask-size: 5px 5px;
+  opacity: calc(1 - var(--p));
+  pointer-events: none;
+  user-select: none;
+}
+
+.wordSolid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #121211;
+  -webkit-text-fill-color: #121211;
+  opacity: var(--p);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.em {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 112px;
+  line-height: 0.75;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  text-transform: none;
+  vertical-align: -0.18em;
+}
+
+.em .wordDot {
+  color: rgba(119, 114, 106, 0.6);
+  -webkit-text-fill-color: rgba(119, 114, 106, 0.6);
+}
+
+.em .wordSolid {
+  color: #7a1f1a;
+  -webkit-text-fill-color: #7a1f1a;
+}
+
+.ser {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 112px;
+  line-height: 0.75;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  text-transform: none;
+  vertical-align: -0.18em;
+}
+
+.ser .wordDot {
+  color: rgba(119, 114, 106, 0.6);
+  -webkit-text-fill-color: rgba(119, 114, 106, 0.6);
+}
+
+.ser .wordSolid {
+  color: #121211;
+  -webkit-text-fill-color: #121211;
+}
+
+.isRu.em,
+.isRu.ser,
+.isRu.mEm,
+.isRu.mSer {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
+.strike {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 52%;
+  height: 3px;
+  background: #7a1f1a;
+  transform: rotate(-2deg) scaleX(var(--p));
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 2;
+  transition: none;
+}
+
+/* Mobile / reduced: solid from the start */
+.section[data-solid="1"] .wordDot {
+  display: none;
+}
+
+.section[data-solid="1"] .wordSolid {
+  position: static;
+  opacity: 1;
+}
+
+.section[data-solid="1"] .strike,
+.section[data-solid="1"] .mStrike {
+  transform: rotate(-2deg) scaleX(1);
+}
+
+/* Items */
+.items {
+  position: absolute;
+  left: 420px;
+  right: 64px;
+  top: 800px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  z-index: 5;
+}
+
+.it {
+  border-top: 1px solid transparent;
+  padding-top: 14px;
+  position: relative;
+  transform-origin: left top;
+}
+
+.itBorder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--line2);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+.it:hover .itBorder {
+  background: var(--ink);
+}
+
+.itRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.itSlash {
+  color: var(--ox);
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.it:hover .itSlash {
+  transform: translateX(4px);
+}
+
+.itTitle {
+  margin-top: 12px;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: var(--it-op, 1);
+  transition: opacity 0.3s ease;
+}
+
+.itTitle em {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 27px;
+  letter-spacing: -0.01em;
+  color: var(--ox);
+  text-transform: none;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+}
+
+.itTitle em.isRu {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
+.itText {
+  margin-top: 8px;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--body-soft);
+  opacity: var(--it-op, 1);
+  transition: opacity 0.3s ease;
+}
+
+.it[data-dim="1"] {
+  --it-op: 0.38;
+}
+
+.it[data-dim="1"]:hover {
+  --it-op: 0.7;
+}
+
+.mItTitle,
+.mItText {
+  opacity: var(--it-op, 1);
+}
+
+.mIt[data-dim="1"] {
+  --it-op: 0.38;
+}
+
+/* Progress + footer */
+.progressTrack {
+  left: 64px;
+  right: 64px;
+  top: 992px;
+  height: 1px;
+  background: var(--line);
+  z-index: 5;
+}
+
+.progressBar {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 3px;
+  width: 100%;
+  background: var(--ox);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.linkWork {
+  left: 64px;
+  top: 1016px;
+  z-index: 6;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.linkArrow {
+  color: var(--ox);
+  margin-left: 0.15em;
+  display: inline-block;
+}
+
+.bottomRight {
+  right: 64px;
+  top: 1024px;
+  z-index: 5;
+}
+
+/* Text lens surface — chrome lives in SiteCursor; this is content only */
+.textBlock[data-active] {
+  /* Punch a hole so original dotted/solid layers don't ghost under the loupe */
+  -webkit-mask-image: radial-gradient(
+    circle var(--lr, 90px) at var(--lx) var(--ly),
+    transparent 99.5%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--lr, 90px) at var(--lx) var(--ly),
+    transparent 99.5%,
+    #000 100%
+  );
+}
+
+.textLensLayer {
+  position: absolute;
+  left: 420px;
+  top: 128px;
+  width: 1436px;
+  height: 547px;
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  overflow: visible;
+  transition: opacity 0.25s ease;
+  /* ONE unscaled circle clips both glass and clone → exact match with the
+     hole in .textBlock and with the 180px ring (no double letters) */
+  -webkit-clip-path: circle(var(--lr, 90px) at var(--lx) var(--ly));
+  clip-path: circle(var(--lr, 90px) at var(--lx) var(--ly));
+}
+
+.textLensLayer[data-active] {
+  opacity: 1;
+}
+
+.textLensGlass {
+  position: absolute;
+  inset: 0;
+  background: #ece8e0;
+}
+
+.textLensClone {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 600;
+  font-size: 94px;
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #121211;
+  transform: scale(1.16);
+  /* no clip here: a clip on a scaled element is scaled too (r≈104px) */
+}
+
+.cloneWord {
+  display: inline-block;
+  margin-right: 0.18em;
+  position: relative;
+  color: #121211;
+  -webkit-text-fill-color: #121211;
+}
+
+.cloneEm {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 112px;
+  line-height: 0.75;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  text-transform: none;
+  vertical-align: -0.18em;
+  color: var(--ox);
+  -webkit-text-fill-color: var(--ox);
+}
+
+.cloneSer {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 112px;
+  line-height: 0.75;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  text-transform: none;
+  vertical-align: -0.18em;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+}
+
+.cloneEm.isRu,
+.cloneSer.isRu {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
+.cloneStrike {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 52%;
+  height: 3px;
+  background: var(--ox);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+/* ========== MOBILE ========== */
+.mLabelL {
+  left: 20px;
+  top: 54px;
+  z-index: 5;
+}
+
+.mLabelR {
+  right: 20px;
+  top: 54px;
+  z-index: 5;
+}
+
+.mTextBlock {
+  left: 20px;
+  top: 112px;
+  width: 350px;
+  height: 330px;
+  z-index: 8;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 600;
+  font-size: 33px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #121211;
+}
+
+.mWord {
+  position: relative;
+  display: inline-block;
+  margin-right: 0.22em;
+  color: #121211;
+  -webkit-text-fill-color: #121211;
+}
+
+.mEm {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 0.75;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  text-transform: none;
+  vertical-align: -0.15em;
+  color: #7a1f1a;
+  -webkit-text-fill-color: #7a1f1a;
+}
+
+.mSer {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 0.75;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  text-transform: none;
+  vertical-align: -0.15em;
+  color: #121211;
+  -webkit-text-fill-color: #121211;
+}
+
+.mStrike {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 52%;
+  height: 2px;
+  background: #7a1f1a;
+  transform: rotate(-2deg) scaleX(1);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mItems {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  z-index: 5;
+}
+
+.mIt {
+  border-top: 1px solid var(--line2);
+  padding: 10px 0 11px;
+  position: relative;
+}
+
+.mItTitle {
+  margin-top: 6px;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.mItTitle em {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--ox);
+  text-transform: none;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+}
+
+.mItTitle em.isRu {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
+.mItText {
+  margin-top: 3px;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--body-soft);
+}
+
+.mProgressTrack {
+  left: 20px;
+  right: 20px;
+  top: 786px;
+  height: 1px;
+  background: var(--line);
+  z-index: 5;
+}
+
+.mLinkWork {
+  left: 20px;
+  top: 804px;
+  z-index: 6;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.mBottomRight {
+  right: 20px;
+  top: 809px;
+  z-index: 5;
+}
+
+.mCloneWord {
+  display: inline-block;
+  margin-right: 0.22em;
+  position: relative;
+  color: #121211;
+  -webkit-text-fill-color: #121211;
+}
+
+.mCloneEm {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 0;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  text-transform: none;
+  color: var(--ox);
+  -webkit-text-fill-color: var(--ox);
+}
+
+.mCloneSer {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 0;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  text-transform: none;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+}
+
+.mCloneEm.isRu,
+.mCloneSer.isRu {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
+.mCloneStrike {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 52%;
+  height: 2px;
+  background: var(--ox);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textLensLayer {
+    display: none !important;
+  }
+}

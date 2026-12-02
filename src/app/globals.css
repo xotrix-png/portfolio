@@ -1,0 +1,121 @@
+:root {
+  --paper: #ece8e0;
+  --ink: #121211;
+  --ox: #7a1f1a;
+  --mute: #77726a;
+  --line: rgba(18, 18, 17, 0.16);
+  --line2: rgba(18, 18, 17, 0.32);
+  --body-soft: #3c3a36;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  overflow-x: clip; /* keep page from sideways scroll; do NOT put this on body — clips fixed SiteCursor */
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  font-family: var(--font-inter-tight), sans-serif;
+  overflow: visible;
+}
+
+/* Paper grain/fibre once for the whole page (no per-section seam) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  mix-blend-mode: multiply;
+}
+
+body::before {
+  opacity: 0.18;
+  background: url("/img/paper-fibre.svg") repeat;
+  background-size: 900px 900px;
+}
+
+body::after {
+  opacity: 0.55;
+  background: url("/img/paper-grain.svg") repeat;
+  background-size: 400px 400px;
+  z-index: 61;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Global custom cursor — never clipped by section overflow */
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  label {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html,
+  body,
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  label {
+    cursor: auto !important;
+  }
+}

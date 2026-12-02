@@ -1,0 +1,211 @@
+.root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.rootVisible {
+  opacity: 1;
+}
+
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--ox);
+  box-shadow: 0 0 0 3px rgba(236, 232, 224, 0.7);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 50%;
+  border: 1px solid rgba(18, 18, 17, 0.4);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  opacity: 1;
+  transition:
+    width 250ms ease,
+    height 250ms ease,
+    margin 250ms ease,
+    opacity 250ms ease;
+}
+
+.ringLink {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+}
+
+/* Over the hero name: ring = the oxblood circle (160px) */
+.ringName {
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-color: rgba(18, 18, 17, 0.35);
+}
+
+.ringLens {
+  opacity: 0;
+}
+
+.lensRing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  border: 1px solid #ece8e0;
+  box-shadow: 0 0 0 1px rgba(18, 18, 17, 0.4);
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 250ms ease;
+}
+
+.lensRing::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(236, 232, 224, 0.45);
+}
+
+/* Hero photo — 256px */
+.lensRingPhoto {
+  width: 256px;
+  height: 256px;
+  margin: -128px 0 0 -128px;
+}
+
+/* Manifesto fig — 192px */
+.lensRingPhotoSm {
+  width: 192px;
+  height: 192px;
+  margin: -96px 0 0 -96px;
+}
+
+.lensRingPhotoSm::after {
+  inset: -12px;
+}
+
+/* Manifesto text — 180px */
+.lensRingText {
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+}
+
+/* Work thumbnail zoom — 160px */
+.lensRingZoom {
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+}
+
+.lensRingZoom::after {
+  inset: -12px;
+}
+
+.lensRingActive {
+  opacity: 1;
+}
+
+.zoomGlass {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ece8e0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition: opacity 250ms ease;
+}
+
+.zoomGlassActive {
+  opacity: 1;
+}
+
+.zoomGlass img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  display: block;
+  pointer-events: none;
+}
+
+.tickV,
+.tickH {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--ox);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  transform: translate3d(0, 0, 0);
+}
+
+.tickV {
+  width: 1px;
+  height: 12px;
+  margin: -6px 0 0 0;
+}
+
+.tickH {
+  width: 12px;
+  height: 1px;
+  margin: 0 0 0 -6px;
+}
+
+.ticksActive {
+  opacity: 1;
+}
+
+.pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: #121211;
+  color: #ece8e0;
+  padding: 6px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 250ms ease;
+}
+
+.pillActive {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .root {
+    display: none !important;
+  }
+}
