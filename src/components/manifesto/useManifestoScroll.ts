@@ -262,7 +262,6 @@ export function useManifestoScroll({
           pin: true,
           pinSpacing: true,
           scrub: 0.6,
-          anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => applyProgress(self.progress),
         });

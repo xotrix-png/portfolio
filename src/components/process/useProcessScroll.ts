@@ -4,7 +4,6 @@ import { useEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import chrome from "@/components/ui/PageChrome.module.css";
-import { getLenis } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -189,7 +188,6 @@ export function useProcessScroll({
           pin: true,
           pinSpacing: true,
           scrub: 0.6,
-          anticipatePin: 1,
           invalidateOnRefresh: true,
           refreshPriority: -1,
         });
@@ -207,11 +205,6 @@ export function useProcessScroll({
     let drag: { x: number; scroll: number; id: number } | null = null;
 
     const scrollTo = (y: number, immediate: boolean) => {
-      const lenis = getLenis();
-      if (lenis) {
-        lenis.scrollTo(y, immediate ? { immediate: true } : { duration: 0.7 });
-        return;
-      }
       window.scrollTo({ top: y, behavior: immediate ? "auto" : "smooth" });
     };
 
@@ -223,7 +216,7 @@ export function useProcessScroll({
       e.preventDefault();
       drag = {
         x: e.clientX,
-        scroll: getLenis()?.scroll ?? window.scrollY,
+        scroll: window.scrollY,
         id: e.pointerId,
       };
       setScrub(pin, 0);

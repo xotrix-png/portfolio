@@ -7,6 +7,34 @@ import styles from "./Artboard.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * One shared, debounced refresh for every Artboard. Never runs while the user
+ * is scrolling: it waits until scrolling has been idle for 200ms.
+ */
+let refreshTimer = 0;
+let lastScroll = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener(
+    "scroll",
+    () => {
+      lastScroll = performance.now();
+    },
+    { passive: true }
+  );
+}
+function scheduleRefresh() {
+  window.clearTimeout(refreshTimer);
+  const tryRefresh = () => {
+    const idle = performance.now() - lastScroll;
+    if (idle < 200) {
+      refreshTimer = window.setTimeout(tryRefresh, 200 - idle);
+      return;
+    }
+    ScrollTrigger.refresh();
+  };
+  refreshTimer = window.setTimeout(tryRefresh, 150);
+}
+
 type ArtboardProps = {
   id?: string;
   as?: "section" | "div";
@@ -31,7 +59,6 @@ export function Artboard({
 }: ArtboardProps) {
   const outerRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const refreshRaf = useRef(0);
 
   const measure = useCallback(() => {
     const outer = outerRef.current;
@@ -47,12 +74,7 @@ export function Artboard({
     frame.style.transform = `scale(${scale})`;
     frame.style.transformOrigin = "top left";
 
-    if (heightChanged) {
-      cancelAnimationFrame(refreshRaf.current);
-      refreshRaf.current = requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
-    }
+    if (heightChanged) scheduleRefresh();
   }, [w, h]);
 
   useLayoutEffect(() => {
@@ -65,7 +87,6 @@ export function Artboard({
     return () => {
       window.removeEventListener("resize", onResize);
       ro.disconnect();
-      cancelAnimationFrame(refreshRaf.current);
     };
   }, [measure]);
 
