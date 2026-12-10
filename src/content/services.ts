@@ -28,6 +28,8 @@ export type ServicesCopy = {
   nextLink: string;
   footerLeft: string;
   footerRight: string;
+  mobileFooterLeft: string;
+  mobileFooterRight: string;
   cursorOpen: string;
   cursorClose: string;
   rows: [ServiceRow, ServiceRow, ServiceRow, ServiceRow];
@@ -53,6 +55,8 @@ export const services: { en: ServicesCopy; ru: ServicesCopy } = {
     footerLeft:
       "No templates · no prices online — every project is quoted individually",
     footerRight: "( 04 — Process ) next ↓",
+    mobileFooterLeft: "Quoted per project",
+    mobileFooterRight: "( 04 — Process ) ↓",
     cursorOpen: "open",
     cursorClose: "close",
     rows: [
@@ -143,6 +147,8 @@ export const services: { en: ServicesCopy; ru: ServicesCopy } = {
     footerLeft:
       "Никаких шаблонов · цен на сайте нет — каждый проект считается индивидуально",
     footerRight: "( 04 — Процесс ) далее ↓",
+    mobileFooterLeft: "Расчёт под проект",
+    mobileFooterRight: "( 04 — Процесс ) ↓",
     cursorOpen: "открыть",
     cursorClose: "закрыть",
     rows: [
