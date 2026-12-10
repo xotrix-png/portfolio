@@ -83,6 +83,7 @@
   transform: translate3d(0, 0, 0);
   opacity: 0;
   will-change: transform, opacity;
+  pointer-events: none;
   transition: opacity 250ms ease;
 }
 
@@ -130,11 +131,27 @@
   inset: -12px;
 }
 
-/* Work-index preview — radius 150 */
+/* Work-index preview — radius 150. Position lives on .previewAnchor; scale is separate so it can ease. */
+.previewAnchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
 .lensRingPreview {
   width: 300px;
   height: 300px;
   margin: -150px 0 0 -150px;
+  transform: scale(1);
+  transform-origin: center;
+  transition:
+    opacity 250ms ease,
+    transform 0.3s ease;
 }
 
 .previewGlass {
@@ -148,9 +165,17 @@
   overflow: hidden;
   background: var(--glass);
   opacity: 0;
-  transform: translate3d(0, 0, 0);
+  pointer-events: none;
+  transform: scale(1);
+  transform-origin: center;
   will-change: transform, opacity;
-  transition: opacity 250ms ease;
+  transition:
+    opacity 250ms ease,
+    transform 0.3s ease;
+}
+
+.previewCollapsed {
+  transform: scale(0.08);
 }
 
 .previewGlassActive {
@@ -168,6 +193,11 @@
   transform: translate(-50%, -50%);
   display: block;
   pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.previewCollapsed img {
+  opacity: 0;
 }
 
 .lensRingActive {
@@ -244,6 +274,7 @@
   border-radius: 20px;
   white-space: nowrap;
   opacity: 0;
+  pointer-events: none;
   transform: translate3d(0, 0, 0);
   transition: opacity 250ms ease;
 }

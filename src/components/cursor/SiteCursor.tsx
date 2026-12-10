@@ -19,6 +19,7 @@ const R_TEXT = 90; // manifesto text lens — 180px
 const R_ZOOM = 80; // work thumbnails — 160px
 const R_NAME = 80; // oxblood circle over the hero name — 160px
 const R_PREVIEW = 150; // work-index preview glass
+const PREVIEW_HALO = 16; // dashed ring sits outside the glass
 const ZOOM = 2;
 const TEXT_PILL = "( read closer ) ×1.16";
 
@@ -35,39 +36,53 @@ function isFinePointer() {
 function hitTest(clientX: number, clientY: number): {
   mode: Mode;
   host: HTMLElement | null;
+  overLinks: boolean;
 } {
   const el = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
-  if (!el) return { mode: "none", host: null };
+  if (!el) return { mode: "none", host: null, overLinks: false };
 
   // Most specific lenses first (zoom lives inside hero photo scope)
   const zoomHost = el.closest("[data-lens='zoom']") as HTMLElement | null;
-  if (zoomHost) return { mode: "zoom", host: zoomHost };
+  if (zoomHost) return { mode: "zoom", host: zoomHost, overLinks: false };
 
   const textHost = el.closest(
     "[data-lens='text'], [data-cursor='text-lens']"
   ) as HTMLElement | null;
-  if (textHost) return { mode: "text", host: textHost };
+  if (textHost) return { mode: "text", host: textHost, overLinks: false };
 
   const photoHost = el.closest("[data-lens='photo']") as HTMLElement | null;
-  if (photoHost) return { mode: "photo", host: photoHost };
+  if (photoHost) return { mode: "photo", host: photoHost, overLinks: false };
 
   const previewHost = el.closest("[data-lens='preview']") as HTMLElement | null;
-  if (previewHost) return { mode: "preview", host: previewHost };
+  if (previewHost) {
+    return {
+      mode: "preview",
+      host: previewHost,
+      overLinks: !!el.closest("[data-preview-links]"),
+    };
+  }
 
   const nameHost = el.closest("[data-lens='name']") as HTMLElement | null;
-  if (nameHost) return { mode: "name", host: nameHost };
+  if (nameHost) return { mode: "name", host: nameHost, overLinks: false };
 
   const labelHost = el.closest("[data-cursor-label]") as HTMLElement | null;
   if (labelHost && labelHost.hasAttribute("data-cursor-label")) {
-    return { mode: "label", host: labelHost };
+    return { mode: "label", host: labelHost, overLinks: false };
   }
 
   const link = el.closest(
     "a, button, [data-cursor='link']"
   ) as HTMLElement | null;
-  if (link) return { mode: "link", host: link };
+  if (link) return { mode: "link", host: link, overLinks: false };
 
-  return { mode: "none", host: null };
+  return { mode: "none", host: null, overLinks: false };
+}
+
+/** Shift the preview glass left so its ring never crosses the LINKS column. */
+function previewShiftX(cursorX: number, linksLeft: number | null): number {
+  if (linksLeft == null) return 0;
+  const overlap = cursorX + R_PREVIEW + PREVIEW_HALO - linksLeft;
+  return overlap > 0 ? -overlap : 0;
 }
 
 /** client → layout px inside a transformed artboard frame / element */
@@ -263,8 +278,10 @@ export function SiteCursor() {
   const zoomRingRef = useRef<HTMLDivElement>(null);
   const zoomGlassRef = useRef<HTMLDivElement>(null);
   const zoomImgRef = useRef<HTMLImageElement>(null);
+  const previewAnchorRef = useRef<HTMLDivElement>(null);
   const previewGlassRef = useRef<HTMLDivElement>(null);
   const previewImgRef = useRef<HTMLImageElement>(null);
+  const previewRingSlotRef = useRef<HTMLDivElement>(null);
   const previewRingRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
   const tickRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -272,8 +289,12 @@ export function SiteCursor() {
   const pointer = useRef({ x: 0, y: 0 });
   const cursor = useRef({ x: 0, y: 0 });
   const lens = useRef({ x: 0, y: 0 });
+  const previewPos = useRef({ x: 0, y: 0 });
   const modeRef = useRef<Mode>("none");
   const hostRef = useRef<HTMLElement | null>(null);
+  const overLinksRef = useRef(false);
+  const linksLeftRef = useRef<number | null>(null);
+  const pillWidthRef = useRef(0);
   const raf = useRef(0);
   const running = useRef(false);
   const visible = useRef(false);
@@ -360,6 +381,11 @@ export function SiteCursor() {
       zoomGlass?.classList.toggle(styles.zoomGlassActive, mode === "zoom");
       previewRing?.classList.toggle(styles.lensRingActive, mode === "preview");
       previewGlass?.classList.toggle(styles.previewGlassActive, mode === "preview");
+      if (mode === "preview") {
+        const collapsed = overLinksRef.current;
+        previewGlass?.classList.toggle(styles.previewCollapsed, collapsed);
+        previewRing?.classList.toggle(styles.previewCollapsed, collapsed);
+      }
 
       const ticksOn = lensMode;
       tickRefs.current.forEach((t, i) => {
@@ -420,16 +446,20 @@ export function SiteCursor() {
       if (zoomRingRef.current) {
         zoomRingRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
       }
-      if (previewRingRef.current) {
-        previewRingRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
+      const px = previewPos.current.x;
+      const py = previewPos.current.y;
+      if (previewAnchorRef.current) {
+        previewAnchorRef.current.style.transform = `translate3d(${px}px, ${py}px, 0)`;
       }
-      if (mode === "preview" && host && previewGlassRef.current && previewImgRef.current) {
+      if (previewRingSlotRef.current) {
+        previewRingSlotRef.current.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+      }
+      if (mode === "preview" && host && previewImgRef.current) {
         const raw = host.getAttribute("data-preview-src");
         if (raw) {
           const src = new URL(raw, window.location.href).href;
           if (previewImgRef.current.src !== src) previewImgRef.current.src = src;
         }
-        previewGlassRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
       }
 
       if (pillRef.current) {
@@ -452,11 +482,11 @@ export function SiteCursor() {
             x = lx + pr * 0.6;
             y = ly + pr * 0.85;
           }
-        } else if (mode === "preview") {
+        } else if (mode === "preview" && !overLinksRef.current) {
           show = true;
           text = host?.getAttribute("data-preview-label") || "";
-          x = lx + R_PREVIEW * 0.55;
-          y = ly + R_PREVIEW * 0.85;
+          x = px + R_PREVIEW * 0.55;
+          y = py + R_PREVIEW * 0.85;
         } else if (mode === "label") {
           show = true;
           oxblood = true;
@@ -466,6 +496,12 @@ export function SiteCursor() {
         }
         if ((pillRef.current.textContent || "").trim() !== text) {
           pillRef.current.textContent = text;
+          pillWidthRef.current = pillRef.current.offsetWidth;
+        }
+        if (mode === "preview" && show && linksLeftRef.current != null) {
+          const limit = linksLeftRef.current - 8;
+          const width = pillWidthRef.current;
+          if (width > 0 && x + width > limit) x = limit - width;
         }
         pillRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         pillRef.current.classList.toggle(styles.pillActive, show);
@@ -522,6 +558,20 @@ export function SiteCursor() {
       lens.current.x += (pointer.current.x - lens.current.x) * lEase;
       lens.current.y += (pointer.current.y - lens.current.y) * lEase;
 
+      const hostNow = hostRef.current;
+      if (mode === "preview" && hostNow) {
+        const col = hostNow.querySelector("[data-preview-links]");
+        linksLeftRef.current = col ? col.getBoundingClientRect().left : null;
+      } else {
+        linksLeftRef.current = null;
+      }
+      let previewAimX = pointer.current.x;
+      if (mode === "preview" && !overLinksRef.current) {
+        previewAimX += previewShiftX(pointer.current.x, linksLeftRef.current);
+      }
+      previewPos.current.x += (previewAimX - previewPos.current.x) * lEase;
+      previewPos.current.y += (pointer.current.y - previewPos.current.y) * lEase;
+
       write();
       raf.current = requestAnimationFrame(tick);
     };
@@ -538,26 +588,37 @@ export function SiteCursor() {
       pointer.current.y = e.clientY;
       setVisible(true);
 
-      const { mode, host } = hitTest(e.clientX, e.clientY);
-      if (mode !== modeRef.current || host !== hostRef.current) {
-        applyMode(mode, host);
+      const hit = hitTest(e.clientX, e.clientY);
+      if (
+        hit.mode !== modeRef.current ||
+        hit.host !== hostRef.current ||
+        hit.overLinks !== overLinksRef.current
+      ) {
+        overLinksRef.current = hit.overLinks;
+        applyMode(hit.mode, hit.host);
       } else {
-        hostRef.current = host;
+        hostRef.current = hit.host;
       }
       ensure();
     };
 
     const onScroll = () => {
       if (!visible.current) return;
-      const { mode, host } = hitTest(pointer.current.x, pointer.current.y);
-      if (mode !== modeRef.current || host !== hostRef.current) {
-        applyMode(mode, host);
+      const hit = hitTest(pointer.current.x, pointer.current.y);
+      if (
+        hit.mode !== modeRef.current ||
+        hit.host !== hostRef.current ||
+        hit.overLinks !== overLinksRef.current
+      ) {
+        overLinksRef.current = hit.overLinks;
+        applyMode(hit.mode, hit.host);
       }
       ensure();
     };
 
     const onLeave = () => {
       setVisible(false);
+      overLinksRef.current = false;
       applyMode("none", null);
       clearLensSurfaces();
     };
@@ -568,6 +629,7 @@ export function SiteCursor() {
     };
     cursor.current = { ...pointer.current };
     lens.current = { ...pointer.current };
+    previewPos.current = { ...pointer.current };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -593,9 +655,11 @@ export function SiteCursor() {
       aria-hidden
       data-site-cursor
     >
-      <div ref={previewGlassRef} className={styles.previewGlass}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={previewImgRef} alt="" />
+      <div ref={previewAnchorRef} className={styles.previewAnchor}>
+        <div ref={previewGlassRef} className={styles.previewGlass}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={previewImgRef} alt="" />
+        </div>
       </div>
       <div ref={zoomGlassRef} className={styles.zoomGlass}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -615,10 +679,12 @@ export function SiteCursor() {
         ref={zoomRingRef}
         className={`${styles.lensRing} ${styles.lensRingZoom}`}
       />
-      <div
-        ref={previewRingRef}
-        className={`${styles.lensRing} ${styles.lensRingPreview}`}
-      />
+      <div ref={previewRingSlotRef} className={styles.previewAnchor}>
+        <div
+          ref={previewRingRef}
+          className={`${styles.lensRing} ${styles.lensRingPreview}`}
+        />
+      </div>
       {[0, 1, 2, 3].map((i) => (
         <div
           key={i}
