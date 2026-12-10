@@ -1,0 +1,57 @@
+.rule {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  height: 1px;
+  background: var(--line);
+  z-index: 5;
+}
+
+.headerRule {
+  top: 64px;
+}
+
+.footerRule {
+  top: 992px;
+}
+
+.mono {
+  position: absolute;
+  z-index: 5;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.mono b {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.headerLabel {
+  top: 80px;
+}
+
+.footerLabel {
+  top: 1016px;
+}
+
+.left {
+  left: 64px;
+}
+
+.right {
+  right: 64px;
+}
+
+.center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ox {
+  color: var(--ox);
+}

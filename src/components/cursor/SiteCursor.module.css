@@ -28,6 +28,13 @@
   will-change: transform;
 }
 
+.dotLabel {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  box-shadow: none;
+}
+
 .ring {
   position: absolute;
   left: 0;
@@ -61,7 +68,8 @@
   border-color: rgba(18, 18, 17, 0.35);
 }
 
-.ringLens {
+.ringLens,
+.ringHidden {
   opacity: 0;
 }
 
@@ -120,6 +128,46 @@
 
 .lensRingZoom::after {
   inset: -12px;
+}
+
+/* Work-index preview — radius 150 */
+.lensRingPreview {
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+}
+
+.previewGlass {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--glass);
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition: opacity 250ms ease;
+}
+
+.previewGlassActive {
+  opacity: 1;
+}
+
+.previewGlass img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 435px;
+  height: 300px;
+  max-width: none;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  display: block;
+  pointer-events: none;
 }
 
 .lensRingActive {
@@ -202,6 +250,13 @@
 
 .pillActive {
   opacity: 1;
+}
+
+.pillLabel {
+  background: var(--ox);
+  color: var(--paper);
+  padding: 4px 10px;
+  border-radius: 20px;
 }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {

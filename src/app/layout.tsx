@@ -6,6 +6,7 @@ import {
   Cormorant_Garamond,
 } from "next/font/google";
 import "./globals.css";
+import { LangProvider } from "@/components/LangProvider";
 import { LenisProvider } from "@/components/LenisProvider";
 import { SiteCursor } from "@/components/cursor/SiteCursor";
 
@@ -57,8 +58,10 @@ export default function RootLayout({
       className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable} ${cormorant.variable}`}
     >
       <body>
-        <LenisProvider>{children}</LenisProvider>
-        <SiteCursor />
+        <LangProvider>
+          <LenisProvider>{children}</LenisProvider>
+          <SiteCursor />
+        </LangProvider>
       </body>
     </html>
   );

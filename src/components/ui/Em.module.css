@@ -1,0 +1,16 @@
+.em {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--ox);
+}
+
+.ru {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: normal;
+}

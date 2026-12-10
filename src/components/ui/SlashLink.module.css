@@ -1,0 +1,33 @@
+.link {
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 500;
+  font-size: 21px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.slash {
+  font-weight: 300;
+  color: var(--ox);
+  font-size: 1.9em;
+  line-height: 0;
+  margin-right: 0.3em;
+  vertical-align: -0.18em;
+}
+
+.arrow {
+  color: var(--ox);
+  font-weight: 400;
+  margin-left: 0.25em;
+}
+
+.note {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-left: 0.55em;
+}

@@ -21,6 +21,7 @@ export function initLenis() {
   lenis = new Lenis({
     autoRaf: false,
     smoothWheel: true,
+    anchors: true,
   });
 
   if (!wired) {
@@ -35,6 +36,26 @@ export function initLenis() {
   }
 
   return lenis;
+}
+
+/** Smooth-scroll to an element id. Hash prefix is optional. */
+export function scrollToId(
+  id: string,
+  options?: {
+    offset?: number;
+    immediate?: boolean;
+    duration?: number;
+    lock?: boolean;
+    force?: boolean;
+  }
+) {
+  const raw = id.replace(/^#/, "");
+  const hash = `#${raw}`;
+  if (lenis) {
+    lenis.scrollTo(hash, options);
+    return;
+  }
+  document.getElementById(raw)?.scrollIntoView({ behavior: "smooth" });
 }
 
 export function destroyLenis() {

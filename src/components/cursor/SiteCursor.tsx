@@ -1,16 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import styles from "./SiteCursor.module.css";
 
-type Mode = "none" | "link" | "photo" | "text" | "zoom" | "name";
+type Mode =
+  | "none"
+  | "link"
+  | "photo"
+  | "text"
+  | "zoom"
+  | "name"
+  | "preview"
+  | "label";
 
 /** Lens sizes (radius, px on screen) */
 const R_TEXT = 90; // manifesto text lens — 180px
 const R_ZOOM = 80; // work thumbnails — 160px
 const R_NAME = 80; // oxblood circle over the hero name — 160px
+const R_PREVIEW = 150; // work-index preview glass
 const ZOOM = 2;
+const TEXT_PILL = "( read closer ) ×1.16";
 
 const LERP = 0.2;
 const LERP_LENS = 0.14;
@@ -41,8 +51,16 @@ function hitTest(clientX: number, clientY: number): {
   const photoHost = el.closest("[data-lens='photo']") as HTMLElement | null;
   if (photoHost) return { mode: "photo", host: photoHost };
 
+  const previewHost = el.closest("[data-lens='preview']") as HTMLElement | null;
+  if (previewHost) return { mode: "preview", host: previewHost };
+
   const nameHost = el.closest("[data-lens='name']") as HTMLElement | null;
   if (nameHost) return { mode: "name", host: nameHost };
+
+  const labelHost = el.closest("[data-cursor-label]") as HTMLElement | null;
+  if (labelHost && labelHost.hasAttribute("data-cursor-label")) {
+    return { mode: "label", host: labelHost };
+  }
 
   const link = el.closest(
     "a, button, [data-cursor='link']"
@@ -111,6 +129,13 @@ function updateTextLens(lx: number, ly: number, host: HTMLElement) {
   }
 }
 
+/** Colour-layer scale. Default stays the stylesheet's 1.1 unless data-lens-zoom is set. */
+function applyPhotoZoom(host: HTMLElement, img: HTMLElement | null) {
+  const raw = host.getAttribute("data-lens-zoom");
+  host.style.setProperty("--lens-zoom", raw ?? "1.1");
+  if (raw != null && img) img.style.transform = `scale(${raw})`;
+}
+
 function updatePhotoLens(clientX: number, clientY: number, host: HTMLElement) {
   host.setAttribute("data-active", "");
   const scope = host.closest("[data-lens-scope]") as HTMLElement | null;
@@ -143,6 +168,7 @@ function updatePhotoLens(clientX: number, clientY: number, host: HTMLElement) {
       const photoT = Number(activeFrame.getAttribute("data-photo-t") || "0");
       lensImg.style.transformOrigin = `${local.x - photoL}px ${local.y - photoT}px`;
     }
+    applyPhotoZoom(host, host.hasAttribute("data-lens-zoom") ? lensImg : null);
     return;
   }
 
@@ -161,6 +187,7 @@ function updatePhotoLens(clientX: number, clientY: number, host: HTMLElement) {
   if (img) {
     img.style.transformOrigin = `${local.x}px ${local.y}px`;
   }
+  applyPhotoZoom(host, host.hasAttribute("data-lens-zoom") ? img : null);
 }
 
 /** Oxblood slice of the hero name: drive the hero mask with the cursor circle */
@@ -216,8 +243,16 @@ function updateZoomLens(
   glass.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
 }
 
+function subscribeMounted() {
+  return () => {};
+}
+
 export function SiteCursor() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeMounted,
+    () => true,
+    () => false
+  );
   const [enabled, setEnabled] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -228,6 +263,9 @@ export function SiteCursor() {
   const zoomRingRef = useRef<HTMLDivElement>(null);
   const zoomGlassRef = useRef<HTMLDivElement>(null);
   const zoomImgRef = useRef<HTMLImageElement>(null);
+  const previewGlassRef = useRef<HTMLDivElement>(null);
+  const previewImgRef = useRef<HTMLImageElement>(null);
+  const previewRingRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
   const tickRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -239,10 +277,6 @@ export function SiteCursor() {
   const raf = useRef(0);
   const running = useRef(false);
   const visible = useRef(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!mounted) return;
@@ -275,7 +309,8 @@ export function SiteCursor() {
       const text = textRingRef.current;
       const zoom = zoomRingRef.current;
       const zoomGlass = zoomGlassRef.current;
-      const pill = pillRef.current;
+      const previewRing = previewRingRef.current;
+      const previewGlass = previewGlassRef.current;
 
       const lensMode =
         mode === "photo" || mode === "text" || mode === "zoom";
@@ -283,25 +318,48 @@ export function SiteCursor() {
       ring?.classList.toggle(styles.ringLink, mode === "link");
       ring?.classList.toggle(styles.ringName, mode === "name");
       if (mode !== "name") clearNameLens();
-      ring?.classList.toggle(styles.ringLens, lensMode);
+      ring?.classList.toggle(styles.ringLens, lensMode || mode === "preview");
+      ring?.classList.toggle(styles.ringHidden, mode === "label");
+      dotRef.current?.classList.toggle(styles.dotLabel, mode === "label");
 
-      const photoR = Number(host?.getAttribute("data-lens-radius") || "96");
-      const isHeroPhoto =
-        mode === "photo" && !!host?.closest('[data-lens-scope="hero"]');
-
-      photo?.classList.toggle(
-        styles.lensRingPhoto,
-        isHeroPhoto || photoR >= 120
-      );
-      photo?.classList.toggle(
-        styles.lensRingPhotoSm,
-        mode === "photo" && !isHeroPhoto && photoR < 120
-      );
+      // Ring diameter = 2 × data-lens-radius. Hero's narrow-frame photo
+      // (radius < 120 inside the hero scope) keeps today's 256px ring.
+      if (photo) {
+        if (mode === "photo" && host) {
+          const photoR = Number(host.getAttribute("data-lens-radius") || "96");
+          const isHeroPhoto = !!host.closest('[data-lens-scope="hero"]');
+          const legacyHeroSmall = isHeroPhoto && photoR < 120;
+          photo.classList.toggle(
+            styles.lensRingPhoto,
+            legacyHeroSmall || photoR >= 120
+          );
+          photo.classList.toggle(
+            styles.lensRingPhotoSm,
+            !legacyHeroSmall && photoR < 120
+          );
+          if (legacyHeroSmall) {
+            photo.style.width = "";
+            photo.style.height = "";
+            photo.style.margin = "";
+          } else {
+            photo.style.width = `${photoR * 2}px`;
+            photo.style.height = `${photoR * 2}px`;
+            photo.style.margin = `${-photoR}px 0 0 ${-photoR}px`;
+          }
+        } else {
+          photo.style.width = "";
+          photo.style.height = "";
+          photo.style.margin = "";
+          photo.classList.add(styles.lensRingPhoto);
+          photo.classList.remove(styles.lensRingPhotoSm);
+        }
+      }
       photo?.classList.toggle(styles.lensRingActive, mode === "photo");
       text?.classList.toggle(styles.lensRingActive, mode === "text");
       zoom?.classList.toggle(styles.lensRingActive, mode === "zoom");
       zoomGlass?.classList.toggle(styles.zoomGlassActive, mode === "zoom");
-      pill?.classList.toggle(styles.pillActive, mode === "text");
+      previewRing?.classList.toggle(styles.lensRingActive, mode === "preview");
+      previewGlass?.classList.toggle(styles.previewGlassActive, mode === "preview");
 
       const ticksOn = lensMode;
       tickRefs.current.forEach((t, i) => {
@@ -337,7 +395,10 @@ export function SiteCursor() {
       const mode = modeRef.current;
       const host = hostRef.current;
       const isLens =
-        mode === "photo" || mode === "text" || mode === "zoom";
+        mode === "photo" ||
+        mode === "text" ||
+        mode === "zoom" ||
+        mode === "preview";
 
       if (dotRef.current) {
         const dx = isLens ? lx : cx;
@@ -359,6 +420,57 @@ export function SiteCursor() {
       if (zoomRingRef.current) {
         zoomRingRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
       }
+      if (previewRingRef.current) {
+        previewRingRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
+      }
+      if (mode === "preview" && host && previewGlassRef.current && previewImgRef.current) {
+        const raw = host.getAttribute("data-preview-src");
+        if (raw) {
+          const src = new URL(raw, window.location.href).href;
+          if (previewImgRef.current.src !== src) previewImgRef.current.src = src;
+        }
+        previewGlassRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
+      }
+
+      if (pillRef.current) {
+        let show = false;
+        let text = TEXT_PILL;
+        let x = lx;
+        let y = ly;
+        let oxblood = false;
+        if (mode === "text") {
+          show = true;
+          text = TEXT_PILL;
+          x = lx + R_TEXT * 0.55;
+          y = ly + R_TEXT * 0.75;
+        } else if (mode === "photo") {
+          const pillText = host?.getAttribute("data-lens-pill");
+          if (pillText) {
+            show = true;
+            text = pillText;
+            const pr = Number(host?.getAttribute("data-lens-radius") || "96");
+            x = lx + pr * 0.6;
+            y = ly + pr * 0.85;
+          }
+        } else if (mode === "preview") {
+          show = true;
+          text = host?.getAttribute("data-preview-label") || "";
+          x = lx + R_PREVIEW * 0.55;
+          y = ly + R_PREVIEW * 0.85;
+        } else if (mode === "label") {
+          show = true;
+          oxblood = true;
+          text = host?.getAttribute("data-cursor-label") || "";
+          x = cx + 14;
+          y = cy - 10;
+        }
+        if ((pillRef.current.textContent || "").trim() !== text) {
+          pillRef.current.textContent = text;
+        }
+        pillRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        pillRef.current.classList.toggle(styles.pillActive, show);
+        pillRef.current.classList.toggle(styles.pillLabel, oxblood);
+      }
 
       const r = lensRadius(mode, host);
       if (r > 0) {
@@ -374,10 +486,6 @@ export function SiteCursor() {
           t.style.transform = `translate3d(${tickPos[i].x}px, ${tickPos[i].y}px, 0)`;
         });
       }
-      if (pillRef.current && mode === "text") {
-        pillRef.current.style.transform = `translate3d(${lx + R_TEXT * 0.55}px, ${ly + R_TEXT * 0.75}px, 0)`;
-      }
-
       if (mode === "text" && host) {
         updateTextLens(lx, ly, host);
       } else if (mode === "photo" && host) {
@@ -401,7 +509,11 @@ export function SiteCursor() {
       const mode = modeRef.current;
       const cEase = LERP;
       const lEase =
-        mode === "photo" || mode === "text" || mode === "zoom" || mode === "name"
+        mode === "photo" ||
+        mode === "text" ||
+        mode === "zoom" ||
+        mode === "name" ||
+        mode === "preview"
           ? LERP_LENS
           : LERP;
 
@@ -481,6 +593,10 @@ export function SiteCursor() {
       aria-hidden
       data-site-cursor
     >
+      <div ref={previewGlassRef} className={styles.previewGlass}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img ref={previewImgRef} alt="" />
+      </div>
       <div ref={zoomGlassRef} className={styles.zoomGlass}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img ref={zoomImgRef} alt="" />
@@ -498,6 +614,10 @@ export function SiteCursor() {
       <div
         ref={zoomRingRef}
         className={`${styles.lensRing} ${styles.lensRingZoom}`}
+      />
+      <div
+        ref={previewRingRef}
+        className={`${styles.lensRing} ${styles.lensRingPreview}`}
       />
       {[0, 1, 2, 3].map((i) => (
         <div

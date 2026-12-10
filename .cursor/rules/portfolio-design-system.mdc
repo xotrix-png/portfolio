@@ -1,0 +1,100 @@
+---
+description: Nikita portfolio design system. Follow on every section (Work, Services, Process, About, Contact).
+alwaysApply: true
+---
+
+# Portfolio design system
+
+Read `DESIGN_SYSTEM.md` before adding a section. Hero and Manifesto are approved. Do not restyle them. New sections plug into the shared system below.
+
+## Do not
+
+- No visual change to Hero or Manifesto: same pixels, same copy, same animation. Shared edits stay additive or behaviour-neutral. Do not rename their files, classes, or data attributes.
+- No new npm packages. No Tailwind, no UI kit, no component library. CSS Modules only.
+- No new colours, fonts, font weights, or type sizes. No pure white, no pure black, no gradients.
+- Do not build a section in a chat that is about a different section.
+- No `setState` on pointer or scroll (refs, CSS variables, `gsap.quickSetter` / `quickTo` only).
+- No string hard-coded in JSX. Every visible string comes from `{ en, ru }`.
+- Below 900px, do not render a second tree with JS. Show and hide with CSS.
+- Do not put `overflow-x` on `body` (it clips the fixed cursor). Section roots use `overflow-x: clip`.
+
+## Tokens
+
+Colours, already in `globals.css`: `--paper #ECE8E0` · `--ink #121211` · `--ox #7A1F1A` · `--mute #77726A` · `--line rgba(18,18,17,.16)` · `--line2 rgba(18,18,17,.32)` · `--body-soft #3C3A36` · `--hover-tint rgba(18,18,17,.045)` · `--ink-card-mute #9C968C` · `--ink-card-text #CFC9BE` · `--ox-on-ink #C46A60` · `--glass #F2EFE8`.
+
+Fonts: `--font-fraunces` · `--font-inter-tight` · `--font-jetbrains` · `--font-cormorant`.
+
+| Role | Spec |
+|---|---|
+| mono | JetBrains Mono 400, 11px, letter-spacing .07em, uppercase, `--mute`. `<b>` inside is `--ink`, weight 400 |
+| ttl | Inter Tight 600, uppercase, letter-spacing -.04em, line-height .9 |
+| em | Fraunces italic 300, `"SOFT" 50, "opsz" 144`, letter-spacing -.02em, not uppercase, `--ox`. Use `<Em>` |
+| body-lg | Inter Tight 400, 27px, line-height 1.4, letter-spacing -.012em, `--ink` |
+| body-sm | Inter Tight 400, 15–16px, line-height 1.45–1.5, `--body-soft` |
+| slash link | `<SlashLink>`. Inter Tight 500, 20–22px. `/` is oxblood, weight 300, 1.9em. `↗` is oxblood, weight 400 |
+| tag/pill | 1px border, radius 100px, mono 10–11px, padding 5px 10px. Concept tag is outlined oxblood |
+
+Desktop title sizes (artboard px): section titles 112 (em 136) · About 128/150 · Contact 200/236 (line-height .86, letter-spacing -.05em) · Work name 98 · Services row 86/96 · Process frame 50/54.
+
+**RU:** inside `lang==="ru"`, `<Em>` switches to Cormorant Garamond italic 300 at the same size only when the text contains Cyrillic. Latin em (the name Nikita) stays Fraunces.
+
+## Grid and page frame
+
+Desktop artboard is 1920×1080, scaled by `Artboard` (`clientWidth / 1920`). Do not reimplement the scaler.
+
+- Side margin 64. Big title text starts at x=58 (optical alignment).
+- Header: 1px `--line` at top 64. Mono labels at top 80: left `( NN — Section )` (parentheses `--ox`), centre `Nikita — Portfolio, Vol. 01`, right `p. NN`. Use `PageHeader`.
+- Footer: rule at top 992. Labels at top 1016. Right side is `( NN — Next section ) next ↓`. Use `PageFooter`.
+- Section title around top 118–128. Content from ~top 272 (Work), ~316 (Process strip), or ~470 (Contact).
+- Crop marks: 18×18, 1px `--ink` L-corners.
+- Hairlines: `--line` or `--line2`.
+
+| Section | id | left label | right | footer next |
+|---|---|---|---|---|
+| Hero | `hero` | `( 00 — Index )` | `p. 01` | `( scroll ) ↓ — manifesto` |
+| Manifesto | `manifesto` | `( 01 — Manifesto )` | `p. 02` | `( 02 — Selected work, 03 projects ) next` |
+| Work | `work` | `( 02 — Selected work )` | `p. 03` | `( 03 — Services ) next ↓` |
+| Services | `services` | `( 03 — Services )` | `p. 04` | `( 04 — Process ) next ↓` |
+| Process | `process` | `( 04 — Process )` | `p. 05` | `( 05 — About ) next ↓` |
+| About | `about` | `( 05 — About )` | `p. 06` | `( 06 — Contact ) next ↓` |
+| Contact | `contact` | `( 06 — Contact )` | `p. 07` | last section, real footer |
+
+## Language
+
+`useLang()` from `LangProvider` is the only language state. SSR is `"en"`. The key is `localStorage["nikita-lang"]`. Keep `document.documentElement.lang` in sync. Copy lives in `src/content/<section>.ts` as `{ en, ru }` with one shared type. Do not grow `dictionary.ts`. After a language switch, `ScrollTrigger.refresh()` runs once fonts are ready.
+
+Links: `EMAIL`, `TELEGRAM` (`https://t.me/NucleusDesign`), `BEHANCE_PROFILE` from `src/content/links.ts`. Never spell it NucleusDesing.
+
+## Motion and reveal
+
+`--ease-out: cubic-bezier(.2,.7,.2,1)` · `--ease-inout: cubic-bezier(.6,0,.2,1)` · hover .35s · reveals .7–1.1s · GSAP eases `power3.out` / `power3.inOut` only. Lens lerp .14, dot lerp .2. Animate only `transform` and `opacity`, plus `clip-path` for reveals.
+
+Call `useReveal(ref)` once per new section. Targets use `data-reveal` (fade y 24 → 0, .8s, stagger .07, start `top 75%`, once). `data-reveal="rule"` scales X 0→1 (origin left, 1s, `power3.inOut`). `data-reveal="clip"` reveals with `clip-path: inset(0 0 100% 0)` → `inset(0)` (1.1s) and the inner image scales 1.08 → 1 (1.4s). Hidden state is applied in `useLayoutEffect` only when motion is allowed. `prefers-reduced-motion: reduce` leaves everything visible. Never animate layout.
+
+`useIsDesktop()` is for effects only, never for choosing markup. Breakpoint is 900.
+
+Sections have no background. Paper and grain stay on `body::before` / `body::after`. No gaps or margins between sections. Order: Hero → Manifesto → Work → Services → Process → About → Contact, inside the single `<main>`.
+
+Scroll with Lenis (`anchors: true`). Use `scrollToId` from `src/lib/lenis.ts`.
+
+z-index: content 1–10 · lens layers 20–24 · paper 60/61 · cursor 9999.
+
+## Cursor
+
+Do not write cursor code in a section. Use attributes. Hit order: `zoom` → `text` → `photo` → `preview` → `name` → `label` → `link`.
+
+| Attribute | Behaviour | Used by |
+|---|---|---|
+| `data-lens="zoom"` | 160px magnifier, ×2 | Hero work thumbnails |
+| `data-lens="text"` | 180px text lens, black pill `( read closer ) ×1.16` | Manifesto headline |
+| `data-lens="photo"` | Colour lens. `data-lens-radius` sets the ring diameter to 2×radius. Optional `data-lens-zoom` (default 1.1) and `data-lens-pill` (black mono pill at centre + 0.6r, 0.85r) | Hero 128, Manifesto fig 96, Work cover 200 zoom 1.1 with pill, About portrait 150 zoom 1.12 no pill |
+| `data-lens="preview"` + `data-preview-src` + `data-preview-label` | Glass circle radius 150, image cover in a 2.9r × 2r box, ring + dashed halo + oxblood dot, black pill at centre + 0.55r, 0.85r | Work index rows |
+| `data-lens="name"` | 160px ring over the hero name | Hero |
+| `data-cursor-label="…"` | Ring hidden. Dot becomes 14px oxblood with no halo. Oxblood pill at left 14px, top -10px, `--paper` text, radius 20px, mono 11px uppercase, padding 4px 10px. Text is read live from the attribute | Services open/close, Process `drag ↔`, Contact copy email |
+| `a` / `button` / `data-cursor="link"` | 48px ring | Links |
+
+Touch and `prefers-reduced-motion` keep the native cursor. Labelled elements do too.
+
+## Narrow screens
+
+Desktop first. Below 900px, new sections do not use the scaled artboard. Render a second single-column tree (20px side padding, same fonts, colours, labels, and data). Show and hide with `@media (min-width: 900px)`. No horizontal scroll, nothing cut off, tap targets at least 44px, no custom cursor. `Artboard` is `display: none` below 900 by CSS. Put `id` on the outer section that exists at every width, and pass `as="div"` to `Artboard`.

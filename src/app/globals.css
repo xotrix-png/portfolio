@@ -6,6 +6,13 @@
   --line: rgba(18, 18, 17, 0.16);
   --line2: rgba(18, 18, 17, 0.32);
   --body-soft: #3c3a36;
+  --hover-tint: rgba(18, 18, 17, 0.045);
+  --ink-card-mute: #9c968c;
+  --ink-card-text: #cfc9be;
+  --ox-on-ink: #c46a60;
+  --glass: #f2efe8;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-inout: cubic-bezier(0.6, 0, 0.2, 1);
 }
 
 *,
@@ -115,7 +122,14 @@ img {
   input,
   textarea,
   select,
-  label {
+  label,
+  [data-cursor-label] {
     cursor: auto !important;
+  }
+}
+
+@media (pointer: coarse) {
+  [data-cursor-label] {
+    cursor: auto;
   }
 }

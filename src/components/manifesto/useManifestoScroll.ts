@@ -62,7 +62,10 @@ export function useManifestoScroll({
 }: Opts) {
   const bobTween = useRef<gsap.core.Tween | null>(null);
   const onProgressRef = useRef(onProgress);
-  onProgressRef.current = onProgress;
+
+  useEffect(() => {
+    onProgressRef.current = onProgress;
+  }, [onProgress]);
 
   useEffect(() => {
     const section = sectionRef.current;

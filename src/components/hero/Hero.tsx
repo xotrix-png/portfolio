@@ -7,11 +7,14 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
-import { dictionary, type Lang } from "@/lib/dictionary";
+import { useLang } from "@/components/LangProvider";
+import { EMAIL, TELEGRAM } from "@/content/links";
+import { dictionary } from "@/lib/dictionary";
 import styles from "./Hero.module.css";
 
 const DESKTOP = {
@@ -35,10 +38,6 @@ const MOBILE = {
   tickGap: 86,
 };
 
-const EMAIL = "mailto:nucleusdesigncom@gmail.com";
-const TELEGRAM = "https://t.me/NucleusDesign";
-const LANG_KEY = "nikita-lang";
-
 function formatBangkokTime() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Bangkok",
@@ -49,6 +48,11 @@ function formatBangkokTime() {
   const hour = parts.find((p) => p.type === "hour")?.value ?? "00";
   const minute = parts.find((p) => p.type === "minute")?.value ?? "00";
   return `${hour}:${minute}`;
+}
+
+function subscribeBangkokTime(onChange: () => void) {
+  const id = window.setInterval(onChange, 15000);
+  return () => window.clearInterval(id);
 }
 
 function prefersReducedMotion() {
@@ -62,8 +66,12 @@ function isMobileViewport() {
 }
 
 export function Hero() {
-  const [lang, setLang] = useState<Lang>("en");
-  const [time, setTime] = useState("00:00");
+  const { lang, setLang } = useLang();
+  const time = useSyncExternalStore(
+    subscribeBangkokTime,
+    formatBangkokTime,
+    () => "00:00"
+  );
   const [activeWork, setActiveWork] = useState(0);
   const [loading, setLoading] = useState(true);
 
@@ -96,16 +104,6 @@ export function Hero() {
   const reducedRef = useRef(false);
 
   const t = dictionary[lang];
-
-  const setLangPersist = useCallback((next: Lang) => {
-    setLang(next);
-    document.documentElement.lang = next;
-    try {
-      localStorage.setItem(LANG_KEY, next);
-    } catch {
-      /* ignore */
-    }
-  }, []);
 
   /** Mobile-only loupe chrome + CSS vars (desktop uses global SiteCursor) */
   const writeLens = useCallback((lx: number, ly: number, cx: number, cy: number) => {
@@ -197,21 +195,6 @@ export function Hero() {
       writeLens(park.x, park.y, park.x, park.y);
     }
   }, [writeLens]);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(LANG_KEY);
-      if (saved === "en" || saved === "ru") {
-        setLang(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      /* ignore */
-    }
-    setTime(formatBangkokTime());
-    const id = window.setInterval(() => setTime(formatBangkokTime()), 15000);
-    return () => window.clearInterval(id);
-  }, []);
 
   useEffect(() => {
     const fineMq = window.matchMedia("(pointer: fine)");
@@ -531,7 +514,6 @@ export function Hero() {
       cancelled = true;
       ctx?.revert();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Re-split headline when lang changes after first paint — keep simple re-render
@@ -568,7 +550,7 @@ export function Hero() {
       <button
         type="button"
         className={`${styles.langBtn} ${lang === "en" ? styles.langBtnActive : ""}`}
-        onClick={() => setLangPersist("en")}
+        onClick={() => setLang("en")}
         aria-pressed={lang === "en"}
       >
         EN
@@ -577,7 +559,7 @@ export function Hero() {
       <button
         type="button"
         className={`${styles.langBtn} ${lang === "ru" ? styles.langBtnActive : ""}`}
-        onClick={() => setLangPersist("ru")}
+        onClick={() => setLang("ru")}
         aria-pressed={lang === "ru"}
       >
         RU
@@ -588,7 +570,8 @@ export function Hero() {
   const refuseClass = lang === "ru" ? styles.ruItalic : undefined;
 
   return (
-    <main
+    <section
+      id="hero"
       ref={heroRef}
       className={`${styles.hero} ${loading ? styles.isLoading : ""}`}
       data-lens-scope="hero"
@@ -633,7 +616,7 @@ export function Hero() {
                   <span className={styles.dot} aria-hidden />
                   <b>{t.openFor}</b>
                 </span>
-                <a className={styles.talk} href={EMAIL}>
+                <a className={styles.talk} href={`mailto:${EMAIL}`}>
                   {t.letsTalk} <span className={styles.talkArrow}>↗</span>
                 </a>
               </div>
@@ -752,7 +735,7 @@ export function Hero() {
                 <b>/</b>
                 {t.linkWork}
               </a>
-              <a href={EMAIL}>
+              <a href={`mailto:${EMAIL}`}>
                 <b>/</b>
                 {t.linkDiscuss}
               </a>
@@ -853,7 +836,7 @@ export function Hero() {
             <span className={`${styles.mono} ${styles.clock}`}>
               {t.gmtPrefix} <b>{time}</b>
             </span>
-            <a className={`${styles.mono} ${styles.footLink}`} href={EMAIL}>
+            <a className={`${styles.mono} ${styles.footLink}`} href={`mailto:${EMAIL}`}>
               {t.email}
             </a>
             <a
@@ -1042,7 +1025,7 @@ export function Hero() {
               <b>/</b>
               {t.linkWorkMobile}
             </a>
-            <a href={EMAIL}>
+            <a href={`mailto:${EMAIL}`}>
               <b>/</b>
               {t.linkDiscussMobile}
             </a>
@@ -1062,6 +1045,6 @@ export function Hero() {
           <div className={`${styles.crop} ${styles.cropBl} ${styles.mCropBl}`} data-load="mid" aria-hidden />
         </div>
       </div>
-    </main>
+    </section>
   );
 }

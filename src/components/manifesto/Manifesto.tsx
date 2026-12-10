@@ -6,37 +6,22 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
-  useState,
   type CSSProperties,
   type MutableRefObject,
 } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLang } from "@/components/LangProvider";
 import { dictionary, type Lang, type ManifestoWord } from "@/lib/dictionary";
-import { getLenis } from "@/lib/lenis";
+import { scrollToId } from "@/lib/lenis";
 import { useManifestoScroll } from "./useManifestoScroll";
 import styles from "./Manifesto.module.css";
 
 const DESKTOP = { w: 1920, h: 1080 };
 const MOBILE = { w: 390, h: 844 };
-const LANG_KEY = "nikita-lang";
 
 function isMobileViewport() {
   if (typeof window === "undefined") return false;
   return window.innerWidth < 900;
-}
-
-function readLang(): Lang {
-  if (typeof document !== "undefined") {
-    const dl = document.documentElement.lang;
-    if (dl === "ru" || dl === "en") return dl;
-  }
-  try {
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved === "en" || saved === "ru") return saved;
-  } catch {
-    /* ignore */
-  }
-  return "en";
 }
 
 function splitCaption(rest: string): [string, string] {
@@ -178,7 +163,7 @@ function WordSpans({
 }
 
 export function Manifesto() {
-  const [lang, setLang] = useState<Lang>("en");
+  const { lang } = useLang();
 
   const sectionRef = useRef<HTMLElement>(null);
   const desktopRef = useRef<HTMLDivElement>(null);
@@ -201,26 +186,6 @@ export function Manifesto() {
   const words = t.mWords;
   const N = words.length;
   const isRu = lang === "ru";
-
-  useEffect(() => {
-    setLang(readLang());
-    const obs = new MutationObserver(() => {
-      const next = readLang();
-      setLang((prev) => (prev === next ? prev : next));
-    });
-    obs.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["lang"],
-    });
-    const id = window.setInterval(() => {
-      const next = readLang();
-      setLang((prev) => (prev === next ? prev : next));
-    }, 400);
-    return () => {
-      obs.disconnect();
-      window.clearInterval(id);
-    };
-  }, []);
 
   /** Keep lens layer pixel-aligned with the headline box (same size/position). */
   const syncTextLensRect = useCallback(() => {
@@ -313,9 +278,8 @@ export function Manifesto() {
     const target = document.getElementById("work");
     if (!target) return;
     e.preventDefault();
-    const lenis = getLenis();
-    if (lenis) lenis.scrollTo("#work");
-    else target.scrollIntoView({ behavior: "smooth" });
+    e.stopPropagation();
+    scrollToId("work");
   };
 
   const [capA, capB] = splitCaption(t.mFigCaptionRest);
@@ -575,6 +539,8 @@ export function Manifesto() {
             </div>
           </div>
 
+          {/* Callback refs assign when the node commits, not during render. */}
+          {/* eslint-disable-next-line react-hooks/refs */}
           <div className={styles.items}>{renderItems(false)}</div>
 
           <div
@@ -632,6 +598,7 @@ export function Manifesto() {
             <WordSpans words={words} lang={lang} mobile refsArr={mWordRefs} />
           </h2>
 
+          {/* eslint-disable-next-line react-hooks/refs */}
           <div className={styles.mItems}>{renderItems(true)}</div>
 
           <div

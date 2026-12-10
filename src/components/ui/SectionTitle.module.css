@@ -1,0 +1,27 @@
+.ttl {
+  margin: 0;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  font-size: var(--ttl-size, 112px);
+  color: var(--ink);
+}
+
+.ttl em {
+  font-size: var(--em-size, 136px);
+}
+
+.sup {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-left: 18px;
+  vertical-align: top;
+  position: relative;
+  top: 14px;
+}

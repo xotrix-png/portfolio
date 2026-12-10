@@ -1,0 +1,22 @@
+.outer {
+  display: none;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  height: calc(var(--ab-h, 1080) * 100vw / var(--ab-w, 1920));
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+  transform-origin: top left;
+}
+
+@media (min-width: 900px) {
+  .outer {
+    display: block;
+  }
+}
