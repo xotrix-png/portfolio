@@ -2,6 +2,9 @@
 
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const LIST_SHIFT = -168;
 const OPEN_DUR = 0.7;
@@ -105,7 +108,10 @@ export function useServicesAccordion(
 
     const anyOpen = openIndex !== null;
     const dur = reduce ? 0 : anyOpen ? OPEN_DUR : CLOSE_DUR;
-    const tl = gsap.timeline({ defaults: { ease: "power3.inOut" } });
+    const tl = gsap.timeline({
+      defaults: { ease: "power3.inOut" },
+      onComplete: () => ScrollTrigger.refresh(),
+    });
     tlRef.current = tl;
 
     tl.to(

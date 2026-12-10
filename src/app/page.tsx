@@ -1,5 +1,6 @@
 import { Hero } from "@/components/hero/Hero";
 import { Manifesto } from "@/components/manifesto/Manifesto";
+import { Process } from "@/components/process/Process";
 import { Services } from "@/components/services/Services";
 import { Work } from "@/components/work/Work";
 
@@ -10,6 +11,7 @@ export default function Home() {
       <Manifesto />
       <Work />
       <Services />
+      <Process />
     </main>
   );
 }

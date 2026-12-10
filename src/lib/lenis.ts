@@ -8,6 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | null = null;
 let tickerFn: ((time: number) => void) | null = null;
+let refreshListener: (() => void) | null = null;
+let loadListener: (() => void) | null = null;
 let wired = false;
 
 export function getLenis() {
@@ -33,6 +35,22 @@ export function initLenis() {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
     ScrollTrigger.config({ ignoreMobileResize: true });
+
+    // One resize when ScrollTrigger rebuilds pin spacers, so Lenis' scroll
+    // limit matches the document in the same turn. No second ticker.
+    refreshListener = () => {
+      lenis?.resize();
+    };
+    ScrollTrigger.addEventListener("refresh", refreshListener);
+
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts.ready.then(refresh);
+    if (document.readyState === "complete") {
+      refresh();
+    } else {
+      loadListener = refresh;
+      window.addEventListener("load", loadListener, { once: true });
+    }
   }
 
   return lenis;
@@ -62,6 +80,14 @@ export function destroyLenis() {
   if (tickerFn) {
     gsap.ticker.remove(tickerFn);
     tickerFn = null;
+  }
+  if (refreshListener) {
+    ScrollTrigger.removeEventListener("refresh", refreshListener);
+    refreshListener = null;
+  }
+  if (loadListener) {
+    window.removeEventListener("load", loadListener);
+    loadListener = null;
   }
   wired = false;
   if (lenis) {

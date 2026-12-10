@@ -16,8 +16,14 @@ export type ProcessCopy = {
   serif: string;
   youGetLabel: string;
   footerRight: string;
+  footerRightMobile: string;
   cursorLabel: string;
-  steps: [ProcessStep, ProcessStep, ProcessStep, ProcessStep, ProcessStep];
+  swipe: string;
+  swipeBoth: string;
+  bullet: string;
+  arrow: string;
+  carousel: string;
+  steps: ProcessStep[];
 };
 
 export const process: { en: ProcessCopy; ru: ProcessCopy } = {
@@ -30,7 +36,13 @@ export const process: { en: ProcessCopy; ru: ProcessCopy } = {
     serif: "From the first call to a live site — in five steps.",
     youGetLabel: "( You get )",
     footerRight: "( 05 — About ) next ↓",
+    footerRightMobile: "( 05 — About ) ↓",
     cursorLabel: "drag ↔",
+    swipe: "Swipe →",
+    swipeBoth: "← Swipe →",
+    bullet: "●",
+    arrow: "→",
+    carousel: "carousel",
     steps: [
       {
         num: "01",
@@ -76,7 +88,13 @@ export const process: { en: ProcessCopy; ru: ProcessCopy } = {
     serif: "От первого звонка до живого сайта — за пять шагов.",
     youGetLabel: "( Вы получаете )",
     footerRight: "( 05 — Обо мне ) далее ↓",
+    footerRightMobile: "( 05 — Обо мне ) ↓",
     cursorLabel: "тяни ↔",
+    swipe: "листай →",
+    swipeBoth: "← листай →",
+    bullet: "●",
+    arrow: "→",
+    carousel: "карусель",
     steps: [
       {
         num: "01",
