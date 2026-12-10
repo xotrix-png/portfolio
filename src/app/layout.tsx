@@ -57,6 +57,18 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable} ${cormorant.variable}`}
     >
+      <head>
+        {/* The browser must not re-apply the pre-reload scroll offset while
+            ScrollTrigger pin spacers are still being added (it jumps the page
+            into the middle of the pinned Process). Runs before any bundle, so
+            ScrollTrigger also records "manual" as the mode to keep. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <LangProvider>
           <LenisProvider>{children}</LenisProvider>

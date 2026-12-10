@@ -20,6 +20,11 @@ export function initLenis() {
   if (typeof window === "undefined") return null;
   if (lenis) return lenis;
 
+  // Scroll restoration stays manual (also set by an inline script in
+  // layout.tsx). Through clearScrollMemory so ScrollTrigger's own refresh does
+  // not flip it back to "auto".
+  ScrollTrigger.clearScrollMemory("manual");
+
   lenis = new Lenis({
     autoRaf: false,
     smoothWheel: true,
