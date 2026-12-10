@@ -78,7 +78,7 @@ export function Services() {
               </SectionTitle>
             </div>
 
-            <div className={styles.rightBlock} data-sv-title="" data-reveal="">
+            <div className={styles.rightBlock} data-reveal="">
               <p className={styles.serifLine}>{t.serif}</p>
               {builtLine}
             </div>

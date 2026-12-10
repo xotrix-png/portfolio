@@ -10,7 +10,8 @@ const CLOSE_DUR = 0.55;
 export function useServicesAccordion(
   artboardRef: RefObject<HTMLElement | null>,
   openIndex: number | null,
-  enabled: boolean
+  enabled: boolean,
+  layoutKey: string
 ) {
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const prevOpen = useRef<number | null | undefined>(undefined);
@@ -69,15 +70,34 @@ export function useServicesAccordion(
       }
     };
 
-    // First paint, and a repeat with the same index, stay closed.
-    // Animating a close here would cancel the entrance reveal.
-    if (prev === openIndex || (prev === undefined && openIndex === null)) {
-      if (openIndex === null) {
-        rows.forEach((row) => {
-          const body = row.querySelector<HTMLElement>("[data-sv-body]");
-          if (body) shut(body);
-        });
-      }
+    const fitOpen = (index: number) => {
+      const body = rows[index]?.querySelector<HTMLElement>("[data-sv-body]");
+      const inner = body?.firstElementChild as HTMLElement | null;
+      if (!body || !inner) return;
+      gsap.set(body, {
+        height: inner.offsetHeight,
+        opacity: 1,
+        overflow: "hidden",
+      });
+    };
+
+    // Same index again (language or font swap): keep the motion, refit height.
+    if (prev === openIndex && openIndex !== null) {
+      fitOpen(openIndex);
+      const idx = openIndex;
+      document.fonts?.ready.then(() => {
+        if (prevOpen.current !== idx) return;
+        fitOpen(idx);
+      });
+      return;
+    }
+
+    // First paint while closed. Animating a close here would cancel the reveal.
+    if (prev === undefined && openIndex === null) {
+      rows.forEach((row) => {
+        const body = row.querySelector<HTMLElement>("[data-sv-body]");
+        if (body) shut(body);
+      });
       return;
     }
 
@@ -115,5 +135,5 @@ export function useServicesAccordion(
     return () => {
       tl.kill();
     };
-  }, [openIndex, enabled, artboardRef]);
+  }, [openIndex, enabled, artboardRef, layoutKey]);
 }

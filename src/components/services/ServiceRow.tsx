@@ -158,7 +158,9 @@ export function ServiceRow({
           aria-hidden={!isOpen}
           inert={!isOpen}
         >
-          <RowPanels row={row} t={t} layout="mobile" onDiscuss={onDiscuss} />
+          <div className={styles.mRowBodyInner}>
+            <RowPanels row={row} t={t} layout="mobile" onDiscuss={onDiscuss} />
+          </div>
         </div>
       </div>
       </div>
@@ -193,6 +195,8 @@ export function ServiceRow({
         data-sv-body=""
         role="region"
         aria-hidden={!isOpen}
+        aria-labelledby={`${bodyId}-head`}
+        inert={!isOpen}
       >
         <div className={styles.rowBody}>
           <RowPanels row={row} t={t} layout="desktop" onDiscuss={onDiscuss} />

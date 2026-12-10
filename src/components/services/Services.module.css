@@ -134,7 +134,7 @@
   background: var(--hover-tint);
 }
 
-.rowOpen::before {
+.row::before {
   content: "";
   position: absolute;
   left: -18px;
@@ -142,7 +142,14 @@
   bottom: 0;
   width: 4px;
   background: var(--ox);
+  transform: scaleY(0);
   transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.rowOpen::before {
+  transform: scaleY(1);
 }
 
 .rowDim .rowName,
@@ -170,7 +177,7 @@
   transition: transform 0.35s var(--ease-out);
 }
 
-.rowHead:hover .rowName {
+.row:not(.rowOpen) .rowHead:hover .rowName {
   transform: translateX(10px);
 }
 
@@ -441,6 +448,10 @@
   color: var(--ink);
 }
 
+.sectionOpen .mSerif {
+  display: none;
+}
+
 .mBuilt {
   margin-top: 10px;
   font-size: 10px;
@@ -467,7 +478,7 @@
 
 .mRowHead {
   display: grid;
-  grid-template-columns: 34px 1fr 36px;
+  grid-template-columns: 34px minmax(0, 1fr) 36px;
   row-gap: 6px;
   align-items: start;
   width: 100%;
@@ -510,7 +521,8 @@
   line-height: 0.9;
   text-transform: uppercase;
   color: var(--ink);
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
 }
 
 .mRowName em {
@@ -552,11 +564,15 @@
 }
 
 .mRowBody {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.mRowBodyInner {
   padding: 0 0 18px 34px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  overflow: hidden;
 }
 
 .mRowBody h6 {
@@ -599,8 +615,16 @@
   align-items: center;
 }
 
-.mFoot {
+.mFootRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   margin-top: 28px;
+}
+
+.mFoot {
+  margin: 0;
   font-size: 9.5px;
   line-height: 1.7;
 }
@@ -609,8 +633,9 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 8px;
+  margin: 0;
   font-size: 9.5px;
+  flex-shrink: 0;
 }
 
 .mBodyShell {
@@ -631,11 +656,16 @@
   .titleBlock,
   .rowHead,
   .rowName,
+  .row::before,
   .toggle,
   .rowDim .rowName,
   .rowDim .rowLiner,
   .mBodyShell {
     transition: none;
+  }
+
+  .rowHead:hover .rowName {
+    transform: none;
   }
 
   .list {
