@@ -48,6 +48,8 @@ export type WorkCopy = {
   footerDIndex: string;
   footerDProjects: string;
   footerDNext: string;
+  titleSlash: string;
+  doneName: string;
   lensPillCover: string;
   lensPillIndexBefore: string;
   lensPillIndexAfter: string;
@@ -102,6 +104,8 @@ export const work: { en: WorkCopy; ru: WorkCopy } = {
     footerDIndex: "· full index:",
     footerDProjects: "projects",
     footerDNext: "( 03 — Services ) next ↓",
+    titleSlash: "/",
+    doneName: "Nikita",
     lensPillCover: "( hover ) developing — ×1.1",
     lensPillIndexBefore: "( preview )",
     lensPillIndexAfter: "— open case ↗",
@@ -154,6 +158,8 @@ export const work: { en: WorkCopy; ru: WorkCopy } = {
     footerDIndex: "· всего:",
     footerDProjects: "проекта",
     footerDNext: "( 03 — Услуги ) далее ↓",
+    titleSlash: "/",
+    doneName: "Nikita",
     lensPillCover: "( наведи ) проявляется — ×1.1",
     lensPillIndexBefore: "( превью )",
     lensPillIndexAfter: "— открыть ↗",
