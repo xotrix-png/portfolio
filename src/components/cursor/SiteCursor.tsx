@@ -19,7 +19,7 @@ const R_TEXT = 90; // manifesto text lens — 180px
 const R_ZOOM = 80; // work thumbnails — 160px
 const R_NAME = 80; // oxblood circle over the hero name — 160px
 const R_PREVIEW = 150; // work-index preview glass
-const PREVIEW_HALO = 16; // dashed ring sits outside the glass
+const LINKS_ZONE_PAD = 40; // extra hit area to the left of the LINKS column
 const ZOOM = 2;
 const TEXT_PILL = "( read closer ) ×1.16";
 
@@ -33,13 +33,62 @@ function isFinePointer() {
   );
 }
 
+/** One rectangle for the whole LINKS column, plus a pad to its left. */
+function linksColumnZone(): {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+} | null {
+  const nodes = document.querySelectorAll("[data-preview-links]");
+  let left = Infinity;
+  let right = -Infinity;
+  let top = Infinity;
+  let bottom = -Infinity;
+  let count = 0;
+  nodes.forEach((node) => {
+    if (!(node instanceof HTMLElement)) return;
+    const rect = node.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) return;
+    // The links sit centered in the row, so the cell box is only as tall as
+    // the text. The zone uses the row's full height, border to border.
+    const parent = node.parentElement;
+    const row =
+      parent && getComputedStyle(parent).display === "grid" ? parent : null;
+    const vertical = row ? row.getBoundingClientRect() : rect;
+    left = Math.min(left, rect.left);
+    right = Math.max(right, rect.right);
+    top = Math.min(top, vertical.top);
+    bottom = Math.max(bottom, vertical.bottom);
+    count += 1;
+  });
+  if (!count) return null;
+  return { left: left - LINKS_ZONE_PAD, right, top, bottom };
+}
+
+function inLinksZone(clientX: number, clientY: number): boolean {
+  const zone = linksColumnZone();
+  if (!zone) return false;
+  return (
+    clientX >= zone.left &&
+    clientX <= zone.right &&
+    clientY >= zone.top &&
+    clientY <= zone.bottom
+  );
+}
+
 function hitTest(clientX: number, clientY: number): {
   mode: Mode;
   host: HTMLElement | null;
   overLinks: boolean;
 } {
+  const overLinks = inLinksZone(clientX, clientY);
   const el = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
-  if (!el) return { mode: "none", host: null, overLinks: false };
+  if (!el) {
+    return overLinks
+      ? { mode: "preview", host: null, overLinks: true }
+      : { mode: "none", host: null, overLinks: false };
+  }
 
   // Most specific lenses first (zoom lives inside hero photo scope)
   const zoomHost = el.closest("[data-lens='zoom']") as HTMLElement | null;
@@ -54,13 +103,10 @@ function hitTest(clientX: number, clientY: number): {
   if (photoHost) return { mode: "photo", host: photoHost, overLinks: false };
 
   const previewHost = el.closest("[data-lens='preview']") as HTMLElement | null;
-  if (previewHost) {
-    return {
-      mode: "preview",
-      host: previewHost,
-      overLinks: !!el.closest("[data-preview-links]"),
-    };
-  }
+  if (previewHost) return { mode: "preview", host: previewHost, overLinks };
+
+  // Column, the gaps between its rows, and the discuss link under it.
+  if (overLinks) return { mode: "preview", host: previewHost, overLinks: true };
 
   const nameHost = el.closest("[data-lens='name']") as HTMLElement | null;
   if (nameHost) return { mode: "name", host: nameHost, overLinks: false };
@@ -76,13 +122,6 @@ function hitTest(clientX: number, clientY: number): {
   if (link) return { mode: "link", host: link, overLinks: false };
 
   return { mode: "none", host: null, overLinks: false };
-}
-
-/** Shift the preview glass left so its ring never crosses the LINKS column. */
-function previewShiftX(cursorX: number, linksLeft: number | null): number {
-  if (linksLeft == null) return 0;
-  const overlap = cursorX + R_PREVIEW + PREVIEW_HALO - linksLeft;
-  return overlap > 0 ? -overlap : 0;
 }
 
 /** client → layout px inside a transformed artboard frame / element */
@@ -289,12 +328,9 @@ export function SiteCursor() {
   const pointer = useRef({ x: 0, y: 0 });
   const cursor = useRef({ x: 0, y: 0 });
   const lens = useRef({ x: 0, y: 0 });
-  const previewPos = useRef({ x: 0, y: 0 });
   const modeRef = useRef<Mode>("none");
   const hostRef = useRef<HTMLElement | null>(null);
   const overLinksRef = useRef(false);
-  const linksLeftRef = useRef<number | null>(null);
-  const pillWidthRef = useRef(0);
   const raf = useRef(0);
   const running = useRef(false);
   const visible = useRef(false);
@@ -446,13 +482,11 @@ export function SiteCursor() {
       if (zoomRingRef.current) {
         zoomRingRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
       }
-      const px = previewPos.current.x;
-      const py = previewPos.current.y;
       if (previewAnchorRef.current) {
-        previewAnchorRef.current.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        previewAnchorRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
       }
       if (previewRingSlotRef.current) {
-        previewRingSlotRef.current.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        previewRingSlotRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
       }
       if (mode === "preview" && host && previewImgRef.current) {
         const raw = host.getAttribute("data-preview-src");
@@ -485,8 +519,8 @@ export function SiteCursor() {
         } else if (mode === "preview" && !overLinksRef.current) {
           show = true;
           text = host?.getAttribute("data-preview-label") || "";
-          x = px + R_PREVIEW * 0.55;
-          y = py + R_PREVIEW * 0.85;
+          x = lx + R_PREVIEW * 0.55;
+          y = ly + R_PREVIEW * 0.85;
         } else if (mode === "label") {
           show = true;
           oxblood = true;
@@ -496,12 +530,6 @@ export function SiteCursor() {
         }
         if ((pillRef.current.textContent || "").trim() !== text) {
           pillRef.current.textContent = text;
-          pillWidthRef.current = pillRef.current.offsetWidth;
-        }
-        if (mode === "preview" && show && linksLeftRef.current != null) {
-          const limit = linksLeftRef.current - 8;
-          const width = pillWidthRef.current;
-          if (width > 0 && x + width > limit) x = limit - width;
         }
         pillRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         pillRef.current.classList.toggle(styles.pillActive, show);
@@ -557,20 +585,6 @@ export function SiteCursor() {
       cursor.current.y += (pointer.current.y - cursor.current.y) * cEase;
       lens.current.x += (pointer.current.x - lens.current.x) * lEase;
       lens.current.y += (pointer.current.y - lens.current.y) * lEase;
-
-      const hostNow = hostRef.current;
-      if (mode === "preview" && hostNow) {
-        const col = hostNow.querySelector("[data-preview-links]");
-        linksLeftRef.current = col ? col.getBoundingClientRect().left : null;
-      } else {
-        linksLeftRef.current = null;
-      }
-      let previewAimX = pointer.current.x;
-      if (mode === "preview" && !overLinksRef.current) {
-        previewAimX += previewShiftX(pointer.current.x, linksLeftRef.current);
-      }
-      previewPos.current.x += (previewAimX - previewPos.current.x) * lEase;
-      previewPos.current.y += (pointer.current.y - previewPos.current.y) * lEase;
 
       write();
       raf.current = requestAnimationFrame(tick);
@@ -629,7 +643,6 @@ export function SiteCursor() {
     };
     cursor.current = { ...pointer.current };
     lens.current = { ...pointer.current };
-    previewPos.current = { ...pointer.current };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });

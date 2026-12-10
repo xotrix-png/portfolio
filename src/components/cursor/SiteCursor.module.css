@@ -175,7 +175,7 @@
 }
 
 .previewCollapsed {
-  transform: scale(0.08);
+  transform: scale(calc(14 / 300));
 }
 
 .previewGlassActive {
