@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="paper_base.css">
+<style>
+.it-serif{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;font-variation-settings:"SOFT" 50,"opsz" 144;letter-spacing:-.02em}
+.ttl{position:absolute;font-weight:600;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;z-index:10}
+.ttl em{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;color:var(--ox);letter-spacing:-.02em;font-variation-settings:"SOFT" 50,"opsz" 144}
+.ttl sup{font-family:'JetBrains Mono';font-size:14px;letter-spacing:.06em;color:var(--mute);vertical-align:top;font-weight:400;margin-left:18px;position:relative;top:14px}
+.cover{position:absolute;overflow:hidden;z-index:5}
+.cover img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover .col{opacity:0}
+.cover.dev .col{opacity:1}
+.num{position:absolute;line-height:.8;color:var(--ox);z-index:10}
+.num small{font-family:'JetBrains Mono';font-style:normal;font-size:13px;letter-spacing:.07em;color:var(--mute);margin-left:10px;vertical-align:top;position:relative;top:18px}
+.name{position:absolute;font-weight:600;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;z-index:10}
+.niche{position:absolute;z-index:10;color:var(--ink)}
+.spec{position:absolute;z-index:10}
+.spec .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line);padding:11px 0 12px;align-items:baseline}
+.spec .r .v{font-weight:500;letter-spacing:-.005em}
+.spec .r .v i{font-style:normal;color:var(--mute);font-weight:400}
+.links{position:absolute;display:flex;gap:40px;z-index:10;font-weight:500}
+.links span .ar{color:var(--ox);font-weight:400}
+.tag{border:1px solid var(--ox);color:var(--ox);border-radius:100px;padding:5px 10px;font-size:10px;align-self:center;white-space:nowrap}
+.row .l .ph{font-family:'JetBrains Mono';font-size:9px;color:var(--mute);margin-left:5px;text-transform:uppercase}
+.links span .ph{font-family:'JetBrains Mono';font-size:10px;color:var(--mute);letter-spacing:.06em;margin-left:6px;text-transform:uppercase}
+.lensw{position:absolute;inset:0;z-index:20;pointer-events:none}
+.ring{position:absolute;border-radius:50%;border:1px solid #ECE8E0;z-index:22;box-shadow:0 0 0 1px rgba(18,18,17,.5),0 18px 40px rgba(18,18,17,.18)}
+.ring:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(18,18,17,.4)}
+.tk{position:absolute;background:var(--ox);z-index:23}
+.cdot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--ox);z-index:24;box-shadow:0 0 0 3px rgba(236,232,224,.75)}
+.pill{position:absolute;z-index:24;background:var(--ink);color:#ECE8E0;padding:6px 11px;border-radius:20px;white-space:nowrap}
+.idx{position:absolute;z-index:10}
+.row{display:grid;grid-template-columns:90px 1.25fr 1fr 1.1fr 300px;align-items:center;border-top:1px solid var(--line2);height:128px;position:relative}
+.row .n{font-family:'JetBrains Mono';font-size:12px;color:var(--ox);letter-spacing:.07em}
+.row .t{font-size:56px;font-weight:600;text-transform:uppercase;letter-spacing:-.04em}
+.row .t em{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;font-size:66px;letter-spacing:-.02em;color:var(--ox);font-variation-settings:"SOFT" 50,"opsz" 144}
+.row .d{font-size:15px;color:#3C3A36}
+.row .l{display:flex;gap:26px;justify-content:flex-end;font-weight:500;font-size:15px}
+.row .l .ar{color:var(--ox)}
+.row.hot{background:rgba(18,18,17,.045)}
+.row.hot .t{padding-left:22px}
+.row.ghost{border-top:1px dashed var(--line2);border-bottom:1px solid var(--line2)}
+.row.ghost .t{color:transparent;-webkit-text-stroke:1px rgba(18,18,17,.35)}
+/* desktop */
+body.d{width:1920px;height:1080px}
+.d .ttl{font-size:112px}.d .ttl em{font-size:136px}
+.d .name{font-size:98px}.d .niche{font-size:40px}.d .spec{font-size:16px}.d .links{font-size:21px}
+/* mobile */
+body.m{width:390px;height:844px}
+.m .ttl{font-size:46px}.m .ttl em{font-size:56px}.m .ttl sup{font-size:10px;top:4px}
+.m .name{font-size:46px}.m .niche{font-size:22px}.m .spec{font-size:13px}.m .spec .r{grid-template-columns:96px 1fr;padding:8px 0}
+.m .links{font-size:16px;gap:26px}
+.m .num small{font-size:10px;top:8px}
+</style></head><body>
+<div id="root"></div>
+<div class="fibre"></div><div class="paper"></div>
+<script>
+// ---- content: one entry per case (see block3_work/cases.md) ----
+const CASES=[
+ {slug:'monterre',title:'Montérre',niche:'Luxury brand website',services:['Brand & web design','Development'],built:'Figma → custom code, Vercel',cover:'mont',behance:null,live:'monttere.vercel.app',featured:true,cap:'Montérre — luxury brand website'},
+ {slug:'mark-hollis',title:'Mark Hollis',niche:'Landscape architect',services:['Web design','Development'],built:'Figma → custom code, Vercel',cover:'mark',behance:'behance.net/gallery/259302021',live:'mark-hollis.vercel.app',featured:true,cap:'Mark Hollis — landscape architect'},
+ {slug:'dolce-vita',title:'Dolce Vita',niche:'Natural vitamins website',services:['Web design'],built:'Figma — concept project',cover:'dolce',behance:'behance.net/gallery/241223169',live:null,featured:true,cap:'Dolce Vita — natural vitamins'},
+];
+const q=new URLSearchParams(location.search); const I=+(q.get('i')||1); const NOLENS=q.get('nolens')==='1'; const M=q.get('v')==='m'; const S=q.get('s')||'default';
+document.body.className=M?'m':'d';
+const P=M?20:64, NT=CASES.length, pad=n=>String(n).padStart(2,'0');
+const root=document.getElementById('root'); let H='';
+const add=(h)=>H+=h;
+// header
+add(`<div class="rule" style="left:${P}px;right:${P}px;top:${M?40:64}px"></div>
+<div class="a mono" style="left:${P}px;top:${M?54:80}px"><span class="ox">(</span> 02 — Selected work <span class="ox">)</span></div>
+${M?'':`<div class="a mono" style="left:50%;transform:translateX(-50%);top:80px">Nikita — Portfolio, Vol. 01</div>`}
+<div class="a mono" style="right:${P}px;top:${M?54:80}px">p. 03</div>`);
+const linkHTML=c=>`<span class="sl"><b>/</b>Behance <span class="ar">↗</span>${c.behance?'':'<span class="ph">(coming soon)</span>'}</span>`+(c.live?`<span class="sl"><b>/</b>Live site <span class="ar">↗</span></span>`:`<span class="tag mono">concept project</span>`);
+function spread(i,top,dev){
+ const c=CASES[i]; let h='';
+ if(!M){
+  const cw=1040,ch=720,cx=64;
+  h+=`<div class="cover ${dev?'dev':''}" id="cv${i}" style="left:${cx}px;top:${top}px;width:${cw}px;height:${ch}px"><img src="ht_${c.cover}.png"><img class="col" src="cv_${c.cover}.jpg"></div>
+  <div class="crop tl" style="left:${cx-14}px;top:${top-14}px"></div><div class="crop tr" style="left:${cx+cw-4}px;top:${top-14}px"></div>
+  <div class="crop bl" style="left:${cx-14}px;top:${top+ch-4}px"></div><div class="crop br" style="left:${cx+cw-4}px;top:${top+ch-4}px"></div>
+  <div class="a mono" style="left:${cx}px;top:${top+ch+14}px;width:${cw}px;display:flex;justify-content:space-between"><span><b>Fig. 03.${i+1}</b> — ${c.cap}</span><span>${dev?'developed — full colour':'halftone — hover to develop'}</span></div>`;
+  const X=1180;
+  h+=`<div class="num it-serif" style="left:${X-8}px;top:${top-10}px;font-size:250px">${pad(i+1)}<small>/ ${pad(NT)}</small></div>
+  <div class="name" style="left:${X}px;top:${top+250}px">${c.title}</div>
+  <div class="niche it-serif" style="left:${X}px;top:${top+352}px">${c.niche.toLowerCase()}</div>
+  <div class="spec" style="left:${X}px;top:${top+438}px;width:676px">
+   <div class="r"><span class="mono">Niche</span><span class="v">${c.niche}</span></div>
+   <div class="r"><span class="mono">Scope</span><span class="v">${c.services.join(' · ')}</span></div>
+   <div class="r"><span class="mono">Built with</span><span class="v">${c.built}</span></div>
+   <div class="r" style="border-bottom:1px solid var(--line)"><span class="mono">Done by</span><span class="v">Nikita <i>— design${c.services.includes('Development')?' &amp; development':''}, solo</i></span></div></div>
+  <div class="links" style="left:${X}px;top:${top+672}px">${linkHTML(c)}</div>`;
+ } else {
+  const cw=350,ch=242;
+  h+=`<div class="cover ${dev?'dev':''}" style="left:20px;top:${top}px;width:${cw}px;height:${ch}px"><img src="ht_${c.cover}.png"><img class="col" src="cv_${c.cover}.jpg"></div>
+  <div class="crop tl" style="left:12px;top:${top-8}px;width:12px;height:12px"></div><div class="crop br" style="left:366px;top:${top+ch-4}px;width:12px;height:12px"></div>
+  <div class="a mono" style="left:20px;top:${top+ch+10}px;font-size:9.5px"><b>Fig. 03.${i+1}</b> — ${dev?'developed on scroll':'halftone — scroll to develop'}</div>
+  <div class="num it-serif" style="left:16px;top:${top+ch+38}px;font-size:96px">${pad(i+1)}<small>/ ${pad(NT)}</small></div>
+  <div class="name" style="left:20px;top:${top+ch+122}px">${c.title}</div>
+  <div class="niche it-serif" style="left:20px;top:${top+ch+170}px">${c.niche.toLowerCase()}</div>
+  <div class="spec" style="left:20px;top:${top+ch+210}px;width:350px">
+   <div class="r"><span class="mono" style="font-size:9.5px">Scope</span><span class="v">${c.services.join(' · ')}</span></div>
+   <div class="r" style="border-bottom:1px solid var(--line)"><span class="mono" style="font-size:9.5px">Built with</span><span class="v">${c.built}</span></div></div>
+  <div class="links" style="left:20px;top:${top+ch+300}px">${linkHTML(c)}</div>`;
+ }
+ return h;
+}
+let lens=null;
+if(!M && S==='default'){
+ add(`<div class="ttl" style="left:58px;top:118px">Selected <em>work</em><sup>(${pad(NT)})</sup></div>
+ <div class="a mono" style="left:1180px;top:132px;line-height:1.7;width:420px">Featured cases — full spreads.<br>Everything else lives in <span class="ox">/ all work</span> below.</div>
+ <div class="a mono" style="right:64px;top:132px"><b>${pad(1)}</b> / ${pad(NT)}</div>`);
+ add(spread(0,272,false));
+}
+if(!M && S==='case'){
+ add(`<div class="a mono" style="right:64px;top:104px"><b>${pad(I+1)}</b> / ${pad(NT)}</div>`);
+ add(spread(I,148,false));
+ const nx = I+1<NT ? `Next — <b>${pad(I+2)} ${CASES[I+1].title}</b> ↓` : `Next — <b class="ox">/ all work (${pad(NT)})</b> ↓`;
+ const rt = I+1<NT ? `( scroll ) — then <span class="ox">/ all work (${pad(NT)})</span>` : `( scroll ) — the full index`;
+ add(`<div class="rule" style="left:64px;right:64px;top:992px"></div><div class="a mono" style="left:64px;top:1016px">${nx}</div><div class="a mono" style="right:64px;top:1016px">${rt}</div>`);
+ if(!NOLENS) lens={target:'cv'+I,fx:0.62,fy:0.5,r:200,k:1.1,label:'( hover ) developing — ×1.1'};
+}
+if(!M && S==='index'){
+ add(`<div class="ttl" style="left:58px;top:128px">/ All <em>work</em><sup>(${pad(NT)})</sup></div>
+ <div class="a mono" style="left:1180px;top:142px;line-height:1.7;width:520px">The full index. New cases are added here first —<br>featured ones also get a spread above.</div>`);
+ let rows=`<div class="row mono" style="height:40px;border-top:0"><span>No.</span><span>Project</span><span>Niche</span><span>Scope</span><span style="text-align:right">Links</span></div>`;
+ CASES.forEach((c,i)=>{ const hot=!NOLENS&&i==1;
+  rows+=`<div class="row ${hot?'hot':''}"><span class="n">${pad(i+1)}</span><span class="t">${hot?`<em>${c.title}</em>`:c.title}</span><span class="d">${c.niche}</span><span class="d">${c.services.join(' · ')}</span><span class="l"><span class="sl"><b style="font-size:20px">/</b>Behance <span class="ar">↗</span>${c.behance?'':'<span class="ph">(soon)</span>'}</span>${c.live?`<span class="sl"><b style="font-size:20px">/</b>Live <span class="ar">↗</span></span>`:`<span class="tag mono">concept</span>`}</span></div>`;});
+ rows+=`<div class="row ghost"><span class="n">${pad(NT+1)}</span><span class="t">Your project</span><span class="d" style="color:var(--mute)">Next case — slot open</span><span class="d" style="color:var(--mute)">Brand · Website · Store</span><span class="l"><span class="sl"><b style="font-size:20px">/</b>Discuss a project <span class="ar">↗</span></span></span></div>`;
+ add(`<div class="idx" style="left:64px;right:64px;top:300px">${rows}</div>`);
+ add(`<div class="a serif" style="left:64px;top:900px;font-size:34px">hover a row — the lens previews the cover</div><div class="a sl" style="right:64px;top:906px;font-size:21px;font-weight:500"><b>/</b>Discuss a project <span class="ox">↗</span></div>`);
+ add(`<div class="a mono" style="left:64px;top:1016px">Featured: <b>01–${pad(NT)}</b> &nbsp;·&nbsp; full index: <b>${pad(NT)} projects</b></div><div class="a mono" style="right:64px;top:1016px">( 03 — Services ) next ↓</div><div class="rule" style="left:64px;right:64px;top:992px"></div>`);
+ if(!NOLENS) lens={row:1,r:150};
+}
+if(M && S==='default'){
+ add(`<div class="ttl" style="left:18px;top:84px">Selected <em>work</em><sup>(${pad(NT)})</sup></div>
+ <div class="a mono" style="left:20px;top:146px;font-size:9.5px">Featured cases · <span class="ox">/ all work</span> below</div><div class="a mono" style="right:20px;top:146px;font-size:9.5px"><b>01</b> / ${pad(NT)}</div>`);
+ add(spread(0,190,false));
+}
+if(M && S==='scrolled'){
+ add(`<div class="a mono" style="right:20px;top:72px;font-size:9.5px"><b>02</b> / ${pad(NT)}</div>`);
+ add(spread(1,100,true));
+ add(`<div class="cover" style="left:20px;top:700px;width:350px;height:58px"><img src="ht_dolce.png" style="object-fit:cover;object-position:50% 0;height:242px"></div><div class="crop tl" style="left:12px;top:692px;width:12px;height:12px"></div>`);
+ add(`<div class="rule" style="left:20px;right:20px;top:770px"></div><div class="a mono" style="left:20px;top:782px;font-size:9.5px">Next — <b>03 Dolce Vita</b> ↓</div><div class="a mono" style="right:20px;top:782px;font-size:9.5px">then <span class="ox">/ all work (${pad(NT)})</span></div>`);
+}
+root.innerHTML=H;
+document.fonts.ready.then(()=>{
+ if(!lens) return;
+ const mk=(c,st,h)=>{const d=document.createElement('div');d.className=c;Object.assign(d.style,st);d.innerHTML=h||'';document.body.appendChild(d);return d;};
+ if(lens.target){
+  const el=document.getElementById(lens.target), b=el.getBoundingClientRect();
+  const cx=Math.round(b.left+b.width*lens.fx), cy=Math.round(b.top+b.height*lens.fy), r=lens.r;
+  const w=mk('lensw',{clipPath:`circle(${r}px at ${cx}px ${cy}px)`});
+  const im=document.createElement('img'); im.src='cv_'+CASES[I].cover+'.jpg';
+  Object.assign(im.style,{position:'absolute',left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',transformOrigin:`${cx-b.left}px ${cy-b.top}px`,transform:`scale(${lens.k})`});
+  w.appendChild(im);
+  mk('ring',{left:cx-r+'px',top:cy-r+'px',width:2*r+'px',height:2*r+'px'});
+  mk('tk',{left:cx+'px',top:cy-r-28+'px',width:'1px',height:'12px'});mk('tk',{left:cx+'px',top:cy+r+16+'px',width:'1px',height:'12px'});
+  mk('tk',{left:cx-r-28+'px',top:cy+'px',width:'12px',height:'1px'});mk('tk',{left:cx+r+16+'px',top:cy+'px',width:'12px',height:'1px'});
+  mk('cdot',{left:cx-5+'px',top:cy-5+'px'});
+  mk('pill mono',{left:cx+r*0.6+'px',top:cy+r*0.85+'px'},lens.label);
+ } else {
+  const row=document.querySelectorAll('.row')[lens.row+1].getBoundingClientRect();
+  const cx=1180, cy=Math.round(row.top+row.height/2), r=lens.r, px=cx+0, py=cy;
+  // floating lens preview: cover cropped inside circle
+  const w=mk('lensw',{clipPath:`circle(${r}px at ${px}px ${py}px)`});
+  const im=document.createElement('img'); im.src='cv_'+CASES[lens.row].cover+'.jpg';
+  Object.assign(im.style,{position:'absolute',left:px-r*1.45+'px',top:py-r+'px',width:r*2.9+'px',height:r*2+'px',objectFit:'cover'});
+  w.appendChild(im);
+  mk('ring',{left:px-r+'px',top:py-r+'px',width:2*r+'px',height:2*r+'px'});
+  mk('cdot',{left:px-5+'px',top:py-5+'px'});
+  mk('pill mono',{left:px+r*0.55+'px',top:py+r*0.85+'px'},'( preview ) Mark Hollis — open case ↗');
+ }
+});
+</script></body></html>

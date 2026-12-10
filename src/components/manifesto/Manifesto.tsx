@@ -183,6 +183,8 @@ export function Manifesto() {
   const sectionRef = useRef<HTMLElement>(null);
   const desktopRef = useRef<HTMLDivElement>(null);
   const mobileRef = useRef<HTMLDivElement>(null);
+  const textBlockRef = useRef<HTMLHeadingElement>(null);
+  const textLensRef = useRef<HTMLDivElement>(null);
 
   const dWordRefs = useRef<(HTMLElement | null)[]>([]);
   const mWordRefs = useRef<(HTMLElement | null)[]>([]);
@@ -220,6 +222,17 @@ export function Manifesto() {
     };
   }, []);
 
+  /** Keep lens layer pixel-aligned with the headline box (same size/position). */
+  const syncTextLensRect = useCallback(() => {
+    const text = textBlockRef.current;
+    const lens = textLensRef.current;
+    if (!text || !lens) return;
+    lens.style.left = `${text.offsetLeft}px`;
+    lens.style.top = `${text.offsetTop}px`;
+    lens.style.width = `${text.offsetWidth}px`;
+    lens.style.height = `${text.offsetHeight}px`;
+  }, []);
+
   const measure = useCallback(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -238,7 +251,8 @@ export function Manifesto() {
       frame.style.transformOrigin = "top left";
     }
     if (other) other.style.transform = "none";
-  }, []);
+    syncTextLensRect();
+  }, [syncTextLensRect]);
 
   useLayoutEffect(() => {
     measure();
@@ -250,6 +264,7 @@ export function Manifesto() {
     // Catch late layout / font / browser chrome changes
     const ro = new ResizeObserver(() => measure());
     if (sectionRef.current) ro.observe(sectionRef.current);
+    if (textBlockRef.current) ro.observe(textBlockRef.current);
     return () => {
       window.removeEventListener("resize", onResize);
       ro.disconnect();
@@ -527,6 +542,7 @@ export function Manifesto() {
           </div>
 
           <h2
+            ref={textBlockRef}
             className={`${styles.a} ${styles.textBlock}`}
             data-m="text"
             data-lens="text"
@@ -542,6 +558,7 @@ export function Manifesto() {
           </h2>
 
           <div
+            ref={textLensRef}
             className={styles.textLensLayer}
             data-lens-surface="text"
             aria-hidden

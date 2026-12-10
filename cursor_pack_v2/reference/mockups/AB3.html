@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="paper_base.css">
+<style>
+em,.em{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.02em;font-variation-settings:"SOFT" 50,"opsz" 144}
+.ttl{font-weight:600;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.ttl em{color:var(--ox);letter-spacing:-.03em}
+.ph{position:absolute;overflow:hidden;z-index:5}
+.ph img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ring{position:absolute;border-radius:50%;border:1px solid #ECE8E0;z-index:7;box-shadow:0 0 0 1px rgba(18,18,17,.35),0 20px 40px rgba(18,18,17,.18)}
+.cdot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ox);z-index:8;box-shadow:0 0 0 3px rgba(236,232,224,.75)}
+.body{color:var(--ink);font-weight:400;letter-spacing:-.012em}
+.body em{color:var(--ox);font-size:1.12em;line-height:1}
+.body p+p{margin-top:.7em}
+.links{display:flex}
+.links .sl{font-weight:500;color:var(--ink);text-decoration:none}
+.pets{display:flex}
+.pet .im{position:relative;overflow:hidden}
+.pet .im img{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .5s}
+.pet .im .c{opacity:0}
+.pet.on .im .c{opacity:1}
+.pet.on .im .h{opacity:0}
+.pet .cap{font-family:'Fraunces';font-style:italic;font-weight:300;font-variation-settings:"SOFT" 50,"opsz" 144;color:#3C3A36;line-height:1.25}
+/* desktop */
+body.d{width:1920px;height:1080px}
+.d .ttl{font-size:128px}.d .ttl em{font-size:150px}
+.d .body{font-size:27px;line-height:1.4}
+.d .pets{gap:28px}.d .pet{width:188px}.d .pet .im{height:235px}.d .pet .cap{font-size:17px;margin-top:12px}
+.d .links{flex-direction:column;gap:14px}.d .links .sl{font-size:22px}
+/* mobile */
+body.m{width:390px;height:844px}
+.m #col{position:absolute;left:0;top:0;width:390px}
+.m .ttl{font-size:54px}.m .ttl em{font-size:64px}
+.m .body{font-size:17.5px;line-height:1.42}
+.m .pets{gap:10px}.m .pet{width:110px}.m .pet .im{height:138px}.m .pet .cap{font-size:13px;margin-top:8px}
+.m .links{flex-direction:column;gap:12px}.m .links .sl{font-size:18px}
+</style></head><body>
+<div id="root"></div>
+<div class="fibre"></div><div class="paper"></div>
+<script>
+const q=new URLSearchParams(location.search); const M=q.get('v')==='m'; const S=q.get('s')||'default';
+document.body.className=M?'m':'d';
+const P=M?20:64; let H='';
+const LX=.33, LY=.33;
+const photo=(x,y,w,h,lens,r)=>{
+ let s=`<div class="ph" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="ab3_halftone.png">`;
+ if(lens){const cx=w*LX, cy=h*LY;
+  s+=`<div style="position:absolute;inset:0;clip-path:circle(${r}px at ${cx}px ${cy}px)"><img src="ab3_color.jpg" style="transform-origin:${cx}px ${cy}px;transform:scale(1.12)"></div>`;}
+ s+=`</div>`;
+ if(lens){const cx=x+w*LX, cy=y+h*LY; s+=`<div class="ring" style="left:${cx-r}px;top:${cy-r}px;width:${2*r}px;height:${2*r}px"></div>`;}
+ return s;};
+const BODY=`<p>Independent designer &amp; developer. I design everything <em>by hand</em> in Figma and build it myself — in Tilda, Framer or code. I’m also a design curator who teaches other designers Figma, and the founder of <em>Nucleus Design</em> studio.</p>
+<p>Outside the screen: two cats, new cities, and a job I <em>genuinely love</em>.</p>`;
+const PETS=[['hw','Oct 31 — a little makeup'],['sm','The Siamese — chief art director'],['tt','The tortie — quality control']];
+const devPet = q.get('pet'); // which pet is developed (hover / tap)
+const petsHTML=`<div class="pets">${PETS.map(([k,c])=>`<div class="pet ${devPet===k?'on':''}"><div class="im"><img class="h" src="ab2_${k}_h.png"><img class="c" src="ab2_${k}_c.jpg"></div><div class="cap">${c}</div></div>`).join('')}</div>`;
+const LINKS=`<div class="links"><a class="sl" href="https://www.behance.net/nikitauxui" target="_blank"><b>/</b>Behance <span class="ox">↗</span></a><a class="sl" href="https://t.me/NucleusDesign" target="_blank"><b>/</b>Telegram channel <span class="ox">↗</span></a></div>`;
+const head=`<div class="rule" style="left:${P}px;right:${P}px;top:${M?40:64}px"></div>
+<div class="a mono" style="left:${P}px;top:${M?54:80}px"><span class="ox">(</span> 05 — About <span class="ox">)</span></div>
+${M?'':`<div class="a mono" style="left:50%;transform:translateX(-50%);top:80px">Nikita — Portfolio, Vol. 01</div>`}
+<div class="a mono" style="right:${P}px;top:${M?54:80}px">p. 06</div>`;
+const lensOn = S==='lens';
+if(!M){
+ H+=head;
+ H+=photo(64,140,600,750,lensOn,150);
+ H+=`<div class="a mono" style="left:64px;top:910px">Fig. 06 — ${lensOn?'developed under the lens':'hover to develop'}</div>`;
+ H+=`<div class="a" style="left:820px;top:150px;width:1000px">
+  <div class="ttl">Hi, I’m <em>Nikita</em></div>
+  <div class="body" style="margin-top:52px;width:900px">${BODY}</div></div>
+ <div class="a" style="left:820px;top:${890-235}px">${petsHTML}</div>
+ <div class="a mono" style="left:820px;top:${890-235-30}px">( Off the screen )</div>
+ <div class="a" style="left:1560px;top:${890-70}px">${LINKS}</div>`;
+ H+=`<div class="rule" style="left:${P}px;right:${P}px;top:992px"></div>
+ <div class="a mono" style="left:${P}px;top:1016px">Nikita — designer &amp; developer</div>
+ <div class="a mono" style="right:${P}px;top:1016px">( 06 — Contact ) next ↓</div>`;
+ if(lensOn) H+=`<div class="cdot" style="left:${64+600*LX+150*0.707-6}px;top:${140+750*LY+150*0.707-6}px"></div>`;
+}else{
+ const off = S==='default'?0:+(q.get('y')||520);
+ let C=head;
+ C+=`<div class="a ttl" style="left:18px;top:84px">Hi, I’m<br><em>Nikita</em></div>`;
+ C+=photo(20,232,350,438,lensOn,78);
+ C+=`<div class="a mono" style="left:20px;top:682px;font-size:9.5px">Fig. 06 — ${lensOn?'developed under the lens':'tap to develop'}</div>`;
+ C+=`<div class="a" style="left:20px;top:728px;width:350px">
+   <div class="body">${BODY}</div>
+   <div class="mono" style="margin-top:36px;margin-bottom:12px;font-size:9.5px">( Off the screen )</div>
+   ${petsHTML}
+   <div style="margin-top:34px">${LINKS}</div>
+   <div class="rule" style="position:relative;margin-top:34px"></div>
+   <div class="mono" style="margin-top:14px;font-size:9.5px;text-align:right">( 06 — Contact ) next ↓</div></div>`;
+ H+=`<div id="col" style="transform:translateY(${-off}px);height:1600px">${C}</div>`;
+}
+document.getElementById('root').innerHTML=H;
+</script></body></html>

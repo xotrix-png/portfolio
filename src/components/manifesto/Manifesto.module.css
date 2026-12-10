@@ -243,7 +243,8 @@
   left: 420px;
   top: 128px;
   width: 1436px;
-  height: 547px;
+  height: auto;
+  overflow: visible;
   z-index: 8;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 600;
@@ -257,6 +258,8 @@
 .textLine {
   display: block;
   white-space: nowrap;
+  padding-bottom: 0.12em;
+  overflow: visible;
 }
 
 .word {
@@ -527,7 +530,7 @@
 
 /* Text lens surface — chrome lives in SiteCursor; this is content only */
 .textBlock[data-active] {
-  /* Punch a hole so original dotted/solid layers don't ghost under the loupe */
+  /* Fully hide original under the loupe so scaled clone can't double */
   -webkit-mask-image: radial-gradient(
     circle var(--lr, 90px) at var(--lx) var(--ly),
     transparent 99.5%,
@@ -540,20 +543,26 @@
   );
 }
 
+/*
+  Lens layer: unscaled clip circle only.
+  Paper + grain fill the circle; clone inside is scaled ×1.16 (no clip on clone).
+*/
 .textLensLayer {
   position: absolute;
   left: 420px;
   top: 128px;
   width: 1436px;
-  height: 547px;
+  height: auto;
   z-index: 20;
   pointer-events: none;
   user-select: none;
   opacity: 0;
   overflow: visible;
   transition: opacity 0.25s ease;
-  /* ONE unscaled circle clips both glass and clone → exact match with the
-     hole in .textBlock and with the 180px ring (no double letters) */
+  background-color: #ece8e0;
+  background-image: url("/img/paper-fibre.svg"), url("/img/paper-grain.svg");
+  background-size: 900px 900px, 400px 400px;
+  background-repeat: repeat, repeat;
   -webkit-clip-path: circle(var(--lr, 90px) at var(--lx) var(--ly));
   clip-path: circle(var(--lr, 90px) at var(--lx) var(--ly));
 }
@@ -563,14 +572,12 @@
 }
 
 .textLensGlass {
-  position: absolute;
-  inset: 0;
-  background: #ece8e0;
+  display: none;
 }
 
 .textLensClone {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 600;
   font-size: 94px;
@@ -579,7 +586,8 @@
   text-transform: uppercase;
   color: #121211;
   transform: scale(1.16);
-  /* no clip here: a clip on a scaled element is scaled too (r≈104px) */
+  transform-origin: var(--lx) var(--ly);
+  /* clip lives on .textLensLayer only — never on this scaled clone */
 }
 
 .cloneWord {

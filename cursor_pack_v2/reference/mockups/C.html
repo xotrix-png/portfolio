@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="paper_base.css">
+<style>
+em,.em{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.02em;font-variation-settings:"SOFT" 50,"opsz" 144}
+.ttl{font-weight:600;text-transform:uppercase;letter-spacing:-.05em;line-height:.86}
+.ttl em{color:var(--ox);letter-spacing:-.03em}
+.lead{color:var(--ink);font-weight:400;letter-spacing:-.012em}
+.sl{font-weight:500;color:var(--ink);text-decoration:none}
+.cts{display:flex}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:100px;padding:9px 16px 9px 14px;white-space:nowrap}
+.pill .live{position:relative;width:8px;height:8px;flex:none}
+.pill .live i{position:absolute;inset:0;border-radius:50%;background:var(--ox)}
+.pill .live b{position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ox);opacity:.35;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.72);opacity:.45}70%{transform:scale(1.35);opacity:0}100%{transform:scale(1.35);opacity:0}}
+.pill .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.form .row{margin-bottom:28px}
+.form .lab{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:2px}
+.form .row.on .lab{color:var(--ox)}
+.form .fld{display:block;width:100%;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--ink);font-family:'Inter Tight',sans-serif;font-weight:400;letter-spacing:-.015em;padding:8px 0 12px;border-radius:0;outline:none;box-shadow:none;appearance:none;-webkit-appearance:none;caret-color:transparent}
+.form .row.on .fld{border-bottom-color:var(--ox)}
+.form textarea.fld{resize:none;line-height:1.4}
+.form .go{display:inline-block;margin-top:8px;font-weight:500;color:var(--ink);text-decoration:none}
+.cur{position:absolute;z-index:40;pointer-events:none}
+.cur .d{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ox)}
+.cur .l{position:absolute;left:16px;top:-11px;background:var(--ox);color:#ECE8E0;border-radius:20px;padding:5px 11px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.foot a{color:var(--ink);text-decoration:none}
+.foot .sl b{font-size:1.15em;vertical-align:-.08em;margin-right:.25em}
+.lang b{color:var(--ink);font-weight:500}
+.colo{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-variation-settings:"SOFT" 50,"opsz" 144;color:#3C3A36;text-transform:none;letter-spacing:0;font-size:16px}
+/* desktop */
+body.d{width:1920px;height:1080px}
+.d .ttl{font-size:200px}.d .ttl em{font-size:236px}
+.d .lead{font-size:27px;line-height:1.4}
+.d .cts{flex-direction:column;gap:16px}.d .cts .sl{font-size:22px}
+.d .form .fld{font-size:22px}
+.d .form textarea.fld{height:108px}
+.d .form .go{font-size:22px}
+/* mobile */
+body.m{width:390px;height:844px}
+.m #col{position:absolute;left:0;top:0;width:390px}
+.m .ttl{font-size:64px}.m .ttl em{font-size:76px}
+.m .lead{font-size:17.5px;line-height:1.42}
+.m .cts{flex-direction:column;gap:12px}.m .cts .sl{font-size:18px}
+.m .form .fld{font-size:17px}
+.m .form textarea.fld{height:110px}
+.m .form .go{font-size:18px}
+.m .form .row{margin-bottom:22px}
+.m .pill{padding:8px 13px 8px 12px}
+.m .pill .t{font-size:9.5px}
+</style></head><body>
+<div id="root"></div>
+<div class="fibre"></div><div class="paper"></div>
+<script>
+const q=new URLSearchParams(location.search); const M=q.get('v')==='m'; const S=q.get('s')||'default';
+document.body.className=M?'m':'d';
+const P=M?20:64, HOVER=S==='hover'; let H='';
+const head=`<div class="rule" style="left:${P}px;right:${P}px;top:${M?40:64}px"></div>
+<div class="a mono" style="left:${P}px;top:${M?54:80}px"><span class="ox">(</span> 06 — Contact <span class="ox">)</span></div>
+${M?'':`<div class="a mono" style="left:50%;transform:translateX(-50%);top:80px">Nikita — Portfolio, Vol. 01</div>`}
+<div class="a mono" style="right:${P}px;top:${M?54:80}px">p. 07</div>`;
+const pill=`<div class="pill"><span class="live"><i></i><b></b></span><span class="t">Open for projects — Q1 2027</span></div>`;
+const MAIL='nucleusdesigncom@gmail.com';
+const links=`<div class="cts">
+<a class="sl" href="mailto:${MAIL}"><b>/</b>${MAIL} <span class="ox">↗</span></a>
+<a class="sl" href="https://t.me/NucleusDesign" target="_blank"><b>/</b>t.me/NucleusDesign <span class="ox">↗</span></a>
+</div>`;
+const form=`<form class="form" autocomplete="off" onsubmit="return false">
+<div class="row${HOVER?' on':''}"><label class="lab" for="nm">Name</label><input class="fld" id="nm" name="name" type="text" value="${HOVER?'Anna':''}" spellcheck="false"></div>
+<div class="row"><label class="lab" for="ct">Contact (email or Telegram)</label><input class="fld" id="ct" name="contact" type="text" spellcheck="false"></div>
+<div class="row"><label class="lab" for="pr">About the project</label><textarea class="fld" id="pr" name="project"></textarea></div>
+<a class="sl go" href="#"><b>/</b>Send brief <span class="ox">↗</span></a>
+</form>`;
+const footInner=`<div class="mono">© 2026 Nikita — Nucleus Design</div>
+<a class="sl" href="https://www.behance.net/nikitauxui" target="_blank" style="font-size:13px"><b>/</b>Behance <span class="ox">↗</span></a>
+<div class="mono lang"><b>EN</b> / RU</div>
+<div class="colo">Designed by hand in Figma. Built in code.</div>
+<a class="mono" href="#" style="color:var(--ink);text-decoration:none">Back to top ↑</a>`;
+if(!M){
+ H+=head;
+ H+=`<div class="a ttl" id="copyMail" style="left:64px;top:148px;cursor:pointer">Let’s <em>talk</em></div>`;
+ H+=`<div class="a" style="left:auto;right:64px;top:228px">${pill}</div>`;
+ H+=`<div class="a lead" style="left:64px;top:470px;width:780px">For branding, landing pages, multipage sites and e-commerce — write me. I design and build it myself.</div>`;
+ H+=`<div class="a" style="left:64px;top:620px">${links}</div>`;
+ H+=`<div class="a" style="left:1060px;top:470px;width:796px">${form}</div>`;
+ H+=`<div class="rule" style="left:${P}px;right:${P}px;top:992px"></div>
+ <div class="a foot" style="left:${P}px;right:${P}px;top:1014px;display:flex;align-items:baseline;justify-content:space-between;gap:32px">${footInner}</div>`;
+ if(HOVER) H+=`<div class="cur" id="cur"><div class="d"></div><div class="l">click to copy email</div></div>`;
+}else{
+ let C=head;
+ C+=`<div class="ttl" id="copyMail" style="margin:84px 20px 0;cursor:pointer">Let’s<br><em>talk</em></div>`;
+ C+=`<div style="margin:22px 20px 0">${pill}</div>`;
+ C+=`<div class="lead" style="margin:28px 20px 0;width:350px">For branding, landing pages, multipage sites and e-commerce — write me. I design and build it myself.</div>`;
+ C+=`<div style="margin:28px 20px 0">${links}</div>`;
+ C+=`<div style="margin:128px 20px 0">${form}</div>`;
+ C+=`<div class="rule" style="position:relative;margin:40px 20px 0"></div>
+ <div class="foot" style="margin:16px 20px 32px">
+  <div class="mono">© 2026 Nikita — Nucleus Design</div>
+  <div style="margin-top:12px"><a class="sl" href="https://www.behance.net/nikitauxui" target="_blank" style="font-size:13px"><b>/</b>Behance <span class="ox">↗</span></a></div>
+  <div class="mono lang" style="margin-top:12px"><b>EN</b> / RU</div>
+  <div class="colo" style="margin-top:14px;font-size:15px">Designed by hand in Figma. Built in code.</div>
+  <div class="mono" style="margin-top:16px;color:var(--ink)">Back to top ↑</div>
+ </div>`;
+ H+=`<div id="col">${C}</div>`;
+}
+document.getElementById('root').innerHTML=H;
+const copyEl=document.getElementById('copyMail');
+if(copyEl) copyEl.addEventListener('click',()=>navigator.clipboard.writeText(MAIL));
+document.fonts.ready.then(()=>{
+ if(HOVER){
+  const t=document.querySelector('.ttl em'); const c=document.getElementById('cur');
+  if(t&&c){const r=t.getBoundingClientRect(); c.style.left=(r.right+10)+'px'; c.style.top=(r.top+r.height*0.38)+'px';}
+ }
+ if(M && S!=='default'){
+  const col=document.getElementById('col');
+  const off=Math.max(0, col.scrollHeight-844);
+  col.style.transform='translateY('+(-off)+'px)';
+ }
+});
+</script></body></html>

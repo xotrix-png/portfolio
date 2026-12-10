@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="paper_base.css">
+<style>
+.man{position:absolute;z-index:10;font-weight:600;text-transform:uppercase;letter-spacing:-.035em}
+.man .w{display:inline;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle,#121211 0 1.05px,transparent 1.45px);background-size:4.6px 4.6px}
+.man .w.em{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.02em;font-variation-settings:"SOFT" 50,"opsz" 144;background-image:radial-gradient(circle,#7A1F1A 0 1.05px,transparent 1.45px)}
+.man .w.ser{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.02em;font-variation-settings:"SOFT" 50,"opsz" 144}
+.man .w.half{background-image:radial-gradient(circle,#121211 0 1.55px,transparent 1.9px)}
+.man .w.on{background:none;color:var(--ink)}
+.man .w.em.on{color:var(--ox)}
+.man .strike{position:relative}
+.man .strike.on:after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:3px;background:var(--ox);transform:rotate(-2deg)}
+.lensw{position:absolute;inset:0;z-index:20;pointer-events:none}
+.lensw .glass{position:absolute;inset:0;background:#F2EFE8}
+.ring{position:absolute;border-radius:50%;border:1px solid var(--ink);z-index:22;box-shadow:0 18px 40px rgba(18,18,17,.12)}
+.ring:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(18,18,17,.35)}
+.tk{position:absolute;background:var(--ox);z-index:23}
+.cdot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--ox);z-index:24;box-shadow:0 0 0 3px rgba(236,232,224,.7)}
+.pill{position:absolute;z-index:24;background:var(--ink);color:var(--paper);padding:6px 11px;border-radius:20px;white-space:nowrap}
+.fig img{display:block;width:100%;height:100%;object-fit:cover}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;z-index:10}
+.it{border-top:1px solid var(--line2);padding-top:14px}
+.it .h{display:flex;justify-content:space-between}
+.it .h .n{color:var(--ox)}
+.it .t{font-weight:600;text-transform:uppercase;letter-spacing:-.02em;margin-top:12px}
+.it .t em{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;color:var(--ox);font-variation-settings:"SOFT" 50,"opsz" 144;letter-spacing:-.01em}
+.it p{color:#3C3A36;line-height:1.5;margin-top:8px}
+.it.dim .t,.it.dim p{opacity:.38}
+.prog{position:absolute;height:1px;background:var(--line);z-index:10}
+.prog i{position:absolute;left:0;top:-1px;height:3px;background:var(--ox)}
+/* desktop */
+body.d{width:1920px;height:1080px}
+.d .man{left:420px;top:128px;width:1436px;font-size:94px;line-height:.97}
+.d .man .w.em,.d .man .w.ser{font-size:112px;line-height:0}
+.d .items{position:absolute;left:420px;right:64px;top:790px}
+.d .it .t{font-size:22px}.d .it .t em{font-size:27px}.d .it p{font-size:15.5px}
+/* mobile */
+body.m{width:390px;height:844px}
+.m .man{left:20px;top:112px;width:350px;font-size:33px;line-height:1}
+.m .man .w{background-size:3.2px 3.2px;background-image:radial-gradient(circle,#121211 0 .75px,transparent 1.05px)}
+.m .man .w.em{background-image:radial-gradient(circle,#7A1F1A 0 .75px,transparent 1.05px)}
+.m .man .w.half{background-image:radial-gradient(circle,#121211 0 1.1px,transparent 1.35px)}
+.m .man .w.on{background:none}
+.m .man .w.em,.m .man .w.ser{font-size:40px;line-height:0}
+.m .man .strike.on:after{height:2px}
+.m .items{position:absolute;left:20px;right:20px;top:500px;grid-template-columns:1fr;gap:0}
+.m .it{padding:10px 0 11px}
+.m .it .t{font-size:16px;margin-top:6px}.m .it .t em{font-size:19px}.m .it p{font-size:12.5px;margin-top:3px}
+</style></head><body>
+<div id="root"></div>
+<div class="fibre"></div><div class="paper"></div>
+<script>
+const q=new URLSearchParams(location.search); const M=q.get('v')==='m'; const S=q.get('s')||'default';
+document.body.className=M?'m':'d';
+const root=document.getElementById('root');
+const P=M?20:64;
+let H='';
+// header
+H+=`<div class="rule" style="left:${P}px;right:${P}px;top:${M?40:64}px"></div>`;
+H+=`<div class="a mono" style="left:${P}px;top:${M?54:80}px"><span class="ox">(</span> 01 — Manifesto <span class="ox">)</span></div>`;
+if(!M) H+=`<div class="a mono" style="left:50%;transform:translateX(-50%);top:80px">Nikita — Portfolio, Vol. 01</div>`;
+H+=`<div class="a mono" style="right:${P}px;top:${M?54:80}px">p. 02</div>`;
+if(!M){
+ H+=`<div class="a fig" style="left:64px;top:140px;width:260px;height:325px"><img src="M_fig_halftone.png"></div>
+ <div class="crop tl" style="left:52px;top:128px"></div><div class="crop tr" style="left:318px;top:128px"></div>
+ <div class="crop bl" style="left:52px;top:459px"></div><div class="crop br" style="left:318px;top:459px"></div>
+ <div class="a mono" style="left:64px;top:484px;width:260px;line-height:1.6"><b>Fig. 02</b> — the hand that draws<br>every layout. Halftone, 65 lpi.</div>
+ <div class="a serif" style="left:64px;top:560px;font-size:24px;line-height:1.1;width:260px">no templates were<br>harmed in the making</div>`;
+}
+// manifesto words: [e]=ember italic, [s]=serif italic ink, ~strike~
+const TXT="Every layout is drawn [e:by hand] in Figma — no templates, no ~AI slop~. Then I build it [e:myself]: in Tilda, in Framer, or in clean code. [s:One person,] from first sketch to live site.";
+const words=[];
+TXT.replace(/\[(e|s):([^\]]+)\]([^\s]*)|~([^~]+)~([^\s]*)|(\S+)/g,(m,k,a,suf,st,suf2,b)=>{
+  if(k){const p=a.split(' ');p.forEach((x,i)=>words.push({t:x+(i==p.length-1?suf:''),c:k=='e'?'em':'ser'}));}
+  else if(st){st.split(' ').forEach((x,i,arr)=>words.push({t:x+(i==arr.length-1?suf2:''),c:'strike'}));}
+  else words.push({t:b,c:''});});
+const N=words.length;
+H+=`<div class="man" id="man">`+words.map((w,i)=>`<span class="w ${w.c}" data-i="${i}">${w.t}</span>`).join(' ')+`</div>`;
+// items
+const its=[['01','Design','drawn <em>by hand</em>','Original layouts, made in Figma. No templates, no generated filler.'],
+ ['02','No-code','Tilda <em>&amp;</em> Framer','Fast to launch, easy for you to edit and update yourself.'],
+ ['03','Code','custom <em>builds</em>','Hand-built sites with AI-assisted development. Clean, fast, alive.']];
+H+=`<div class="items" id="items">`+its.map(x=>`<div class="it"><div class="h mono"><span><span class="n">${x[0]}</span> — ${x[1]}</span><span class="sl"><b style="font-size:14px">/</b></span></div><div class="t">${x[2]}</div><p>${x[3]}</p></div>`).join('')+`</div>`;
+// bottom
+const by=M?800:1006;
+H+=`<div class="rule" style="left:${P}px;right:${P}px;top:${by-14}px"></div>`;
+H+=`<div class="prog" style="left:${P}px;right:${P}px;top:${by-14}px"><i id="prog"></i></div>`;
+H+=`<div class="a sl" style="left:${P}px;top:${by+(M?4:10)}px;font-size:${M?16:20}px;font-weight:500"><b>/</b>Selected work <span class="ox">↓</span></div>`;
+H+=`<div class="a mono" style="right:${P}px;top:${by+(M?9:18)}px">${M?'( 03 projects )':'( 02 — Selected work, 03 projects ) next'}</div>`;
+root.innerHTML=H;
+const R = S==='default' ? 4 : (M?29:20);
+document.querySelectorAll('#man .w').forEach(s=>{const i=+s.dataset.i; if(i<R) s.classList.add('on'); else if(i<R+2) s.classList.add('half');});
+document.getElementById('prog').style.width=(R/N*100)+'%';
+document.querySelectorAll('.it').forEach((it,i)=>{ const lim = S==='default'?1:(M?3:2); if(i>=lim) it.classList.add('dim'); });
+document.fonts.ready.then(()=>{
+ const man=document.getElementById('man'); const mr=man.getBoundingClientRect();
+ if(!M){ // move items under text
+   const it=document.getElementById('items'); it.style.top=Math.max(mr.bottom+90,800)+'px'; }
+ if(S==='active' && !M){
+  const tw=[...man.querySelectorAll('.w')].find(x=>x.textContent===(q.get('word')||'code.')).getBoundingClientRect();
+  const cx=Math.round(tw.left+tw.width*0.5), cy=Math.round(tw.top+tw.height*0.55), r=160, k=1.16;
+  const wrap=document.createElement('div'); wrap.className='lensw'; wrap.style.clipPath=`circle(${r}px at ${cx}px ${cy}px)`;
+  wrap.innerHTML='<div class="glass"></div>';
+  const cl=man.cloneNode(true); cl.id='man2'; cl.querySelectorAll('.w').forEach(s=>s.classList.add('on'));
+  cl.style.transformOrigin=`${cx-mr.left}px ${cy-mr.top}px`; cl.style.transform=`scale(${k})`;
+  wrap.appendChild(cl); document.body.appendChild(wrap);
+  const add=(c,st,h)=>{const d=document.createElement('div');d.className=c;Object.assign(d.style,st);d.innerHTML=h||'';document.body.appendChild(d);};
+  add('ring',{left:cx-r+'px',top:cy-r+'px',width:2*r+'px',height:2*r+'px'});
+  add('tk',{left:cx+'px',top:cy-r-26+'px',width:'1px',height:'12px'});add('tk',{left:cx+'px',top:cy+r+14+'px',width:'1px',height:'12px'});
+  add('tk',{left:cx-r-26+'px',top:cy+'px',width:'12px',height:'1px'});add('tk',{left:cx+r+14+'px',top:cy+'px',width:'12px',height:'1px'});
+  add('cdot',{left:cx-5+'px',top:cy-5+'px'});
+  add('pill mono',{left:cx+r*0.62+'px',top:cy+r*0.86+'px',color:'#ECE8E0'},'( read closer ) ×1.16');
+ }
+ if(S==='active' && M){ // drifting loupe follows the reading edge, no cursor
+  const tw=[...man.querySelectorAll('.w')].find(x=>x.textContent==='sketch').getBoundingClientRect();
+  const cx=Math.round(tw.left+tw.width*0.5), cy=Math.round(tw.top+tw.height*0.55), r=64, k=1.16;
+  const wrap=document.createElement('div'); wrap.className='lensw'; wrap.style.clipPath=`circle(${r}px at ${cx}px ${cy}px)`; wrap.innerHTML='<div class="glass"></div>';
+  const cl=man.cloneNode(true); cl.querySelectorAll('.w').forEach(s=>s.classList.add('on')); cl.style.transformOrigin=`${cx-mr.left}px ${cy-mr.top}px`; cl.style.transform=`scale(${k})`;
+  wrap.appendChild(cl); document.body.appendChild(wrap);
+  const d=document.createElement('div');d.className='ring';Object.assign(d.style,{left:cx-r+'px',top:cy-r+'px',width:2*r+'px',height:2*r+'px'});document.body.appendChild(d);
+ }
+});
+</script></body></html>

@@ -1,0 +1,167 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="paper_base.css">
+<style>
+em,.em{font-family:'Fraunces';font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.02em;font-variation-settings:"SOFT" 50,"opsz" 144}
+.ttl{position:absolute;font-weight:600;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;z-index:10}
+.ttl em{color:var(--ox)}
+.ttl sup{font-family:'JetBrains Mono';font-size:14px;letter-spacing:.06em;color:var(--mute);vertical-align:top;font-weight:400;margin-left:18px;position:relative;top:14px}
+/* film strip */
+.strip{position:absolute;left:0;right:0;z-index:5}
+.perf{position:absolute;left:0;right:0;opacity:.4;background-repeat:repeat-x}
+.edge{position:absolute;left:0;right:0;border-top:1px solid var(--line);}
+.track{position:absolute;top:0;left:0;display:flex;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.fr{position:relative;flex:none;border:1px solid var(--line2);background:var(--paper);display:flex;flex-direction:column;color:var(--ink);
+ --acc:var(--ox);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .35s,color .35s,box-shadow .45s}
+.fr .hd{display:flex;justify-content:space-between}
+.fr .hd .mono{color:var(--mute)}
+.fr .hd .mono.n{color:var(--acc);font-size:13px}
+.fr .sk{position:relative;color:var(--ink);opacity:.85}
+.fr .sk svg{position:absolute;inset:0;width:100%;height:100%}
+.fr .sk .c{position:absolute;width:10px;height:10px;border-color:currentColor;opacity:.6}
+.fr .sk .c.tl{left:-1px;top:-1px;border-left:1px solid;border-top:1px solid}
+.fr .sk .c.tr{right:-1px;top:-1px;border-right:1px solid;border-top:1px solid}
+.fr .sk .c.bl{left:-1px;bottom:-1px;border-left:1px solid;border-bottom:1px solid}
+.fr .sk .c.br{right:-1px;bottom:-1px;border-right:1px solid;border-bottom:1px solid}
+.fr .nm{font-weight:600;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.fr .nm em{display:block;color:var(--acc);letter-spacing:-.03em;line-height:1}
+.fr .ds{color:#3C3A36;line-height:1.45}
+.fr .get{margin-top:auto;border-top:1px solid var(--line2)}
+.fr .get .mono{color:var(--mute)}
+.fr .get .em{line-height:1.05}
+.fr .get .em i{font-style:normal;color:var(--acc);font-family:'Inter Tight';font-weight:300}
+svg .s{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+svg .a{fill:none;stroke:var(--acc);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+svg .f{fill:currentColor}
+svg .fa{fill:var(--acc)}
+svg text{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.06em;fill:currentColor;text-transform:uppercase}
+/* hover = ink */
+.fr.hv{background:var(--ink);color:#ECE8E0;border-color:var(--ink);--acc:#C46A60;transform:translateY(-18px);box-shadow:0 34px 60px -20px rgba(18,18,17,.45)}
+.fr.hv .hd .mono,.fr.hv .get .mono{color:#9C968C}
+.fr.hv .hd .mono.n{color:var(--acc)}
+.fr.hv .ds{color:#CFC9BE}
+.fr.hv .sk{color:#ECE8E0}
+.fr.hv .get{border-color:rgba(236,232,224,.3)}
+.fr.dim{opacity:.62}
+/* progress */
+.prog{position:absolute;display:flex;align-items:center;z-index:10}
+.prog .p{font-family:'JetBrains Mono';letter-spacing:.07em;color:var(--mute)}
+.prog .p.on{color:var(--ink)}
+.prog .p.now{color:var(--ox)}
+.prog .bar{height:1px;background:var(--line2);position:relative}
+.prog .bar.on{background:var(--ink)}
+.cur{position:absolute;z-index:40}
+.cur .d{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ox)}
+.cur .l{position:absolute;left:14px;top:-10px;background:var(--ox);color:#ECE8E0;border-radius:20px;padding:4px 10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+/* desktop */
+body.d{width:1920px;height:1080px}
+.d .ttl{font-size:112px}.d .ttl em{font-size:136px}
+.d .fr{width:500px;height:560px;margin-right:44px;padding:34px 38px 36px}
+.d .fr .sk{height:176px;margin-top:22px}
+.d .fr .nm{font-size:50px;margin-top:34px}.d .fr .nm em{font-size:54px}
+.d .fr .ds{font-size:16px;margin-top:14px}
+.d .fr .get{padding-top:18px}.d .fr .get .em{font-size:29px;margin-top:8px}
+.d .prog .p{font-size:11px}.d .prog .bar{width:46px;margin:0 12px}
+/* mobile */
+body.m{width:390px;height:844px}
+.m .ttl{font-size:50px}.m .ttl em{font-size:60px}.m .ttl sup{font-size:10px;top:4px;margin-left:8px}
+.m .fr{width:300px;height:466px;margin-right:16px;padding:22px 22px 22px}
+.m .fr .mono{font-size:9.5px}
+.m .fr .sk{height:136px;margin-top:14px}
+.m .fr .nm{font-size:38px;margin-top:20px}.m .fr .nm em{font-size:41px}
+.m .fr .ds{font-size:13px;margin-top:10px}
+.m .fr .get{padding-top:11px}.m .fr .get .em{font-size:23px;margin-top:5px}
+.m .fr.hv{transform:translateY(-10px)}
+.m .prog .p{font-size:9.5px}.m .prog .bar{width:22px;margin:0 7px}
+</style></head><body>
+<div id="root"></div>
+<div class="fibre"></div><div class="paper"></div>
+<script>
+const SK={
+1:`<path class="s" d="M120 40 h150 a12 12 0 0 1 12 12 v34 a12 12 0 0 1 -12 12 h-104 l-20 18 v-18 h-26 a12 12 0 0 1 -12 -12 v-34 a12 12 0 0 1 12 -12z"/>
+ <path class="s" d="M134 62 H250 M134 76 H210" opacity=".55"/>
+ <path class="a" d="M196 112 h128 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-18 v16 l-18 -16 h-92 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12z"/>
+ <path class="a" d="M212 137 H300" opacity=".6"/>`,
+2:`<rect class="s" x="96" y="34" width="134" height="100"/><path class="s" d="M108 120 L144 80 L166 102 L186 86 L218 120" opacity=".6"/>
+ <text x="252" y="100" style="font-family:Fraunces;font-style:italic;font-size:58px;text-transform:none;letter-spacing:0">Aa</text>
+ <circle cx="262" cy="150" r="11" class="f"/><circle cx="292" cy="150" r="11" class="f" opacity=".35"/><circle cx="322" cy="150" r="11" class="fa"/>`,
+3:`<rect class="s" x="86" y="36" width="210" height="130"/>
+ <path class="s" d="M102 66 H210" stroke-width="5" opacity=".8"/><path class="s" d="M102 84 H180" stroke-width="5" opacity=".8"/>
+ <path class="s" d="M102 112 H200 M102 124 H186" opacity=".45"/>
+ <rect class="a" x="94" y="56" width="124" height="38"/>
+ <rect class="s" x="318" y="36" width="58" height="130" rx="9"/><path class="s" d="M330 62 H364" stroke-width="3" opacity=".8"/><path class="s" d="M330 82 H362 M330 92 H354" opacity=".45"/>`,
+4:`<text x="96" y="118" style="font-size:52px;text-transform:none;letter-spacing:-.02em">&lt;/&gt;</text>
+ <path class="s" d="M232 40 V164 H372" opacity=".45"/>
+ <path class="a" d="M232 164 C282 164 292 40 372 40"/>
+ <circle cx="232" cy="164" r="3.5" class="fa"/><circle cx="372" cy="40" r="3.5" class="fa"/>`,
+5:`<rect class="s" x="92" y="36" width="190" height="118" rx="4"/><path class="s" d="M76 166 H298" />
+ <rect class="s" x="108" y="52" width="158" height="22" rx="11" opacity=".7"/><circle cx="124" cy="63" r="4" class="fa"/><text x="136" y="66.5" style="text-transform:none">your-site.com</text>
+ <path class="s" d="M110 98 H230 M110 112 H200" opacity=".45"/>
+ <rect class="s" x="312" y="56" width="52" height="110" rx="9"/><path class="s" d="M324 82 H352 M324 92 H346" opacity=".45"/>`
+};
+const ST=[
+ {a:'Intro',b:'& brief',d:'A call about your goals, audience and references.',g:'a clear brief'},
+ {a:'Concept',b:'& direction',d:'Moodboard and style direction — how the project should look and feel.',g:'the direction'},
+ {a:'Design',b:'in Figma',d:'First screen, revisions, then all pages — desktop & mobile.',g:'the full design'},
+ {a:'Development',b:'& motion',d:'Built on Tilda, Framer or code — with animations and interactions.',g:'a live staging site'},
+ {a:'Launch',b:'& handover',d:'Domain, cross-device QA, handover of access, short post-launch support.',g:'your site, live'}];
+document.querySelectorAll('svg text.ta');
+const q=new URLSearchParams(location.search); const M=q.get('v')==='m'; const S=q.get('s')||'default';
+document.body.className=M?'m':'d';
+const P=M?20:64; const ACT=S==='default'?0:(+(q.get('f')||3)-1); let H='';
+H+=`<div class="rule" style="left:${P}px;right:${P}px;top:${M?40:64}px"></div>
+<div class="a mono" style="left:${P}px;top:${M?54:80}px"><span class="ox">(</span> 04 — Process <span class="ox">)</span></div>
+${M?'':`<div class="a mono" style="left:50%;transform:translateX(-50%);top:80px">Nikita — Portfolio, Vol. 01</div>`}
+<div class="a mono" style="right:${P}px;top:${M?54:80}px">p. 05</div>`;
+if(!M){
+ H+=`<div class="ttl" style="left:58px;top:122px">From sketch <em>to site</em><sup>(05)</sup></div>
+ <div class="a" style="left:1300px;top:132px;width:556px"><div class="em" style="font-size:34px;line-height:1.1">From the first call to a live site — in five steps.</div></div>`;
+}else{
+ H+=`<div class="ttl" style="left:18px;top:84px">From sketch<br><em>to site</em></div>`;
+}
+// strip
+const FW=M?300:500, GAP=M?16:44, FH=M?466:560, pitch=FW+GAP;
+const sy=M?210:316;           // top of strip (perf row)
+const perfH=0, edgeH=M?18:24;
+const fy=perfH+edgeH;         // frame top within strip
+const sh=fy+FH+edgeH+perfH;
+let x0 = M ? (S==='default'?P:Math.round((390-FW)/2)-ACT*pitch) : (S==='default'?P:Math.round(960-FW/2)-ACT*pitch);
+const perfSVG=(w,h)=>'url(data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><rect x='${w*0.25}' y='${h*0.22}' width='${w*0.5}' height='${h*0.56}' rx='${h*0.12}' fill='none' stroke='#121211' stroke-width='1'/></svg>`).replace(/'/g,'%27')+')';
+const pw=M?16:26;
+let T='';
+ST.forEach((s,i)=>{
+ const hv=(S!=='default'&&i===ACT), cls=hv?'hv':'';
+ T+=`<div class="fr ${cls}">
+  <div class="hd"><span class="mono n">${String(i+1).padStart(2,'0')}</span></div>
+  <div class="sk"><svg viewBox="0 0 456 200" preserveAspectRatio="xMidYMid meet">${SK[i+1]}</svg></div>
+  <div class="nm">${s.a}<em>${s.b}</em></div>
+  <div class="ds">${s.d}</div>
+  <div class="get"><div class="mono">( You get )</div><div class="em"><i>→</i> ${s.g}</div></div></div>`;
+});
+// edge marks (film edge printing) per frame
+let E='';
+ST.forEach((s,i)=>{const x=x0+i*pitch; const n=i+1;
+ E+=`<div class="a mono" style="left:${x+(M?4:6)}px;top:${perfH+(M?3:5)}px;font-size:${M?8:9}px;opacity:.8">${n}<span style="margin-left:${M?40:90}px">${n}A</span></div>`;
+ E+=`<div class="a mono" style="left:${x+(M?4:6)}px;top:${fy+FH+(M?3:5)}px;font-size:${M?8:9}px;opacity:.8;white-space:nowrap">${M?'':'Nikita · '}Paper 05 <span class="ox">▸</span> ${String(n).padStart(2,'0')}</div>`;
+});
+H+=`<div class="strip" style="top:${sy}px;height:${sh}px"><div class="track" style="top:${fy}px;transform:translateX(${x0}px)">${T}</div></div>`;
+// progress
+let PR=''; for(let i=0;i<5;i++){const st=i<ACT?'on':(i===ACT?'now':''); PR+=`<span class="p ${st}">${i===ACT?'● ':''}${String(i+1).padStart(2,'0')}</span>`; if(i<4) PR+=`<span class="bar ${i<ACT?'on':''}"></span>`;}
+const fty=M?800:1006;
+H+=`<div class="rule" style="left:${P}px;right:${P}px;top:${fty-14}px"></div>`;
+if(!M){
+ H+=`<div class="prog" style="left:${P}px;top:${fty+8}px">${PR}</div>
+
+ <div class="a mono" style="right:${P}px;top:${fty+10}px">( 05 — About ) next ↓</div>`;
+}else{
+ H+=`<div class="prog" style="left:${P}px;top:${fty-1}px">${PR}</div>
+ <div class="a mono" style="right:${P}px;top:${fty}px;font-size:9.5px">( 05 — About ) ↓</div>
+ <div class="a mono" style="left:${P}px;top:${sy+sh+6}px;font-size:9.5px">${S==='default'?'Swipe →':'← Swipe →'}</div>`;
+}
+document.getElementById('root').innerHTML=H;
+document.fonts.ready.then(()=>{
+ if(M||S==='default') return;
+ const f=document.querySelector('.fr.hv .get').getBoundingClientRect();
+ const d=document.createElement('div');d.className='cur';d.style.left=(f.right-120)+'px';d.style.top=(f.top+52)+'px';d.innerHTML='<div class="d"></div><div class="l">drag ↔</div>';document.body.appendChild(d);
+});
+</script></body></html>
