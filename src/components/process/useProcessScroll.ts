@@ -4,10 +4,10 @@ import { useEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import chrome from "@/components/ui/PageChrome.module.css";
+import { getLenis } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FRAME = 500;
 const PITCH = 544;
 const REST_X = 64;
 
@@ -15,30 +15,24 @@ function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
 
-/** Stop 0 is the resting pose. Stops 1…count centre that frame in the 1920 artboard. */
-function stopX(index: number) {
-  if (index <= 0) return REST_X;
-  return 960 - FRAME / 2 - (index - 1) * PITCH;
-}
-
+/**
+ * Pixel travel of the row. Progress 0 leaves frame 01 in the left slot.
+ * Progress 1 brings the last frame into that same slot. x only decreases,
+ * so the first card never rides right toward the centre.
+ */
 function travelOf(count: number) {
-  return REST_X - stopX(count);
+  return Math.max(1, count - 1) * PITCH;
 }
 
 function poseX(progress: number, count: number) {
-  const segments = Math.max(1, count);
-  const t = clamp(progress, 0, 1) * segments;
-  if (t >= segments) return stopX(segments);
-  const i = Math.floor(t);
-  const local = t - i;
-  return stopX(i) + (stopX(i + 1) - stopX(i)) * local;
+  return REST_X - clamp(progress, 0, 1) * travelOf(count);
 }
 
-/** 0 = no inked frame. 1…count = that frame. Held until progress leaves the rest pose. */
+/** 0 = no inked frame. 1…count = the frame sitting in the left slot. */
 function activeIndex(progress: number, count: number) {
   if (progress <= 0.02) return 0;
-  const nearest = Math.round(clamp(progress, 0, 1) * count);
-  if (nearest < 1) return 0;
+  const steps = Math.max(1, count - 1);
+  const nearest = Math.round(clamp(progress, 0, 1) * steps) + 1;
   return nearest > count ? count : nearest;
 }
 
@@ -56,10 +50,10 @@ function artboardScale() {
 function pinDistance(track: HTMLElement, count: number) {
   const scale = artboardScale();
   const frames = track.querySelectorAll<HTMLElement>("[data-frame]");
+  const first = frames[0];
   const last = frames[frames.length - 1];
-  if (!last || last.offsetWidth === 0) return travelOf(count) * scale;
-  const lastCenter = last.offsetLeft + last.offsetWidth / 2;
-  const travel = REST_X + lastCenter - 960;
+  if (!first || !last || last.offsetWidth === 0) return travelOf(count) * scale;
+  const travel = last.offsetLeft - first.offsetLeft;
   return Math.max(1, travel) * scale;
 }
 
@@ -81,7 +75,8 @@ type Opts = {
 
 /**
  * Pins the section the same way the Manifesto does and scrubs the film track
- * through count+1 poses. Drag maps pointer movement back into that pin scroll.
+ * from the resting left slot. The row never travels right. Drag maps pointer
+ * movement back into that pin scroll.
  */
 export function useProcessScroll({
   sectionRef,
@@ -124,9 +119,8 @@ export function useProcessScroll({
         if (motions.length) {
           gsap.fromTo(
             motions,
-            { x: 60, opacity: 0 },
+            { opacity: 0 },
             {
-              x: 0,
               opacity: 1,
               duration: 0.8,
               ease: "power3.out",
@@ -175,7 +169,12 @@ export function useProcessScroll({
           ease: "none",
           duration: 1,
           paused: true,
-          onUpdate: () => publish(proxy.p),
+          onUpdate: () => {
+            // Refresh renders this tween at the end and back to 0 to measure
+            // the pin. Following that would flash the row to the last frame.
+            if ((ScrollTrigger as { isRefreshing?: boolean }).isRefreshing) return;
+            publish(proxy.p);
+          },
         });
 
         // Below the default so the Manifesto pin, higher on the page, is measured first.
@@ -187,9 +186,10 @@ export function useProcessScroll({
           end: () => "+=" + pinDistance(track, count),
           pin: true,
           pinSpacing: true,
-          scrub: 0.6,
+          scrub: true,
           invalidateOnRefresh: true,
           refreshPriority: -1,
+          onRefresh: (self) => publish(self.progress),
         });
 
         publish(trigger.progress || 0);
@@ -205,6 +205,11 @@ export function useProcessScroll({
     let drag: { x: number; scroll: number; id: number } | null = null;
 
     const scrollTo = (y: number, immediate: boolean) => {
+      const lenis = getLenis();
+      if (lenis) {
+        lenis.scrollTo(y, immediate ? { immediate: true } : { duration: 0.7 });
+        return;
+      }
       window.scrollTo({ top: y, behavior: immediate ? "auto" : "smooth" });
     };
 
@@ -216,7 +221,7 @@ export function useProcessScroll({
       e.preventDefault();
       drag = {
         x: e.clientX,
-        scroll: window.scrollY,
+        scroll: getLenis()?.scroll ?? window.scrollY,
         id: e.pointerId,
       };
       setScrub(pin, 0);
@@ -240,7 +245,7 @@ export function useProcessScroll({
       const pin = trigger;
       if (!drag || e.pointerId !== drag.id) return;
       drag = null;
-      if (pin) setScrub(pin, 0.6);
+        if (pin) setScrub(pin, 0);
       if (track.hasPointerCapture(e.pointerId)) {
         track.releasePointerCapture(e.pointerId);
       }
@@ -252,12 +257,13 @@ export function useProcessScroll({
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
       const span = pin.end - pin.start;
-      const current = Math.round(clamp(pin.progress, 0, 1) * count);
+      const steps = Math.max(1, count - 1);
+      const current = Math.round(clamp(pin.progress, 0, 1) * steps);
       const nextStop =
         e.key === "ArrowRight"
-          ? Math.min(count, current + 1)
+          ? Math.min(steps, current + 1)
           : Math.max(0, current - 1);
-      scrollTo(pin.start + (nextStop / count) * span, false);
+      scrollTo(pin.start + (nextStop / steps) * span, false);
     };
 
     track.addEventListener("pointerdown", onDown);

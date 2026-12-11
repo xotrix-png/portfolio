@@ -110,7 +110,10 @@ export function useServicesAccordion(
     const dur = reduce ? 0 : anyOpen ? OPEN_DUR : CLOSE_DUR;
     const tl = gsap.timeline({
       defaults: { ease: "power3.inOut" },
-      onComplete: () => ScrollTrigger.refresh(),
+      onComplete: () => {
+        if (ScrollTrigger.isScrolling()) return;
+        ScrollTrigger.refresh();
+      },
     });
     tlRef.current = tl;
 

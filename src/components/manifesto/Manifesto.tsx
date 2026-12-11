@@ -221,8 +221,14 @@ export function Manifesto() {
 
   useLayoutEffect(() => {
     measure();
+    let width = window.innerWidth;
     const onResize = () => {
       measure();
+      const next = window.innerWidth;
+      // A scrollbar showing or hiding changes innerWidth by a few pixels.
+      // Refreshing then, after the wheel has stopped, snaps the pinned page.
+      if (Math.abs(next - width) < 40) return;
+      width = next;
       ScrollTrigger.refresh();
     };
     window.addEventListener("resize", onResize);

@@ -1,39 +1,7 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./Artboard.module.css";
-
-gsap.registerPlugin(ScrollTrigger);
-
-/**
- * One shared, debounced refresh for every Artboard. Never runs while the user
- * is scrolling: it waits until scrolling has been idle for 200ms.
- */
-let refreshTimer = 0;
-let lastScroll = 0;
-if (typeof window !== "undefined") {
-  window.addEventListener(
-    "scroll",
-    () => {
-      lastScroll = performance.now();
-    },
-    { passive: true }
-  );
-}
-function scheduleRefresh() {
-  window.clearTimeout(refreshTimer);
-  const tryRefresh = () => {
-    const idle = performance.now() - lastScroll;
-    if (idle < 200) {
-      refreshTimer = window.setTimeout(tryRefresh, 200 - idle);
-      return;
-    }
-    ScrollTrigger.refresh();
-  };
-  refreshTimer = window.setTimeout(tryRefresh, 150);
-}
 
 type ArtboardProps = {
   id?: string;
@@ -68,13 +36,9 @@ export function Artboard({
     // Layout width, excludes the scrollbar (same as Hero.measureFrame).
     const vw = document.documentElement.clientWidth || outer.clientWidth;
     const scale = vw / w;
-    const nextH = `${h * scale}px`;
-    const heightChanged = outer.style.height !== nextH;
-    outer.style.height = nextH;
+    outer.style.height = `${h * scale}px`;
     frame.style.transform = `scale(${scale})`;
     frame.style.transformOrigin = "top left";
-
-    if (heightChanged) scheduleRefresh();
   }, [w, h]);
 
   useLayoutEffect(() => {

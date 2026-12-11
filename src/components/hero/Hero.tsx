@@ -10,7 +10,6 @@ import {
   useSyncExternalStore,
 } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
 import { useLang } from "@/components/LangProvider";
 import { EMAIL, TELEGRAM } from "@/content/links";
@@ -76,7 +75,6 @@ export function Hero() {
   const [loading, setLoading] = useState(true);
 
   const heroRef = useRef<HTMLElement>(null);
-  const refreshRaf = useRef(0);
   const desktopFrameRef = useRef<HTMLDivElement>(null);
   const mobileFrameRef = useRef<HTMLDivElement>(null);
   const desktopHeadRef = useRef<HTMLHeadingElement>(null);
@@ -171,21 +169,11 @@ export function Hero() {
     const vw = document.documentElement.clientWidth || heroRef.current.clientWidth;
     const scale = vw / artboard.current.w;
     scaleRef.current = scale;
-    const nextH = `${artboard.current.h * scale}px`;
-    const heightChanged = heroRef.current.style.height !== nextH;
-    heroRef.current.style.height = nextH;
+    heroRef.current.style.height = `${artboard.current.h * scale}px`;
     frame.style.transform = `scale(${scale})`;
     frame.style.transformOrigin = "top left";
 
     frameRect.current = frame.getBoundingClientRect();
-
-    // The Manifesto pin starts right under the hero: its ScrollTrigger
-    // positions must be recomputed whenever the hero height changes,
-    // otherwise the pin starts late/early and leaves a paper gap.
-    if (heightChanged) {
-      cancelAnimationFrame(refreshRaf.current);
-      refreshRaf.current = requestAnimationFrame(() => ScrollTrigger.refresh());
-    }
 
     if (switched && !touching.current && artboard.current === MOBILE) {
       const park = { x: MOBILE.lx, y: MOBILE.ly };
@@ -227,7 +215,6 @@ export function Hero() {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       ro.disconnect();
-      cancelAnimationFrame(refreshRaf.current);
     };
   }, [measureFrame, refreshFrameRect]);
 

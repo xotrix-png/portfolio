@@ -26,6 +26,9 @@
 html {
   background: var(--paper);
   overflow-x: clip; /* keep page from sideways scroll; do NOT put this on body — clips fixed SiteCursor */
+  /* Always show the vertical bar so it cannot appear mid-scroll.
+     That resize was refreshing the pinned sections and snapping the page back. */
+  overflow-y: scroll;
 }
 
 html,
