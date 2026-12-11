@@ -11,6 +11,14 @@
   --ink-card-text: #cfc9be;
   --ox-on-ink: #c46a60;
   --glass: #f2efe8;
+  /* Small type. Display headings stay on their own sizes. */
+  --mono-size: 13px;
+  --mono-track: 0.05em;
+  --mono-sm: 12px;
+  --mono-sm-track: 0.05em;
+  --mono-sup: 16px;
+  --body-sm: 18px;
+  --body-sm-lh: 1.45;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-inout: cubic-bezier(0.6, 0, 0.2, 1);
 }

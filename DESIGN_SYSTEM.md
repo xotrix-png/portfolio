@@ -65,13 +65,16 @@ In `src/app/globals.css`.
 
 | Role | Spec |
 |---|---|
-| mono | JetBrains Mono 400, 11px, letter-spacing .07em, uppercase, `--mute`. `<b>` is `--ink`, weight 400 |
-| ttl | Inter Tight 600, uppercase, letter-spacing -.04em, line-height .9 |
-| em | Fraunces italic 300, `"SOFT" 50, "opsz" 144`, letter-spacing -.02em, not uppercase, `--ox`. The big hero name uses `"SOFT" 30` and is not this component |
-| body-lg | Inter Tight 400, 27px, line-height 1.4, letter-spacing -.012em, `--ink` |
-| body-sm | Inter Tight 400, 15–16px, line-height 1.45–1.5, `--body-soft` |
-| slash link | Inter Tight 500, 20–22px. `/` is oxblood, weight 300, `font-size: 1.9em; line-height: 0; margin-right: .3em; vertical-align: -.18em`. `↗` is oxblood, weight 400 |
-| tag/pill | 1px border, radius 100px, mono 10–11px, padding 5px 10px. "concept project" is outlined oxblood |
+| mono | JetBrains Mono 400, `var(--mono-size)` 13px, letter-spacing `var(--mono-track)` .05em, uppercase, `--body-soft`. `<b>` is `--ink`, weight 400. Was 11px / .07em / `--mute` |
+| mono-sm | Same face, `var(--mono-sm)` 12px, letter-spacing `var(--mono-sm-track)` .05em (a .06em track becomes .042em). Index marks, pills, `(soon)` |
+| mono-sup | `var(--mono-sup)` 16px, letter-spacing .05em, `--body-soft`. The small number beside a section title. Was 14px / .07em |
+| ttl | Inter Tight 600, uppercase, letter-spacing -.04em, line-height .9. Display sizes are unchanged |
+| em | Fraunces italic 300, `"SOFT" 50, "opsz" 144`, letter-spacing -.02em, not uppercase, `--ox`. The big hero name uses `"SOFT" 30` and is not this component. Small notes only: hero callout 22→25px, manifesto fig note 24→27px, contact colophon 16→18px, about pet caption 17→19px |
+| body-lg | Inter Tight 400, 27px, line-height 1.4, letter-spacing -.012em, `--ink`. Unchanged |
+| body-sm | Inter Tight 400, `var(--body-sm)` 18px (was 16), line-height `var(--body-sm-lh)` 1.45, `--body-soft`. Steps that were 15px are 17px; 15.5px are 17.5px |
+| nav | Inter Tight 500, 17px (was 15). Hero "Let's talk" is 16px (was 14). Brand lockup 16px / italic name 24px (was 14 / 21) |
+| slash link | Inter Tight 500, 20–22px. `/` is oxblood, weight 300, `font-size: 1.9em; line-height: 0; margin-right: .3em; vertical-align: -.18em`. `↗` is oxblood, weight 400. These display links are unchanged. Smaller row links (Behance / Live, hero slash row) are 17px, was 15 |
+| tag/pill | 1px border, radius 100px, mono 12px, padding 5px 10px. "concept project" is outlined oxblood. Cursor pills are mono 13px / .05em |
 
 Desktop sizes (artboard px): section titles **112 / em 136** · About **128 / 150** · Contact **200 / 236** (line-height .86, letter-spacing -.05em) · Manifesto text 94/112 (existing, leave it) · Work name 98 · Services row 86/96 · Process frame 50/54.
 
@@ -159,7 +162,7 @@ The page uses native scrolling. Same-page hash clicks and `scrollToId("work")` c
 | `data-lens="photo"` | Colour lens. Ring diameter is `2 × data-lens-radius` (screen px). Optional `data-lens-zoom` (default 1.1, applied only when the attribute is set, so Hero and Manifesto keep their CSS `scale(1.1)`). Optional `data-lens-pill`: black mono pill at centre + (0.6r, 0.85r). No pill if the attribute is absent | Hero portrait radius 128 (256px ring). Manifesto fig radius 96 (192px ring, tighter dashed halo). Work cover radius 200, zoom 1.1, with pill. About portrait radius 150, zoom 1.12, no pill |
 | `data-lens="preview"` | Needs `data-preview-src` and `data-preview-label`. Glass circle radius 150, `--glass` fill, image `object-fit: cover` in a box 2.9r × 2r centred on the lens. Standard ring, dashed halo, oxblood centre dot. Black mono pill at centre + (0.55r, 0.85r). Lens lerp .14 | Work index rows |
 | `data-lens="name"` | 160px ring. Drives the hero name mask | Hero name |
-| `data-cursor-label` | The normal ring hides. The dot is 14px `--ox` with no paper halo. An oxblood pill follows: left 14px, top -10px, background `--ox`, colour `--paper`, radius 20px, mono 11px uppercase, padding 4px 10px, nowrap. The text is read from the attribute every frame (`open` → `close`, `click to copy email` → `copied ✓`) | Services, Process (`drag ↔`), Contact |
+| `data-cursor-label` | The normal ring hides. The dot is 14px `--ox` with no paper halo. An oxblood pill follows: left 14px, top -10px, background `--ox`, colour `--paper`, radius 20px, mono 13px / .05em uppercase, padding 4px 10px, nowrap. The text is read from the attribute every frame (`open` → `close`, `click to copy email` → `copied ✓`) | Services, Process (`drag ↔`), Contact |
 | `a`, `button`, `data-cursor="link"` | 48px ring | Ordinary links |
 
 Fine pointer only. `prefers-reduced-motion: reduce` and coarse pointers hide the custom cursor. `[data-cursor-label]` keeps the native cursor in those cases.
@@ -185,7 +188,7 @@ Desktop first. Below **900px** new sections do not scale the artboard.
 | `PageHeader` | `n?`, `label`, `right`, `center?` | Already-translated strings. See Grid |
 | `PageFooter` | `left?`, `next?` | Rule at 992, labels at 1016 |
 | `Em` | `children` | See RU rule |
-| `SectionTitle` | `size=112`, `em?`, `sup?`, `children`, `className?` | Sup is mono 14px `--mute`, `margin-left: 18px`, `vertical-align: top`, `top: 14px` |
+| `SectionTitle` | `size=112`, `em?`, `sup?`, `children`, `className?` | Sup is mono 16px `--body-soft`, letter-spacing .05em, `margin-left: 18px`, `vertical-align: top`, `top: 14px` |
 | `SlashLink` | `href`, `children`, `note?`, `external?`, `onClick?` | Optional mono note, e.g. `(coming soon)` |
 | `useReveal` | `RefObject<HTMLElement \| null>` | See Motion |
 | `useIsDesktop` | — | Effects only |

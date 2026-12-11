@@ -26,13 +26,13 @@ Fonts: `--font-fraunces` · `--font-inter-tight` · `--font-jetbrains` · `--fon
 
 | Role | Spec |
 |---|---|
-| mono | JetBrains Mono 400, 11px, letter-spacing .07em, uppercase, `--mute`. `<b>` inside is `--ink`, weight 400 |
+| mono | JetBrains Mono 400, 13px, letter-spacing .05em, uppercase, `--body-soft`. `<b>` inside is `--ink`, weight 400. Small marks and pills are 12px. Section sup is 16px |
 | ttl | Inter Tight 600, uppercase, letter-spacing -.04em, line-height .9 |
 | em | Fraunces italic 300, `"SOFT" 50, "opsz" 144`, letter-spacing -.02em, not uppercase, `--ox`. Use `<Em>` |
 | body-lg | Inter Tight 400, 27px, line-height 1.4, letter-spacing -.012em, `--ink` |
-| body-sm | Inter Tight 400, 15–16px, line-height 1.45–1.5, `--body-soft` |
+| body-sm | Inter Tight 400, 17–18px, line-height 1.45, `--body-soft` |
 | slash link | `<SlashLink>`. Inter Tight 500, 20–22px. `/` is oxblood, weight 300, 1.9em. `↗` is oxblood, weight 400 |
-| tag/pill | 1px border, radius 100px, mono 10–11px, padding 5px 10px. Concept tag is outlined oxblood |
+| tag/pill | 1px border, radius 100px, mono 12px, padding 5px 10px. Concept tag is outlined oxblood |
 
 Desktop title sizes (artboard px): section titles 112 (em 136) · About 128/150 · Contact 200/236 (line-height .86, letter-spacing -.05em) · Work name 98 · Services row 86/96 · Process frame 50/54.
 
@@ -90,7 +90,7 @@ Do not write cursor code in a section. Use attributes. Hit order: `zoom` → `te
 | `data-lens="photo"` | Colour lens. `data-lens-radius` sets the ring diameter to 2×radius. Optional `data-lens-zoom` (default 1.1) and `data-lens-pill` (black mono pill at centre + 0.6r, 0.85r) | Hero 128, Manifesto fig 96, Work cover 200 zoom 1.1 with pill, About portrait 150 zoom 1.12 no pill |
 | `data-lens="preview"` + `data-preview-src` + `data-preview-label` | Glass circle radius 150, image cover in a 2.9r × 2r box, ring + dashed halo + oxblood dot, black pill at centre + 0.55r, 0.85r | Work index rows |
 | `data-lens="name"` | 160px ring over the hero name | Hero |
-| `data-cursor-label="…"` | Ring hidden. Dot becomes 14px oxblood with no halo. Oxblood pill at left 14px, top -10px, `--paper` text, radius 20px, mono 11px uppercase, padding 4px 10px. Text is read live from the attribute | Services open/close, Process `drag ↔`, Contact copy email |
+| `data-cursor-label="…"` | Ring hidden. Dot becomes 14px oxblood with no halo. Oxblood pill at left 14px, top -10px, `--paper` text, radius 20px, mono 13px / .05em uppercase, padding 4px 10px. Text is read live from the attribute | Services open/close, Process `drag ↔`, Contact copy email |
 | `a` / `button` / `data-cursor="link"` | 48px ring | Links |
 
 Touch and `prefers-reduced-motion` keep the native cursor. Labelled elements do too.

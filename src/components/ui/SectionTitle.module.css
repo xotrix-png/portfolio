@@ -15,11 +15,11 @@
 
 .sup {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 14px;
+  font-size: var(--mono-sup);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
   margin-left: 18px;
   vertical-align: top;
   position: relative;

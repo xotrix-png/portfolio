@@ -55,10 +55,10 @@
 /* Shared type */
 .mono {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
-  letter-spacing: 0.07em;
+  font-size: var(--mono-size);
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .mono b {
@@ -214,8 +214,8 @@
 .caption {
   left: 64px;
   top: 484px;
-  width: 260px;
-  line-height: 1.6;
+  width: 340px;
+  line-height: 1.45;
   z-index: 5;
 }
 
@@ -223,7 +223,7 @@
   left: 64px;
   top: 560px;
   width: 260px;
-  font-size: 24px;
+  font-size: 27px;
   line-height: 1.1;
   color: var(--ink);
   z-index: 5;
@@ -459,8 +459,8 @@
 .itText {
   margin-top: 8px;
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 15.5px;
-  line-height: 1.5;
+  font-size: 17.5px;
+  line-height: 1.45;
   color: var(--body-soft);
   opacity: var(--it-op, 1);
   transition: opacity 0.3s ease;
@@ -764,8 +764,8 @@
 .mItText {
   margin-top: 3px;
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--body-soft);
 }
 

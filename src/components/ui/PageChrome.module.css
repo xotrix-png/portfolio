@@ -19,11 +19,11 @@
   position: absolute;
   z-index: 5;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: var(--mono-size);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .mono b {

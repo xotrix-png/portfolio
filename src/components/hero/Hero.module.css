@@ -67,10 +67,10 @@
 /* Shared type utilities */
 .mono {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
-  letter-spacing: 0.07em;
+  font-size: var(--mono-size);
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .mono b {
@@ -189,7 +189,7 @@
 }
 
 .brand {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.01em;
   display: flex;
@@ -200,7 +200,7 @@
   font-family: var(--font-fraunces), serif;
   font-style: italic;
   font-weight: 300;
-  font-size: 21px;
+  font-size: 24px;
   font-variation-settings: "SOFT" 30, "opsz" 144;
   margin-right: 10px;
   color: var(--ink);
@@ -209,7 +209,7 @@
 .links {
   display: flex;
   gap: 38px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
 }
 
@@ -225,8 +225,8 @@
 
 .linksSup {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 9px;
-  color: var(--mute);
+  font-size: 11px;
+  color: var(--body-soft);
   margin-left: 3px;
   font-weight: 400;
 }
@@ -243,19 +243,19 @@
   align-items: center;
   gap: 0;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
-  letter-spacing: 0.07em;
+  font-size: var(--mono-size);
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .langBtn {
   padding: 0;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
-  color: var(--mute);
+  font-size: var(--mono-size);
+  color: var(--body-soft);
   font-weight: 400;
 }
 
@@ -266,13 +266,14 @@
 
 .langSep {
   margin: 0 0.35em;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .talk {
   display: inline-flex;
   align-items: center;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1;
   font-weight: 500;
   border: 1px solid var(--ink);
   border-radius: 100px;
@@ -525,15 +526,15 @@
   left: 64px;
   top: 792px;
   width: 420px;
-  font-size: 15.5px;
-  line-height: 1.55;
+  font-size: 17.5px;
+  line-height: 1.45;
   color: var(--body-soft);
   font-weight: 400;
   z-index: 8;
 }
 
 .slash {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   margin-top: 22px;
   display: flex;
@@ -587,7 +588,7 @@
 }
 
 .wTitle {
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 9px;
   font-weight: 600;
   letter-spacing: -0.005em;
@@ -597,7 +598,7 @@
 .wIdx {
   font-family: var(--font-jetbrains), monospace;
   font-style: normal;
-  font-size: 10px;
+  font-size: var(--mono-sm);
   color: var(--ox);
   margin-right: 6px;
   font-weight: 400;
@@ -606,15 +607,15 @@
 .wSub {
   display: block;
   font-weight: 400;
-  color: var(--mute);
-  font-size: 12px;
+  color: var(--body-soft);
+  font-size: 14px;
   margin-top: 2px;
 }
 
 .svc {
   right: 64px;
   top: 178px;
-  width: 150px;
+  width: 162px;
   z-index: 8;
   text-align: right;
 }
@@ -626,7 +627,7 @@
 
 .svc li {
   list-style: none;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 500;
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
@@ -636,7 +637,7 @@
 .svcIdx {
   font-style: normal;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 10px;
+  font-size: var(--mono-sm);
   color: var(--ox);
   margin-right: 8px;
   font-weight: 400;
@@ -665,19 +666,19 @@
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 300;
   color: var(--ox);
-  font-size: 16px;
+  font-size: 19px;
   margin-right: 0.3em;
   vertical-align: -0.1em;
 }
 
 .footTgText {
   color: var(--ink) !important;
-  font-size: 11px !important;
+  font-size: var(--mono-size) !important;
   font-weight: 400 !important;
   margin: 0 !important;
   vertical-align: 0 !important;
   font-family: var(--font-jetbrains), monospace !important;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
 }
 
@@ -704,13 +705,13 @@
 .callout {
   left: 1724px;
   top: 610px;
-  width: 150px;
+  width: 190px;
   z-index: 9;
 }
 
 .pov {
-  font-size: 22px;
-  line-height: 1.08;
+  font-size: 25px;
+  line-height: 1.12;
 }
 
 .lensHint {
@@ -762,8 +763,8 @@
 
 .menuBtn {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+  font-size: var(--mono-sm);
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   border: 1px solid var(--ink);
   border-radius: 100px;
@@ -780,13 +781,13 @@
 .mIndex {
   left: 20px;
   top: 72px;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .mPage {
   right: 20px;
   top: 72px;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .mName {
@@ -802,7 +803,7 @@
   left: 22px;
   top: 222px;
   z-index: 9;
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .mHead {
@@ -924,14 +925,14 @@
 }
 
 .mSvc {
-  font-size: 9px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.45;
 }
 
 .mSvcItems {
   color: var(--ink);
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0;
   text-transform: none;
   margin-top: 2px;
@@ -939,13 +940,13 @@
 }
 
 .mPov {
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.1;
   margin-top: 26px;
 }
 
 .mHint {
-  font-size: 9px;
+  font-size: 11px;
   margin-top: 8px;
 }
 
@@ -954,14 +955,14 @@
   top: 676px;
   z-index: 9;
   color: var(--ink);
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .mSlash {
   left: 20px;
   top: 742px;
   z-index: 9;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   white-space: nowrap;
   display: flex;

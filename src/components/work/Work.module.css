@@ -20,11 +20,11 @@
 
 .mono {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: var(--mono-size);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .mono b {
@@ -231,9 +231,9 @@ a.oxLink b {
   font-family: var(--font-jetbrains), monospace;
   font-style: normal;
   font-weight: 400;
-  font-size: 13px;
-  letter-spacing: 0.07em;
-  color: var(--mute);
+  font-size: 15px;
+  letter-spacing: var(--mono-track);
+  color: var(--body-soft);
   margin-left: 10px;
   vertical-align: top;
   position: relative;
@@ -281,7 +281,7 @@ a.oxLink b {
   left: 1180px;
   width: 676px;
   z-index: 10;
-  font-size: 16px;
+  font-size: var(--body-sm);
 }
 
 .specRow {
@@ -305,13 +305,13 @@ a.oxLink b {
 }
 
 .spec .specVal {
-  font-size: 16px;
+  font-size: var(--body-sm);
 }
 
 .specVal i {
   font-style: normal;
   font-weight: 400;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .links {
@@ -325,11 +325,11 @@ a.oxLink b {
 
 .soon {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 10px;
+  font-size: var(--mono-sm);
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.042em;
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
   margin-left: 6px;
 }
 
@@ -339,9 +339,9 @@ a.oxLink b {
   border-radius: 100px;
   padding: 5px 10px;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 10px;
+  font-size: var(--mono-sm);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-sm-track);
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
@@ -358,7 +358,7 @@ a.oxLink b {
 }
 
 .nudge.linkIndex {
-  font-size: 15px;
+  font-size: 17px;
 }
 
 a.linkIndex,
@@ -368,7 +368,7 @@ a.linkIndex,
 }
 
 .nudge.linkMobile {
-  font-size: 16px;
+  font-size: var(--body-sm);
   min-height: 44px;
   align-items: center;
 }
@@ -377,7 +377,7 @@ a.linkIndex,
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 300;
   color: var(--ox);
-  font-size: 20px;
+  font-size: 23px;
   line-height: 0;
   margin-right: 0.28em;
   vertical-align: -0.12em;
@@ -414,11 +414,11 @@ a.linkIndex,
   height: 40px;
   border-top: 0;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: var(--mono-size);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .head:hover,
@@ -432,9 +432,9 @@ a.linkIndex,
 
 .idxNum {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   color: var(--ox);
 }
 
@@ -468,9 +468,9 @@ a.linkIndex,
 
 .meta {
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: var(--body-sm-lh);
   color: var(--body-soft);
 }
 
@@ -556,7 +556,7 @@ a.linkIndex,
 }
 
 .mTitle sup {
-  font-size: 10px;
+  font-size: var(--mono-sm);
   top: 4px;
   margin-left: 10px;
 }
@@ -655,9 +655,9 @@ a.linkIndex,
   font-family: var(--font-jetbrains), monospace;
   font-style: normal;
   font-weight: 400;
-  font-size: 11px;
-  letter-spacing: 0.07em;
-  color: var(--mute);
+  font-size: var(--mono-size);
+  letter-spacing: var(--mono-track);
+  color: var(--body-soft);
   margin-left: 8px;
   vertical-align: top;
   position: relative;
@@ -701,7 +701,7 @@ a.linkIndex,
 }
 
 .mSpec .specVal {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .mLinks {
@@ -750,8 +750,8 @@ a.linkIndex,
 .mItemNiche {
   margin-top: 4px;
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: 17px;
+  line-height: var(--body-sm-lh);
   color: var(--body-soft);
 }
 
@@ -764,7 +764,7 @@ a.linkIndex,
 }
 
 .mItemLinks .nudge {
-  font-size: 16px;
+  font-size: var(--body-sm);
   min-height: 44px;
   align-items: center;
 }

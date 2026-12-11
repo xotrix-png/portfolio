@@ -10,11 +10,11 @@
 
 .mono {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: var(--mono-size);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 /* —— Desktop artboard —— */
@@ -67,11 +67,11 @@
   align-items: center;
   margin: 0;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: var(--mono-size);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 /* —— Frames —— */
@@ -110,9 +110,9 @@
 
 .num {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   color: var(--acc);
 }
 
@@ -195,9 +195,9 @@
 .desc {
   margin: 14px 0 0;
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 16px;
+  font-size: var(--body-sm);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: var(--body-sm-lh);
   letter-spacing: 0;
   text-transform: none;
   color: var(--body-soft);
@@ -214,11 +214,11 @@
 
 .getLabel {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: var(--mono-size);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
   transition: color 0.35s var(--ease-out);
 }
 
@@ -257,7 +257,7 @@
 }
 
 .frameActive .getLabel {
-  color: var(--ink-card-mute);
+  color: var(--ink-card-text);
 }
 
 .frameActive .get {
@@ -410,7 +410,7 @@
 
 .mobile .num,
 .mobile .getLabel {
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .mobile .sketch {
@@ -431,7 +431,7 @@
 
 .mobile .desc {
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .mobile .get {
@@ -450,11 +450,11 @@
 .swipe {
   margin: 2px 0 0;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .mFoot {
@@ -468,7 +468,7 @@
 
 .mProgress {
   position: static;
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .mProgress .bar {
@@ -479,11 +479,11 @@
 .mNext {
   margin: 0;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
   flex-shrink: 0;
 }
 
@@ -538,7 +538,7 @@
 
   .track:has(.frame:hover) .frameActive:not(:hover) .getLabel,
   .mStrip:has(.frame:hover) .frameActive:not(:hover) .getLabel {
-    color: var(--mute);
+    color: var(--body-soft);
   }
 
   .track:has(.frame:hover) .frameActive:not(:hover) .get,

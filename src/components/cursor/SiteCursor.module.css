@@ -265,8 +265,8 @@
   left: 0;
   top: 0;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
-  letter-spacing: 0.07em;
+  font-size: var(--mono-size);
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
   background: var(--ink);
   color: var(--paper);

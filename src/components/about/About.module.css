@@ -8,11 +8,11 @@
 
 .mono {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: var(--mono-size);
   font-weight: 400;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--mono-track);
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--body-soft);
 }
 
 .ox {
@@ -271,8 +271,8 @@
 
 .cap em {
   color: var(--body-soft);
-  font-size: 17px;
-  line-height: 1.25;
+  font-size: 19px;
+  line-height: 1.35;
 }
 
 /* —— Narrow column —— */
@@ -401,7 +401,7 @@
 }
 
 .mPets .cap em {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .mLinks {
