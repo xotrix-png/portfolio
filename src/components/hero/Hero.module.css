@@ -389,7 +389,7 @@
   margin-left: -128px;
   margin-top: -128px;
   border-radius: 50%;
-  border: 1px solid #ece8e0;
+  border: 1px solid var(--paper);
   z-index: 6;
   box-shadow: 0 0 0 1px rgba(18, 18, 17, 0.4);
   pointer-events: none;
@@ -692,7 +692,7 @@
   left: 1600px;
   top: 296px;
   z-index: 9;
-  color: #ece8e0;
+  color: var(--paper);
 }
 
 .calloutSvg {
@@ -910,7 +910,7 @@
   left: -17px;
   top: -17px;
   background: rgba(122, 31, 26, 0.35);
-  border: 1px solid #ece8e0;
+  border: 1px solid var(--paper);
   box-shadow: none;
   border-radius: 50%;
   position: absolute;

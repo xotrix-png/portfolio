@@ -434,7 +434,6 @@ export function Manifesto() {
                   width={800}
                   height={1000}
                   sizes="260px"
-                  priority
                 />
               </div>
               <Image
@@ -444,7 +443,6 @@ export function Manifesto() {
                 width={800}
                 height={1000}
                 sizes="260px"
-                priority
               />
             </div>
           </div>

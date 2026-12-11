@@ -75,7 +75,7 @@ Call `useReveal(ref)` once per new section. Targets use `data-reveal` (fade y 24
 
 Sections have no background. Paper and grain stay on `body::before` / `body::after`. No gaps or margins between sections. Order: Hero → Manifesto → Work → Services → Process → About → Contact, inside the single `<main>`.
 
-Scroll with Lenis (`anchors: true`). Use `scrollToId` from `src/lib/lenis.ts`.
+Native scroll only. Lenis smoothing stays off. Anchors use `scrollIntoView`. `scrollToId` from `src/lib/lenis.ts` is the helper.
 
 z-index: content 1–10 · lens layers 20–24 · paper 60/61 · cursor 9999.
 

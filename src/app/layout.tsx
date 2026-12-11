@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Fraunces,
   Inter_Tight,
@@ -45,6 +45,16 @@ export const metadata: Metadata = {
   title: "Nikita — Designer & Developer",
   description:
     "Independent designer and developer. Brands and websites that refuse to look like a template.",
+  openGraph: {
+    title: "Nikita — Designer & Developer",
+    description:
+      "Independent designer and developer. Brands and websites that refuse to look like a template.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ECE8E0",
 };
 
 export default function RootLayout({

@@ -512,18 +512,21 @@ export function Hero() {
       name: t.work1Name,
       sub: t.work1Sub,
       idx: "01",
+      href: "#work-monterre",
     },
     {
       src: "/img/work-02-mark-hollis.webp",
       name: t.work2Name,
       sub: t.work2Sub,
       idx: "02",
+      href: "#work-mark-hollis",
     },
     {
       src: "/img/work-03-dolce-vita.webp",
       name: t.work3Name,
       sub: t.work3Sub,
       idx: "03",
+      href: "#work-dolce-vita",
     },
   ];
 
@@ -632,7 +635,7 @@ export function Hero() {
             alt=""
             width={1702}
             height={2560}
-            priority
+            preload
             sizes="638px"
             aria-hidden
           />
@@ -643,7 +646,7 @@ export function Hero() {
               alt=""
               width={1702}
               height={2560}
-              priority
+              preload
               sizes="638px"
               aria-hidden
             />
@@ -671,7 +674,7 @@ export function Hero() {
               alt=""
               width={1702}
               height={2560}
-              priority
+              preload
               sizes="638px"
             />
           </div>
@@ -735,7 +738,7 @@ export function Hero() {
               {workItems.map((w, i) => (
                 <a
                   key={w.idx}
-                  href="#work"
+                  href={w.href}
                   className={`${styles.w} ${activeWork === i || i === 0 ? styles.wOn : ""}`}
                   onMouseEnter={() => setActiveWork(i)}
                   onFocus={() => setActiveWork(i)}
@@ -893,7 +896,7 @@ export function Hero() {
             alt=""
             width={1702}
             height={2560}
-            priority
+            preload
             sizes="320px"
             aria-hidden
           />
@@ -904,7 +907,7 @@ export function Hero() {
               alt=""
               width={1702}
               height={2560}
-              priority
+              preload
               sizes="320px"
               aria-hidden
             />
@@ -927,7 +930,7 @@ export function Hero() {
               alt=""
               width={1702}
               height={2560}
-              priority
+              preload
               sizes="320px"
             />
           </div>

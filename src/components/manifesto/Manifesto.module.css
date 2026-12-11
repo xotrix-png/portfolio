@@ -252,7 +252,7 @@
   line-height: 0.97;
   letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: #121211;
+  color: var(--ink);
 }
 
 .textLine {
@@ -287,8 +287,8 @@
   position: absolute;
   left: 0;
   top: 0;
-  color: #121211;
-  -webkit-text-fill-color: #121211;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
   opacity: var(--p);
   pointer-events: none;
   user-select: none;
@@ -313,8 +313,8 @@
 }
 
 .em .wordSolid {
-  color: #7a1f1a;
-  -webkit-text-fill-color: #7a1f1a;
+  color: var(--ox);
+  -webkit-text-fill-color: var(--ox);
 }
 
 .ser {
@@ -335,8 +335,8 @@
 }
 
 .ser .wordSolid {
-  color: #121211;
-  -webkit-text-fill-color: #121211;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
 }
 
 .isRu.em,
@@ -352,7 +352,7 @@
   right: -2%;
   top: 52%;
   height: 3px;
-  background: #7a1f1a;
+  background: var(--ox);
   transform: rotate(-2deg) scaleX(var(--p));
   transform-origin: left center;
   pointer-events: none;
@@ -559,7 +559,7 @@
   opacity: 0;
   overflow: visible;
   transition: opacity 0.25s ease;
-  background-color: #ece8e0;
+  background-color: var(--paper);
   background-image: url("/img/paper-fibre.svg"), url("/img/paper-grain.svg");
   background-size: 900px 900px, 400px 400px;
   background-repeat: repeat, repeat;
@@ -584,7 +584,7 @@
   line-height: 0.97;
   letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: #121211;
+  color: var(--ink);
   transform: scale(1.16);
   transform-origin: var(--lx) var(--ly);
   /* clip lives on .textLensLayer only — never on this scaled clone */
@@ -594,8 +594,8 @@
   display: inline-block;
   margin-right: 0.18em;
   position: relative;
-  color: #121211;
-  -webkit-text-fill-color: #121211;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
 }
 
 .cloneEm {
@@ -667,15 +667,15 @@
   line-height: 1;
   letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: #121211;
+  color: var(--ink);
 }
 
 .mWord {
   position: relative;
   display: inline-block;
   margin-right: 0.22em;
-  color: #121211;
-  -webkit-text-fill-color: #121211;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
 }
 
 .mEm {
@@ -688,8 +688,8 @@
   font-variation-settings: "SOFT" 50, "opsz" 144;
   text-transform: none;
   vertical-align: -0.15em;
-  color: #7a1f1a;
-  -webkit-text-fill-color: #7a1f1a;
+  color: var(--ox);
+  -webkit-text-fill-color: var(--ox);
 }
 
 .mSer {
@@ -702,8 +702,8 @@
   font-variation-settings: "SOFT" 50, "opsz" 144;
   text-transform: none;
   vertical-align: -0.15em;
-  color: #121211;
-  -webkit-text-fill-color: #121211;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
 }
 
 .mStrike {
@@ -712,7 +712,7 @@
   right: -2%;
   top: 52%;
   height: 2px;
-  background: #7a1f1a;
+  background: var(--ox);
   transform: rotate(-2deg) scaleX(1);
   transform-origin: left center;
   pointer-events: none;
@@ -800,8 +800,8 @@
   display: inline-block;
   margin-right: 0.22em;
   position: relative;
-  color: #121211;
-  -webkit-text-fill-color: #121211;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
 }
 
 .mCloneEm {

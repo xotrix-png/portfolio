@@ -45,9 +45,38 @@ function subscribe(onChange: () => void) {
   };
 }
 
+/**
+ * Scroll position captured in the click, before React re-renders.
+ * Rebuilding the Manifesto pin removes its spacer for a moment; the browser
+ * clamps the scroll while that spacer is gone, then the spacer comes back
+ * and the reader would be left inside the Process pin. Restores keep the
+ * position from the click until the spacer exists again.
+ */
+let langAnchor: number | null = null;
+
+function restoreLangAnchor() {
+  if (langAnchor == null) return;
+  if (Math.abs(window.scrollY - langAnchor) > 1) window.scrollTo(0, langAnchor);
+}
+
 function refreshAfterFonts() {
   document.fonts.ready.then(() => {
     ScrollTrigger.refresh();
+    restoreLangAnchor();
+    // The Manifesto pin spacer returns a frame or two later. Keep putting
+    // the reader back until it does, then stop so a real scroll is left alone.
+    const started = performance.now();
+    const tick = () => {
+      restoreLangAnchor();
+      if (langAnchor != null && performance.now() - started < 160) {
+        requestAnimationFrame(tick);
+      }
+    };
+    requestAnimationFrame(tick);
+    window.setTimeout(() => {
+      restoreLangAnchor();
+      langAnchor = null;
+    }, 200);
   });
 }
 
@@ -67,6 +96,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
+    langAnchor = window.scrollY;
     try {
       localStorage.setItem(LANG_KEY, next);
     } catch {

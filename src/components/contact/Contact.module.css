@@ -533,6 +533,13 @@ textarea.field {
 }
 
 @media (min-width: 900px) {
+  /* The 16:9 artboard is shorter than a taller window (and a few pixels
+     short of a 16:9 window once the scrollbar is excluded). Without this,
+     the last screen cannot scroll so its top meets the viewport top. */
+  .section {
+    min-height: 100vh;
+  }
+
   .mobile {
     display: none;
   }

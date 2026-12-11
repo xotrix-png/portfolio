@@ -1,19 +1,23 @@
 "use client";
 
-import Lenis from "lenis";
-import gsap from "gsap";
+/**
+ * Native scroll (Lenis removed: smooth-wheel inertia kept gliding the page
+ * after the wheel stopped, which read as "the page jumps back").
+ * File name and exports are kept so existing imports keep working.
+ * GSAP ScrollTrigger reads the native scroll position directly.
+ */
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap from "gsap";
 
 gsap.registerPlugin(ScrollTrigger);
 
-let lenis: Lenis | null = null;
-let tickerFn: ((time: number) => void) | null = null;
-let refreshListener: (() => void) | null = null;
+let started = false;
+let clickListener: ((e: MouseEvent) => void) | null = null;
 let loadListener: (() => void) | null = null;
-let wired = false;
 
-export function getLenis() {
-  return lenis;
+/** Always null now: callers fall back to window.scrollY / window.scrollTo. */
+export function getLenis(): null {
+  return null;
 }
 
 function reducedMotion() {
@@ -21,50 +25,40 @@ function reducedMotion() {
 }
 
 export function initLenis() {
-  if (typeof window === "undefined") return null;
-  if (lenis) return lenis;
+  if (typeof window === "undefined" || started) return null;
+  started = true;
 
-  // Short lerp: the wheel eases for a fraction of a second and then stops.
-  // A long glide was still moving when a pin refresh ran, so the page
-  // slid back into the section the user had already left.
-  lenis = new Lenis({
-    autoRaf: false,
-    smoothWheel: true,
-    anchors: true,
-    lerp: 0.22,
-    syncTouch: false,
+  // Keep the browser from re-applying an old offset while pin spacers are built.
+  ScrollTrigger.clearScrollMemory("manual");
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  // Same-page #anchors glide with the browser's own smooth scroll.
+  clickListener = (e: MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element | null)?.closest?.("a[href^='#']");
+    if (!a) return;
+    const id = (a.getAttribute("href") || "").slice(1);
+    const el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({
+      behavior: reducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+  document.addEventListener("click", clickListener);
+
+  // One refresh once fonts and the window have loaded.
+  const refresh = () => ScrollTrigger.refresh();
+  document.fonts.ready.then(() => {
+    if (document.readyState === "complete") refresh();
+    else {
+      loadListener = refresh;
+      window.addEventListener("load", loadListener, { once: true });
+    }
   });
 
-  if (!wired) {
-    wired = true;
-    lenis.on("scroll", ScrollTrigger.update);
-    tickerFn = (time: number) => {
-      lenis?.raf(time * 1000);
-    };
-    gsap.ticker.add(tickerFn);
-    gsap.ticker.lagSmoothing(0);
-    ScrollTrigger.clearScrollMemory("manual");
-    ScrollTrigger.config({ ignoreMobileResize: true });
-
-    refreshListener = () => {
-      lenis?.resize();
-    };
-    ScrollTrigger.addEventListener("refresh", refreshListener);
-
-    const refresh = () => {
-      if (ScrollTrigger.isScrolling()) return;
-      ScrollTrigger.refresh();
-    };
-    document.fonts.ready.then(() => {
-      if (document.readyState === "complete") refresh();
-      else {
-        loadListener = refresh;
-        window.addEventListener("load", loadListener, { once: true });
-      }
-    });
-  }
-
-  return lenis;
+  return null;
 }
 
 /** Smooth-scroll to an element id. Hash prefix is optional. */
@@ -74,34 +68,20 @@ export function scrollToId(
 ) {
   const el = document.getElementById(id.replace(/^#/, ""));
   if (!el) return;
-  const immediate = options?.immediate || reducedMotion();
-  const top =
-    el.getBoundingClientRect().top +
-    window.scrollY +
-    (options?.offset ?? 0);
-  if (lenis) {
-    lenis.scrollTo(top, immediate ? { immediate: true } : { duration: 0.9 });
+  const behavior: ScrollBehavior =
+    options?.immediate || reducedMotion() ? "auto" : "smooth";
+  if (options?.offset) {
+    const top = el.getBoundingClientRect().top + window.scrollY + options.offset;
+    window.scrollTo({ top, behavior });
     return;
   }
-  window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
+  el.scrollIntoView({ behavior, block: "start" });
 }
 
 export function destroyLenis() {
-  if (tickerFn) {
-    gsap.ticker.remove(tickerFn);
-    tickerFn = null;
-  }
-  if (refreshListener) {
-    ScrollTrigger.removeEventListener("refresh", refreshListener);
-    refreshListener = null;
-  }
-  if (loadListener) {
-    window.removeEventListener("load", loadListener);
-    loadListener = null;
-  }
-  wired = false;
-  if (lenis) {
-    lenis.destroy();
-    lenis = null;
-  }
+  if (clickListener) document.removeEventListener("click", clickListener);
+  if (loadListener) window.removeEventListener("load", loadListener);
+  clickListener = null;
+  loadListener = null;
+  started = false;
 }

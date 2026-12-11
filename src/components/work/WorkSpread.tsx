@@ -21,13 +21,11 @@ import styles from "./Work.module.css";
 function CoverImages({
   item,
   alt,
-  preload,
   parallax,
   sizes,
 }: {
   item: Case;
   alt: string;
-  preload?: boolean;
   parallax?: boolean;
   sizes: string;
 }) {
@@ -40,7 +38,6 @@ function CoverImages({
         width={2080}
         height={1440}
         sizes={sizes}
-        preload={preload}
         draggable={false}
       />
       <div className={styles.colorLayer} aria-hidden>
@@ -52,7 +49,6 @@ function CoverImages({
           width={2080}
           height={1440}
           sizes={sizes}
-          preload={preload}
           draggable={false}
         />
       </div>
@@ -188,7 +184,6 @@ export function WorkSpread({
           <CoverImages
             item={item}
             alt={meta.caption}
-            preload={isFirst}
             parallax
             sizes="1040px"
           />

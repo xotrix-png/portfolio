@@ -1,6 +1,6 @@
 # Design system
 
-Shared rules for Nikita's portfolio. Hero and Manifesto are built. Work, Services, Process, About, and Contact plug in here. This task added no visible section. The page should look the same as before it.
+Shared rules for Nikita's portfolio. All seven sections are built: Hero, Manifesto, Work, Services, Process, About, Contact. They share this system. Do not restyle Hero or Manifesto.
 
 Future section chats: read this file first, then the block prompt.
 
@@ -10,11 +10,11 @@ Verified against the source, not from memory.
 
 | What | File | How to reuse |
 |---|---|---|
-| Root fonts, metadata, providers | `src/app/layout.tsx` | Fraunces italic (SOFT, opsz, latin + latin-ext), Inter Tight 300/400/500/600 (latin + cyrillic), JetBrains Mono 400/500 (latin + cyrillic), Cormorant Garamond italic 300 (latin + cyrillic). `LangProvider` wraps `LenisProvider` and `SiteCursor` |
+| Root fonts, metadata, providers | `src/app/layout.tsx` | Fraunces italic (SOFT, opsz, latin + latin-ext), Inter Tight 300/400/500/600 (latin + cyrillic), JetBrains Mono 400/500 (latin + cyrillic), Cormorant Garamond italic 300 (latin + cyrillic). `LangProvider` wraps `LenisProvider` (native scroll only) and `SiteCursor`. `openGraph` title, description, `type: website`. `themeColor` `#ECE8E0`. No `metadataBase` until the production domain is known |
 | Tokens, paper, cursor reset | `src/app/globals.css` | Colour and easing variables. `body::before` fibre z 60 opacity .18, `body::after` grain z 61 opacity .55, `mix-blend-mode: multiply`. Sections stay transparent. `overflow-x: clip` is on `html`, never on `body` |
-| Page shell | `src/app/page.tsx` | One `<main>`. Sections are siblings with no gap: Hero, then Manifesto, then the five new blocks |
+| Page shell | `src/app/page.tsx` | One `<main>`. Sections are siblings with no gap: Hero, Manifesto, Work, Services, Process, About, Contact |
 | Hero + Manifesto copy | `src/lib/dictionary.ts` | Flat `Dictionary`, `m…` keys for the manifesto. Leave it. New copy goes in `src/content/` |
-| Smooth scroll | `src/lib/lenis.ts` | One Lenis, `anchors: true`, GSAP ticker, `lagSmoothing(0)`, `ScrollTrigger.config({ ignoreMobileResize: true })`. `scrollToId(id)` for buttons |
+| Scroll | `src/lib/lenis.ts` | Native browser scroll. The file name and `scrollToId` / `getLenis` exports stay so old imports keep working. `getLenis()` is always `null`. `scrollToId(id)` calls `scrollIntoView({ behavior: "smooth", block: "start" })`. Same-page `#` clicks do the same. Do not construct Lenis or any inertia scroll |
 | Language | `src/components/LangProvider.tsx` | `useLang()` → `{ lang, setLang }`. Key `nikita-lang`. SSR `"en"` |
 | Cursor | `src/components/cursor/SiteCursor.tsx` | One portal, z-index 9999, fine pointer only. Attribute API below. Do not add cursor code inside a section |
 | Hero | `src/components/hero/Hero.tsx` | `<section id="hero">`. Own artboard scaler (do not migrate). Language buttons call `useLang`. Mailto and Telegram come from `src/content/links.ts` |
@@ -34,7 +34,7 @@ Verified against the source, not from memory.
 
 5. **Cursor rings.** Modes were `none | link | photo | text | zoom | name`. The photo ring was not a continuous diameter. Hero scope, or radius ≥ 120, used a 256px class. Any other photo used 192px. A hero photo with radius under 120 (the mobile frame's 72) still got the 256px ring. Desktop hero 128 and manifesto 96 already equal `2 × radius`, so the new formula matches them. The under-120 hero case still uses the 256px ring. The text pill is still the hardcoded English `( read closer ) ×1.16`. It does not read `mLensPill`. Photo colour scale 1.1 is in Hero and Manifesto CSS. The cursor sets `transform: scale()` only when `data-lens-zoom` is present. `data-lens-radius` is still written into the mask in artboard pixels, and the on-screen ring uses that same number as a screen radius (unchanged).
 
-6. **Lenis.** Wiring matched the brief, plus `ignoreMobileResize: true`. Anchors were off. Manifesto's handler returned early when `#work` was missing, so the click did nothing. Anchors are on now. `scrollToId` is what the handler calls when the target exists.
+6. **Scroll.** Lenis smoothing was removed on purpose: the wheel kept gliding after it stopped and the page read as jumping back into a pin. Anchors use the browser's own `scrollIntoView`. `scrollToId` is what button handlers call when the target exists.
 
 7. **Roots.** Hero's root was `<main>` and `page.tsx` had no main. Hero is now `<section id="hero">` inside the single `<main>`.
 
@@ -45,7 +45,7 @@ Verified against the source, not from memory.
 ## Do not
 
 - No visual change to Hero or Manifesto. Same pixels, copy, and animation. Do not rename their files, classes, or data attributes.
-- No new packages. `next`, `react`, `gsap` (ScrollTrigger), `lenis`, and `split-type` are enough.
+- No new packages. `next`, `react`, `gsap` (ScrollTrigger), and `split-type` are enough. `lenis` may still be installed, but nothing may import it.
 - No new colours, fonts, weights, or sizes. No pure white, pure black, or gradients.
 - No Tailwind and no component library. CSS Modules.
 - Do not build Work, Services, Process, About, or Contact in the foundation pass.
@@ -142,7 +142,7 @@ One call per new section. The ref is the section root.
 
 `page.tsx` has one `<main>`. Sections have no margins between them. Paper is global, so there is no seam.
 
-Lenis is constructed with `anchors: true` (confirmed in `node_modules/lenis`: the option is `anchors`, default false). Same-page hash clicks glide. `scrollToId("work")` calls `lenis.scrollTo("#work")`.
+The page uses native scrolling. Same-page hash clicks and `scrollToId("work")` call `element.scrollIntoView({ behavior: "smooth", block: "start" })`, so the section top meets the viewport top. `prefers-reduced-motion: reduce` uses `behavior: "auto"`. Do not add Lenis back.
 
 `useIsDesktop()` is `matchMedia("(min-width: 900px)")` via `useSyncExternalStore`. Effects and ScrollTriggers only.
 
@@ -192,4 +192,4 @@ Desktop first. Below **900px** new sections do not scale the artboard.
 
 ## Copy files
 
-`src/content/work.ts`, `services.ts`, `process.ts`, `about.ts`, `contact.ts` hold the EN and RU strings for the five sections (same keys, so the two languages cannot drift). They are data only. The sections themselves are later chats.
+`src/content/work.ts`, `services.ts`, `process.ts`, `about.ts`, `contact.ts` hold the EN and RU strings for those sections (same keys, so the two languages cannot drift). Case records live in `src/content/cases.ts`. A new case is one object there plus a colour cover and a halftone cover in `public/covers/`. Hero and Manifesto copy stays in `src/lib/dictionary.ts`.

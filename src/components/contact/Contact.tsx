@@ -12,7 +12,6 @@ import { SlashLink } from "@/components/ui/SlashLink";
 import { useReveal } from "@/components/ui/useReveal";
 import { contact, type ContactCopy, type TextRun } from "@/content/contact";
 import { BEHANCE_PROFILE, EMAIL, TELEGRAM } from "@/content/links";
-import { getLenis } from "@/lib/lenis";
 import { ContactForm } from "./ContactForm";
 import styles from "./Contact.module.css";
 
@@ -290,11 +289,6 @@ export function Contact() {
 
   function onTop() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lenis = getLenis();
-    if (lenis) {
-      lenis.scrollTo(0, reduce ? { immediate: true } : { duration: 1.6 });
-      return;
-    }
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   }
 
