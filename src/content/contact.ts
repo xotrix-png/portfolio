@@ -21,6 +21,12 @@ export type ContactCopy = {
   backToTop: string;
   cursorCopy: string;
   cursorCopied: string;
+  copyAria: string;
+  langEn: string;
+  langRu: string;
+  langSep: string;
+  langLabel: string;
+  briefFrom: string;
 };
 
 export const contact: { en: ContactCopy; ru: ContactCopy } = {
@@ -46,6 +52,12 @@ export const contact: { en: ContactCopy; ru: ContactCopy } = {
     backToTop: "Back to top ↑",
     cursorCopy: "click to copy email",
     cursorCopied: "copied ✓",
+    copyAria: "Copy email address",
+    langEn: "EN",
+    langRu: "RU",
+    langSep: "/",
+    langLabel: "Language",
+    briefFrom: "Brief from",
   },
   ru: {
     headerLeft: "06 — Контакты",
@@ -69,5 +81,11 @@ export const contact: { en: ContactCopy; ru: ContactCopy } = {
     backToTop: "Наверх ↑",
     cursorCopy: "скопировать почту",
     cursorCopied: "скопировано ✓",
+    copyAria: "Скопировать адрес почты",
+    langEn: "EN",
+    langRu: "RU",
+    langSep: "/",
+    langLabel: "Язык",
+    briefFrom: "Brief from",
   },
 };

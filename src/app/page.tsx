@@ -1,4 +1,5 @@
 import { About } from "@/components/about/About";
+import { Contact } from "@/components/contact/Contact";
 import { Hero } from "@/components/hero/Hero";
 import { Manifesto } from "@/components/manifesto/Manifesto";
 import { Process } from "@/components/process/Process";
@@ -14,6 +15,7 @@ export default function Home() {
       <Services />
       <Process />
       <About />
+      <Contact />
     </main>
   );
 }
