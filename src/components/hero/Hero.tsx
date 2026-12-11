@@ -606,7 +606,7 @@ export function Hero() {
                   <span className={styles.dot} aria-hidden />
                   <b>{t.openFor}</b>
                 </span>
-                <a className={styles.talk} href={`mailto:${EMAIL}`}>
+                <a className={styles.talk} href="#contact">
                   {t.letsTalk} <span className={styles.talkArrow}>↗</span>
                 </a>
               </div>
@@ -725,7 +725,7 @@ export function Hero() {
                 <b>/</b>
                 {t.linkWork}
               </a>
-              <a href={`mailto:${EMAIL}`}>
+              <a href="#contact">
                 <b>/</b>
                 {t.linkDiscuss}
               </a>
@@ -1015,7 +1015,7 @@ export function Hero() {
               <b>/</b>
               {t.linkWorkMobile}
             </a>
-            <a href={`mailto:${EMAIL}`}>
+            <a href="#contact">
               <b>/</b>
               {t.linkDiscussMobile}
             </a>
