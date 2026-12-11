@@ -33,6 +33,11 @@ function isFinePointer() {
   );
 }
 
+/** Photo colour lens that keeps the ordinary small dot instead of the loupe ring. */
+function keepsDotCursor(host: HTMLElement | null) {
+  return host?.getAttribute("data-lens-cursor") === "dot";
+}
+
 /** One rectangle for the whole LINKS column, plus a pad to its left. */
 function linksColumnZone(): {
   left: number;
@@ -371,11 +376,15 @@ export function SiteCursor() {
 
       const lensMode =
         mode === "photo" || mode === "text" || mode === "zoom";
+      const quietDot = mode === "photo" && keepsDotCursor(host);
 
       ring?.classList.toggle(styles.ringLink, mode === "link");
       ring?.classList.toggle(styles.ringName, mode === "name");
       if (mode !== "name") clearNameLens();
-      ring?.classList.toggle(styles.ringLens, lensMode || mode === "preview");
+      ring?.classList.toggle(
+        styles.ringLens,
+        (lensMode || mode === "preview") && !quietDot
+      );
       ring?.classList.toggle(styles.ringHidden, mode === "label");
       dotRef.current?.classList.toggle(styles.dotLabel, mode === "label");
 
@@ -411,7 +420,10 @@ export function SiteCursor() {
           photo.classList.remove(styles.lensRingPhotoSm);
         }
       }
-      photo?.classList.toggle(styles.lensRingActive, mode === "photo");
+      photo?.classList.toggle(
+        styles.lensRingActive,
+        mode === "photo" && !quietDot
+      );
       text?.classList.toggle(styles.lensRingActive, mode === "text");
       zoom?.classList.toggle(styles.lensRingActive, mode === "zoom");
       zoomGlass?.classList.toggle(styles.zoomGlassActive, mode === "zoom");
@@ -423,7 +435,7 @@ export function SiteCursor() {
         previewRing?.classList.toggle(styles.previewCollapsed, collapsed);
       }
 
-      const ticksOn = lensMode;
+      const ticksOn = lensMode && !quietDot;
       tickRefs.current.forEach((t, i) => {
         if (!t) return;
         // text: left + bottom only
@@ -437,7 +449,14 @@ export function SiteCursor() {
       if (!lensMode || mode === "zoom") {
         clearLensSurfaces();
       }
-      if (mode === "photo" && host) host.setAttribute("data-active", "");
+      if (mode === "photo" && host) {
+        document
+          .querySelectorAll('[data-lens="photo"][data-active]')
+          .forEach((n) => {
+            if (n !== host) n.removeAttribute("data-active");
+          });
+        host.setAttribute("data-active", "");
+      }
     };
 
     const lensRadius = (mode: Mode, host: HTMLElement | null) => {
@@ -456,11 +475,13 @@ export function SiteCursor() {
       const ly = lens.current.y;
       const mode = modeRef.current;
       const host = hostRef.current;
+      const quietDot = mode === "photo" && keepsDotCursor(host);
       const isLens =
-        mode === "photo" ||
-        mode === "text" ||
-        mode === "zoom" ||
-        mode === "preview";
+        (mode === "photo" ||
+          mode === "text" ||
+          mode === "zoom" ||
+          mode === "preview") &&
+        !quietDot;
 
       if (dotRef.current) {
         const dx = isLens ? lx : cx;
@@ -553,7 +574,7 @@ export function SiteCursor() {
       if (mode === "text" && host) {
         updateTextLens(lx, ly, host);
       } else if (mode === "photo" && host) {
-        updatePhotoLens(lx, ly, host);
+        updatePhotoLens(quietDot ? cx : lx, quietDot ? cy : ly, host);
       } else if (mode === "name" && host) {
         updateNameLens(lx, ly, host);
       } else if (mode === "zoom" && host) {

@@ -8,6 +8,8 @@ export type AboutCopy = {
   paragraphs: [TextRun[], TextRun[]];
   figCaption: string;
   figCaptionOn: string;
+  figCaptionTouch: string;
+  figCaptionTouchOn: string;
   offScreen: string;
   pets: [string, string, string];
   linkBehance: string;
@@ -40,6 +42,8 @@ export const about: { en: AboutCopy; ru: AboutCopy } = {
     ],
     figCaption: "Fig. 06 — hover to develop",
     figCaptionOn: "Fig. 06 — developed under the lens",
+    figCaptionTouch: "Fig. 06 — tap to develop",
+    figCaptionTouchOn: "Fig. 06 — developed",
     offScreen: "( Off the screen )",
     pets: [
       "Oct 31 — a little makeup",
@@ -74,6 +78,8 @@ export const about: { en: AboutCopy; ru: AboutCopy } = {
     ],
     figCaption: "Фиг. 06 — наведи, чтобы проявить",
     figCaptionOn: "Фиг. 06 — проявлено под линзой",
+    figCaptionTouch: "Фиг. 06 — нажми, чтобы проявить",
+    figCaptionTouchOn: "Фиг. 06 — проявлено",
     offScreen: "( Вне экрана )",
     pets: [
       "31 октября — немного макияжа",

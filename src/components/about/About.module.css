@@ -1,0 +1,488 @@
+.section {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: transparent;
+}
+
+.mono {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.ox {
+  color: var(--ox);
+}
+
+/* The artboard header rule is replaced by this one so the entrance can draw it. */
+.desk > div > div:first-child {
+  visibility: hidden;
+}
+
+.rule {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  top: 64px;
+  z-index: 6;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+}
+
+.portrait {
+  position: absolute;
+  left: 64px;
+  top: 140px;
+  z-index: 4;
+  width: 600px;
+  height: 750px;
+  overflow: hidden;
+  --photo-lx: 0px;
+  --photo-ly: 0px;
+  --photo-lr: 150px;
+}
+
+.stack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  object-fit: cover;
+}
+
+.lens {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle var(--photo-lr) at var(--photo-lx) var(--photo-ly),
+    #000 99%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--photo-lr) at var(--photo-lx) var(--photo-ly),
+    #000 99%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.portrait[data-active] .lens {
+  opacity: 1;
+}
+
+.lensImg {
+  transform: scale(1.12);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.figcap {
+  position: absolute;
+  left: 64px;
+  top: 910px;
+  z-index: 5;
+  margin: 0;
+}
+
+.capLens,
+.capTap,
+.capDone {
+  display: none;
+}
+
+.portrait[data-active] ~ .figcap .capHover {
+  display: none;
+}
+
+.portrait[data-active] ~ .figcap .capLens {
+  display: inline;
+}
+
+.copy {
+  position: absolute;
+  left: 820px;
+  top: 150px;
+  z-index: 5;
+  width: 1000px;
+}
+
+.title h2 {
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.title em {
+  letter-spacing: -0.03em;
+}
+
+.body {
+  width: 900px;
+  margin-top: 52px;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.body p {
+  margin: 0;
+}
+
+.body p + p {
+  margin-top: 0.7em;
+}
+
+.body em {
+  font-size: 1.12em;
+  line-height: 1;
+}
+
+.off {
+  position: absolute;
+  left: 820px;
+  top: 625px;
+  z-index: 5;
+  margin: 0;
+}
+
+.dPets {
+  position: absolute;
+  left: 820px;
+  top: 655px;
+  z-index: 5;
+  display: flex;
+  gap: 28px;
+}
+
+.dLinks {
+  position: absolute;
+  left: 1560px;
+  top: 820px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.dLinks a {
+  font-size: 22px;
+}
+
+.dLinks a span,
+.mLinks a span {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.dLinks a:hover span,
+.mLinks a:hover span {
+  transform: translate(2px, -2px);
+}
+
+.pet {
+  display: block;
+  width: 188px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.im {
+  position: relative;
+  display: block;
+  height: 235px;
+  overflow: hidden;
+  --photo-lx: 0px;
+  --photo-ly: 0px;
+  --photo-lr: 0px;
+  --lens-zoom: 1.1;
+}
+
+.petLens {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-out);
+  -webkit-mask-image: radial-gradient(
+    circle var(--photo-lr) at var(--photo-lx) var(--photo-ly),
+    #000 99%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--photo-lr) at var(--photo-lx) var(--photo-ly),
+    #000 99%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.im[data-active] .petLens {
+  opacity: 1;
+}
+
+.pet[data-developed] .petLens {
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.pet[data-developed] .petLensImg {
+  transform: none;
+}
+
+.petLensImg {
+  transform: scale(var(--lens-zoom, 1.1));
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.cap {
+  display: block;
+  margin-top: 12px;
+}
+
+.cap em {
+  color: var(--body-soft);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+/* —— Narrow column —— */
+
+.mobile {
+  display: block;
+  padding: 40px 20px 48px;
+}
+
+.mRule {
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+}
+
+.mHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.mHeadRight {
+  flex-shrink: 0;
+}
+
+.mTitle {
+  margin-top: 22px;
+}
+
+.mTitle h2 {
+  letter-spacing: -0.045em;
+}
+
+.mTitle em {
+  display: block;
+  letter-spacing: -0.03em;
+}
+
+.mFrame {
+  margin-top: 28px;
+}
+
+.mShot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 600 / 750;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+.mShot .lens {
+  -webkit-mask-image: none;
+  mask-image: none;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.mShot .lensImg {
+  transform: none;
+}
+
+.mFrame[data-developed] .lens {
+  opacity: 1;
+}
+
+.mCaption {
+  margin: 12px 0 0;
+}
+
+.mCapOn {
+  display: none;
+}
+
+.mFrame[data-developed] .mCapOff {
+  display: none;
+}
+
+.mFrame[data-developed] .mCapOn {
+  display: inline;
+}
+
+.mBody {
+  margin-top: 28px;
+}
+
+.mBody .body {
+  width: auto;
+  margin-top: 0;
+  font-size: 17.5px;
+  line-height: 1.42;
+}
+
+.mOff {
+  margin: 36px 0 12px;
+}
+
+.mPets {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.mPets .pet {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: 110px;
+}
+
+.mPets .im {
+  height: auto;
+  aspect-ratio: 110 / 138;
+}
+
+.mPets .cap {
+  margin-top: 8px;
+  overflow-wrap: break-word;
+}
+
+.mPets .cap em {
+  font-size: 13px;
+}
+
+.mLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.mLinks a {
+  font-size: 18px;
+  min-height: 44px;
+  align-items: center;
+}
+
+.mFootRule {
+  height: 1px;
+  margin-top: 34px;
+  background: var(--line);
+}
+
+.mNext {
+  margin: 14px 0 0;
+  text-align: right;
+}
+
+@media (min-width: 900px) {
+  .mobile {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .portrait .lens {
+    -webkit-mask-image: none;
+    mask-image: none;
+    transition: opacity 0.6s var(--ease-out);
+  }
+
+  .portrait .lensImg {
+    transform: none;
+  }
+
+  .portrait[data-developed] .lens {
+    opacity: 1;
+  }
+
+  .capHover,
+  .capLens {
+    display: none;
+  }
+
+  .capTap {
+    display: inline;
+  }
+
+  .portrait[data-active] ~ .figcap .capLens {
+    display: none;
+  }
+
+  .portrait[data-developed] ~ .figcap .capTap {
+    display: none;
+  }
+
+  .portrait[data-developed] ~ .figcap .capDone {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petLens,
+  .mShot .lens,
+  .portrait .lens,
+  .dLinks a span,
+  .mLinks a span {
+    transition: none;
+  }
+
+  .dLinks a:hover span,
+  .mLinks a:hover span {
+    transform: none;
+  }
+}
