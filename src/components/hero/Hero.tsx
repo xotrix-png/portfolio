@@ -13,6 +13,7 @@ import { createPortal } from "react-dom";
 import gsap from "gsap";
 import SplitType from "split-type";
 import { useLang } from "@/components/LangProvider";
+import { TouchLens } from "@/components/lens/TouchLens";
 import { EMAIL, TELEGRAM } from "@/content/links";
 import {
   COARSE_MQ,
@@ -1053,6 +1054,25 @@ export function Hero() {
               sizes={mobileSizes("400px")}
             />
           </div>
+
+          <TouchLens
+            chromeOnly
+            className={styles.mTouch}
+            parkX={188 / 320}
+            parkY={165 / 360}
+            parkR={72 / 320}
+            plate={
+              <Image
+                className={styles.mTouchImg}
+                src="/img/portrait-color.webp"
+                alt=""
+                width={1702}
+                height={2560}
+                sizes={mobileSizes("400px")}
+                draggable={false}
+              />
+            }
+          />
 
           <div ref={mRingRef} className={`${styles.ring} ${styles.mRing}`} aria-hidden />
           {[0, 1, 2, 3].map((i) => (

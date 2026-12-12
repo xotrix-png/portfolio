@@ -2,7 +2,9 @@
 
 import type { KeyboardEvent, MouseEvent } from "react";
 import Image from "next/image";
+import { TouchLens } from "@/components/lens/TouchLens";
 import { Em } from "@/components/ui/Em";
+import { COARSE_MQ } from "@/lib/breakpoints";
 import styles from "./About.module.css";
 
 function setDeveloped(el: HTMLElement) {
@@ -22,6 +24,7 @@ export function AboutPet({
   sizes: string;
 }) {
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia(COARSE_MQ).matches) return;
     const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (e.detail > 0 && fineHover) return;
     setDeveloped(e.currentTarget);
@@ -71,6 +74,24 @@ export function AboutPet({
             draggable={false}
           />
         </span>
+        <TouchLens
+          chromeOnly
+          fill
+          parkX={0.55}
+          parkY={0.4}
+          parkR={0.22}
+          plate={
+            <Image
+              className={styles.photo}
+              src={color}
+              alt=""
+              width={600}
+              height={750}
+              sizes={sizes}
+              draggable={false}
+            />
+          }
+        />
       </span>
       <span className={styles.cap}>
         <Em>{caption}</Em>

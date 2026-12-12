@@ -140,15 +140,16 @@ export function useManifestoScroll({
         return () => {};
       }
 
-      // Phone: no pin. Words develop as the section scrolls through.
+      // Phone: no pin. Ink tracks the text block, done before the list below.
       if (compact) {
         section.removeAttribute("data-solid");
         applyProgress(0);
+        const text = frame.querySelector("[data-m='text']");
         const ctx = gsap.context(() => {
           ScrollTrigger.create({
-            trigger: section,
-            start: "top top",
-            end: "bottom 58%",
+            trigger: text ?? section,
+            start: "top 85%",
+            end: "bottom 55%",
             scrub: true,
             invalidateOnRefresh: true,
             onUpdate: (self) => applyProgress(self.progress),

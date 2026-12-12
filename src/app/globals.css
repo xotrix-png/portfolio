@@ -139,8 +139,9 @@ select {
 }
 
 /* Global custom cursor — never clipped by section overflow.
-   Same gate as SiteCursor: a fine pointer that can hover. */
-@media (hover: hover) and (pointer: fine) {
+   Same gate as SiteCursor: a fine pointer that can hover, at desktop width.
+   Below 900 the native cursor stays, so no lens pill sits on the mobile layout. */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   html,
   body,
   a,

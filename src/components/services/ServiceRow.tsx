@@ -131,7 +131,6 @@ export function ServiceRow({
           className={styles.mRowHead}
           aria-expanded={isOpen}
           aria-controls={bodyId}
-          data-cursor-label={cursorLabel}
           data-sv-row-head=""
           onClick={onToggle}
         >

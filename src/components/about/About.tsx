@@ -13,6 +13,7 @@ import { useReveal } from "@/components/ui/useReveal";
 import { about, type TextRun } from "@/content/about";
 import { desktopSizes, mobileSizes } from "@/lib/breakpoints";
 import { BEHANCE_PROFILE, TELEGRAM } from "@/content/links";
+import { TouchLens } from "@/components/lens/TouchLens";
 import { AboutPet } from "./AboutPet";
 import styles from "./About.module.css";
 
@@ -38,7 +39,7 @@ function Runs({ runs }: { runs: TextRun[] }) {
 }
 
 function OxWrap({ text }: { text: string }) {
-  const match = text.match(/^\(\s*([\s\S]*?)\s*\)\s*([\s\S]*)$/);
+  const match = text.match(/^(\(\s*)([\s\S]*?)(\s*\))([\s\S]*)$/);
   if (!match) {
     return (
       <>
@@ -48,12 +49,13 @@ function OxWrap({ text }: { text: string }) {
       </>
     );
   }
+  const tail = match[4].trim();
   return (
     <>
-      <span className={styles.ox}>( </span>
-      {match[1]}
-      <span className={styles.ox}> )</span>
+      <span className={styles.ox}>{match[1]}</span>
       {match[2]}
+      <span className={styles.ox}>{match[3]}</span>
+      {tail ? <span className={styles.oxTail}>{tail}</span> : null}
     </>
   );
 }
@@ -206,28 +208,34 @@ export function About() {
         </div>
 
         <div className={styles.mFrame}>
-          <button
-            type="button"
+          <TouchLens
             className={styles.mShot}
-            data-reveal="clip"
-            aria-pressed="false"
-            aria-label={t.figCaptionTouch}
-            onClick={(e) => {
-              const frame = e.currentTarget.parentElement;
-              if (!frame) return;
-              const on = frame.toggleAttribute("data-developed");
-              e.currentTarget.setAttribute(
-                "aria-pressed",
-                on ? "true" : "false"
-              );
-              e.currentTarget.setAttribute(
-                "aria-label",
-                on ? t.figCaptionTouchOn : t.figCaptionTouch
-              );
-            }}
+            reveal="clip"
+            parkX={0.58}
+            parkY={0.34}
+            parkR={0.18}
+            plate={
+              <Image
+                className={`${styles.photo} ${styles.lensImg}`}
+                src="/img/about-portrait-color.webp"
+                alt=""
+                width={1240}
+                height={1550}
+                sizes={mobileSizes("100vw")}
+                draggable={false}
+              />
+            }
           >
-            <Layers alt={t.figCaptionTouch} sizes={mobileSizes("100vw")} />
-          </button>
+            <Image
+              className={styles.photo}
+              src="/img/about-portrait-halftone.webp"
+              alt={t.figCaptionTouch}
+              width={1240}
+              height={1550}
+              sizes={mobileSizes("100vw")}
+              draggable={false}
+            />
+          </TouchLens>
           <p
             className={`${styles.mono} ${styles.mCaption}`}
             data-reveal=""

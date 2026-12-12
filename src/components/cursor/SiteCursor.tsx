@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { FINE_POINTER_MQ, REDUCED_MOTION_MQ } from "@/lib/breakpoints";
+import { DESKTOP_MQ, FINE_POINTER_MQ, REDUCED_MOTION_MQ } from "@/lib/breakpoints";
 import styles from "./SiteCursor.module.css";
 
 type Mode =
@@ -345,13 +345,16 @@ export function SiteCursor() {
     if (!mounted) return;
     const fineMq = window.matchMedia(FINE_POINTER_MQ);
     const motionMq = window.matchMedia(REDUCED_MOTION_MQ);
-    const sync = () => setEnabled(isFinePointer());
+    const desktopMq = window.matchMedia(DESKTOP_MQ);
+    const sync = () => setEnabled(isFinePointer() && desktopMq.matches);
     sync();
     fineMq.addEventListener("change", sync);
     motionMq.addEventListener("change", sync);
+    desktopMq.addEventListener("change", sync);
     return () => {
       fineMq.removeEventListener("change", sync);
       motionMq.removeEventListener("change", sync);
+      desktopMq.removeEventListener("change", sync);
     };
   }, [mounted]);
 

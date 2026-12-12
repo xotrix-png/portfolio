@@ -900,8 +900,20 @@
   margin-right: 0.3em;
 }
 
-/* Touch and reduced motion: parked developed circle, no tracking chrome. */
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+/* Reduced motion: parked developed circle, no tracking chrome. */
+@media (prefers-reduced-motion: reduce) {
+  .mobile .lensHit,
+  .mobile .tickV,
+  .mobile .tickH {
+    display: none;
+  }
+}
+
+/* Coarse pointer: the shared hold lens replaces this loupe. */
+@media (hover: none), (pointer: coarse) {
+  .mobile .lensColor,
+  .mobile .mRing,
+  .mobile .cursor,
   .mobile .lensHit,
   .mobile .tickV,
   .mobile .tickH {
@@ -1038,6 +1050,35 @@
   mask-image: var(--portrait-body-mask);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+}
+
+.mobile .mTouch {
+  --tlx: 188px;
+  --tly: 165px;
+  --tlr: 72px;
+  position: absolute;
+  left: 90px;
+  top: 311px;
+  width: 320px;
+  height: 360px;
+  z-index: 8;
+}
+
+.mTouchImg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 480px !important;
+  width: auto !important;
+  max-width: none;
+  aspect-ratio: 1702 / 2560;
+  transform: scale(1.1);
+  transform-origin: var(--tlx) var(--tly);
+  -webkit-mask-image: var(--portrait-body-mask);
+  mask-image: var(--portrait-body-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .mRing {

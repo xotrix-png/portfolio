@@ -5,6 +5,7 @@ import type { Case } from "@/content/cases";
 import type { WorkCopy } from "@/content/work";
 import type { Lang } from "@/lib/dictionary";
 import { mobileSizes } from "@/lib/breakpoints";
+import { TouchLens } from "@/components/lens/TouchLens";
 import { Em } from "@/components/ui/Em";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { CaseLinks, MarkLink } from "./CaseLinks";
@@ -74,36 +75,33 @@ export function MobileCase({
   return (
     <article className={styles.mCase}>
       <div className={styles.mFrame}>
-        <button
-          type="button"
+        <TouchLens
           className={`${styles.cover} ${styles.coverMobile}`}
-          onClick={(e) => {
-            e.currentTarget.parentElement?.toggleAttribute("data-developed");
-          }}
-        >
-          <span className={styles.stack}>
+          parkX={0.62}
+          parkY={0.4}
+          parkR={0.2}
+          plate={
             <Image
-              className={styles.photo}
-              src={item.coverHt}
-              alt={meta.caption}
+              className={`${styles.photo} ${styles.colorImg}`}
+              src={item.cover}
+              alt=""
               width={2080}
               height={1440}
               sizes={mobileSizes("100vw")}
               draggable={false}
             />
-            <span className={styles.colorLayer} aria-hidden>
-              <Image
-                className={`${styles.photo} ${styles.colorImg}`}
-                src={item.cover}
-                alt=""
-                width={2080}
-                height={1440}
-                sizes={mobileSizes("100vw")}
-                draggable={false}
-              />
-            </span>
-          </span>
-        </button>
+          }
+        >
+          <Image
+            className={styles.photo}
+            src={item.coverHt}
+            alt={meta.caption}
+            width={2080}
+            height={1440}
+            sizes={mobileSizes("100vw")}
+            draggable={false}
+          />
+        </TouchLens>
         <span className={`${styles.crop} ${styles.cropTl} ${styles.mCropTl}`} aria-hidden />
         <span className={`${styles.crop} ${styles.cropBr} ${styles.mCropBr}`} aria-hidden />
       </div>
