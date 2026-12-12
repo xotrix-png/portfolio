@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
+import { REDUCED_MOTION_MQ, isDesktopViewport } from "@/lib/breakpoints";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import chrome from "@/components/ui/PageChrome.module.css";
@@ -105,8 +106,8 @@ export function useProcessScroll({
 
     const setup = () => {
       if (cancelled) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (window.innerWidth < 900) return;
+      if (window.matchMedia(REDUCED_MOTION_MQ).matches) return;
+      if (!isDesktopViewport()) return;
 
       // Drop a pin left behind by a hot reload that missed its cleanup.
       ScrollTrigger.getAll()

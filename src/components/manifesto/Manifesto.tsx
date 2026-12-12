@@ -12,6 +12,12 @@ import {
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLang } from "@/components/LangProvider";
 import { dictionary, type Lang, type ManifestoWord } from "@/lib/dictionary";
+import {
+  desktopSizes,
+  isDesktopViewport,
+  mobileArtboardOffset,
+  mobileArtboardScale,
+} from "@/lib/breakpoints";
 import { scrollToId } from "@/lib/lenis";
 import { useManifestoScroll } from "./useManifestoScroll";
 import styles from "./Manifesto.module.css";
@@ -20,8 +26,7 @@ const DESKTOP = { w: 1920, h: 1080 };
 const MOBILE = { w: 390, h: 844 };
 
 function isMobileViewport() {
-  if (typeof window === "undefined") return false;
-  return window.innerWidth < 900;
+  return !isDesktopViewport();
 }
 
 function splitCaption(rest: string): [string, string] {
@@ -61,7 +66,7 @@ function renderOneWord(
     );
   }
 
-  // Mobile: solid ink from the start (no halftone layers)
+  // Mobile: same dots → ink treatment, driven by scroll (no pin).
   if (mobile) {
     const cls = [
       styles.mWord,
@@ -80,8 +85,12 @@ function renderOneWord(
         className={cls}
         data-t={w.text}
         data-m-word
+        style={{ "--p": 0 } as CSSProperties}
       >
-        {w.text}
+        <span className={styles.mWordDot} aria-hidden>
+          {w.text}
+        </span>
+        <span className={styles.mWordSolid}>{w.text}</span>
         {w.struck ? <span className={styles.mStrike} aria-hidden /> : null}
       </span>
     );
@@ -205,14 +214,17 @@ export function Manifesto() {
     const ab = mobile ? MOBILE : DESKTOP;
     // Width-only artboard scale (layout width, excludes scrollbar)
     const vw = document.documentElement.clientWidth || window.innerWidth;
-    const scale = vw / ab.w;
+    const scale = mobile ? mobileArtboardScale(vw, ab.w) : vw / ab.w;
     scaleRef.current = scale;
     section.style.width = "100%";
     section.style.height = `${ab.h * scale}px`;
     const frame = mobile ? mobileRef.current : desktopRef.current;
     const other = mobile ? desktopRef.current : mobileRef.current;
     if (frame) {
-      frame.style.transform = `scale(${scale})`;
+      const offset = mobile ? mobileArtboardOffset(vw, ab.w, scale) : 0;
+      frame.style.transform = offset
+        ? `translate3d(${offset}px,0,0) scale(${scale})`
+        : `scale(${scale})`;
       frame.style.transformOrigin = "top left";
     }
     if (other) other.style.transform = "none";
@@ -433,7 +445,7 @@ export function Manifesto() {
                   alt=""
                   width={800}
                   height={1000}
-                  sizes="260px"
+                  sizes={desktopSizes("260px")}
                 />
               </div>
               <Image
@@ -442,7 +454,7 @@ export function Manifesto() {
                 alt="Fig. 02 — the hand that draws every layout"
                 width={800}
                 height={1000}
-                sizes="260px"
+                sizes={desktopSizes("260px")}
               />
             </div>
           </div>
@@ -578,7 +590,10 @@ export function Manifesto() {
 
         </div>
 
-        <div ref={mobileRef} className={`${styles.frame} ${styles.mobile}`}>
+        <div
+          ref={mobileRef}
+          className={`${styles.frame} ${styles.mobile}${isRu ? ` ${styles.mobileRu}` : ""}`}
+        >
           <div
             className={styles.rule}
             data-m="top-rule"
@@ -605,33 +620,32 @@ export function Manifesto() {
           {/* eslint-disable-next-line react-hooks/refs */}
           <div className={styles.mItems}>{renderItems(true)}</div>
 
-          <div
-            className={`${styles.a} ${styles.mProgressTrack}`}
-            data-m="bottom-rule"
-            aria-hidden
-          >
-            <div ref={mProgressRef} className={styles.progressBar} />
-          </div>
-
-          <a
-            href="#work"
-            className={`${styles.a} ${styles.mLinkWork} ${styles.sl}`}
-            data-m="foot"
-            onClick={onWorkClick}
-          >
-            <b>/</b>
-            {t.mLinkWork}{" "}
-            <span ref={mArrowRef} className={styles.linkArrow}>
-              ↓
-            </span>
-          </a>
-          <div
-            className={`${styles.a} ${styles.mono} ${styles.mBottomRight}`}
-            data-m="foot"
-          >
-            <span className={styles.ox}>( </span>
-            {t.mBottomRightMobile}
-            <span className={styles.ox}> )</span>
+          <div className={styles.mBottom}>
+            <div
+              className={styles.mProgressTrack}
+              data-m="bottom-rule"
+              aria-hidden
+            >
+              <div ref={mProgressRef} className={styles.progressBar} />
+            </div>
+            <div className={styles.mFootRow} data-m="foot">
+              <a
+                href="#work"
+                className={`${styles.mLinkWork} ${styles.sl}`}
+                onClick={onWorkClick}
+              >
+                <b>/</b>
+                {t.mLinkWork}{" "}
+                <span ref={mArrowRef} className={styles.linkArrow}>
+                  ↓
+                </span>
+              </a>
+              <div className={`${styles.mono} ${styles.mBottomRight}`}>
+                <span className={styles.ox}>( </span>
+                {t.mBottomRightMobile}
+                <span className={styles.ox}> )</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -9,10 +9,23 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import SplitType from "split-type";
 import { useLang } from "@/components/LangProvider";
 import { EMAIL, TELEGRAM } from "@/content/links";
+import {
+  COARSE_MQ,
+  DESKTOP_MQ,
+  FINE_POINTER_MQ,
+  REDUCED_MOTION_MQ,
+  desktopSizes,
+  isDesktopViewport,
+  mobileArtboardOffset,
+  mobileArtboardScale,
+  mobileSizes,
+  safeAreaTop,
+} from "@/lib/breakpoints";
 import { dictionary } from "@/lib/dictionary";
 import styles from "./Hero.module.css";
 
@@ -56,12 +69,11 @@ function subscribeBangkokTime(onChange: () => void) {
 
 function prefersReducedMotion() {
   if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return window.matchMedia(REDUCED_MOTION_MQ).matches;
 }
 
 function isMobileViewport() {
-  if (typeof window === "undefined") return false;
-  return window.innerWidth < 900;
+  return !isDesktopViewport();
 }
 
 export function Hero() {
@@ -73,6 +85,7 @@ export function Hero() {
   );
   const [activeWork, setActiveWork] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const heroRef = useRef<HTMLElement>(null);
   const desktopFrameRef = useRef<HTMLDivElement>(null);
@@ -100,6 +113,9 @@ export function Hero() {
   const readyForWander = useRef(false);
   const isFineRef = useRef(false);
   const reducedRef = useRef(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const restoreMenuFocus = useRef(false);
 
   const t = dictionary[lang];
 
@@ -167,15 +183,30 @@ export function Hero() {
     if (!frame || !heroRef.current) return;
 
     const vw = document.documentElement.clientWidth || heroRef.current.clientWidth;
-    const scale = vw / artboard.current.w;
+    const scale = mobile
+      ? mobileArtboardScale(vw, artboard.current.w)
+      : vw / artboard.current.w;
     scaleRef.current = scale;
-    heroRef.current.style.height = `${artboard.current.h * scale}px`;
-    frame.style.transform = `scale(${scale})`;
+    const safeTop = mobile ? safeAreaTop() : 0;
+    heroRef.current.style.height = `${artboard.current.h * scale + safeTop}px`;
+    const offset = mobile
+      ? mobileArtboardOffset(vw, artboard.current.w, scale)
+      : 0;
+    frame.style.transform = offset
+      ? `translate3d(${offset}px,0,0) scale(${scale})`
+      : `scale(${scale})`;
     frame.style.transformOrigin = "top left";
 
     frameRect.current = frame.getBoundingClientRect();
 
-    if (switched && !touching.current && artboard.current === MOBILE) {
+    const loupeOff =
+      window.matchMedia(COARSE_MQ).matches ||
+      window.matchMedia(REDUCED_MOTION_MQ).matches;
+    // Touch and reduced motion: parked developed circle, no tracking.
+    if (mobile && loupeOff) {
+      writeLens(MOBILE.lx, MOBILE.ly, MOBILE.lx, MOBILE.ly);
+    }
+    if (switched && !touching.current && artboard.current === MOBILE && !loupeOff) {
       const park = { x: MOBILE.lx, y: MOBILE.ly };
       pointer.current = park;
       cursorPos.current = park;
@@ -185,8 +216,8 @@ export function Hero() {
   }, [writeLens]);
 
   useEffect(() => {
-    const fineMq = window.matchMedia("(pointer: fine)");
-    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fineMq = window.matchMedia(FINE_POINTER_MQ);
+    const motionMq = window.matchMedia(REDUCED_MOTION_MQ);
     const update = () => {
       const reduced = motionMq.matches;
       reducedRef.current = reduced;
@@ -218,10 +249,20 @@ export function Hero() {
     };
   }, [measureFrame, refreshFrameRect]);
 
-  // Mobile touch / wander loupe only — desktop cursor lives in SiteCursor
+  // Mobile touch / wander loupe only — desktop cursor lives in SiteCursor.
+  // Coarse pointers, no-hover devices, and reduced motion never attach it.
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
+
+    const touchMq = window.matchMedia(COARSE_MQ);
+    const motionMq = window.matchMedia(REDUCED_MOTION_MQ);
+    let detach = () => {};
+
+    const connect = () => {
+      detach();
+      detach = () => {};
+      if (touchMq.matches || motionMq.matches) return;
 
     pointer.current = { x: MOBILE.lx, y: MOBILE.ly };
     cursorPos.current = { x: MOBILE.lx, y: MOBILE.ly };
@@ -379,7 +420,7 @@ export function Hero() {
     hero.addEventListener("touchend", onTouchEnd);
     hero.addEventListener("touchcancel", onTouchEnd);
 
-    const fineMq = window.matchMedia("(pointer: fine)");
+    const fineMq = window.matchMedia(FINE_POINTER_MQ);
     const onFineChange = () => {
       isFineRef.current = fineMq.matches && !prefersReducedMotion();
       if (isFineRef.current) stopRaf();
@@ -398,7 +439,7 @@ export function Hero() {
 
     if (!isFineRef.current) ensureRaf();
 
-    return () => {
+    detach = () => {
       hero.removeEventListener("touchstart", onTouchStart);
       hero.removeEventListener("touchmove", onTouchMove);
       hero.removeEventListener("touchend", onTouchEnd);
@@ -408,7 +449,84 @@ export function Hero() {
       stopRaf();
       window.clearTimeout(willChangeTimer.current);
     };
+    };
+
+    connect();
+    touchMq.addEventListener("change", connect);
+    motionMq.addEventListener("change", connect);
+    return () => {
+      detach();
+      touchMq.removeEventListener("change", connect);
+      motionMq.removeEventListener("change", connect);
+    };
   }, [refreshFrameRect, writeLens]);
+
+  const closeMenu = useCallback((restore: boolean) => {
+    restoreMenuFocus.current = restore;
+    document.documentElement.classList.remove("menu-open");
+    setMenuOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const root = menuRef.current;
+    const returnFocus = menuBtnRef.current;
+    const main = document.querySelector("main");
+    const html = document.documentElement;
+    html.classList.add("menu-open");
+    main?.setAttribute("inert", "");
+
+    const focusable = () => {
+      if (!root) return [];
+      return Array.from(
+        root.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")
+      );
+    };
+
+    const closeBtn = root?.querySelector<HTMLElement>("[data-menu-close]");
+    (closeBtn ?? focusable()[0])?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !root?.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !root?.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      html.classList.remove("menu-open");
+      main?.removeAttribute("inert");
+      if (restoreMenuFocus.current) {
+        restoreMenuFocus.current = false;
+        returnFocus?.focus();
+      }
+    };
+  }, [menuOpen, closeMenu]);
+
+  useEffect(() => {
+    const desktopMq = window.matchMedia(DESKTOP_MQ);
+    const onChange = () => {
+      if (desktopMq.matches) closeMenu(false);
+    };
+    desktopMq.addEventListener("change", onChange);
+    return () => desktopMq.removeEventListener("change", onChange);
+  }, [closeMenu]);
 
   // Load-in (once)
   useEffect(() => {
@@ -636,7 +754,7 @@ export function Hero() {
             width={1702}
             height={2560}
             preload
-            sizes="638px"
+            sizes={desktopSizes("638px")}
             aria-hidden
           />
           <div className={styles.block}>
@@ -646,8 +764,7 @@ export function Hero() {
               alt=""
               width={1702}
               height={2560}
-              preload
-              sizes="638px"
+              sizes={desktopSizes("638px")}
               aria-hidden
             />
           </div>
@@ -675,7 +792,7 @@ export function Hero() {
               width={1702}
               height={2560}
               preload
-              sizes="638px"
+              sizes={desktopSizes("638px")}
             />
           </div>
 
@@ -750,7 +867,7 @@ export function Hero() {
                       alt={w.name}
                       width={640}
                       height={480}
-                      sizes="150px"
+                      sizes={desktopSizes("150px")}
                     />
                   </div>
                   <p className={styles.wTitle}>
@@ -871,10 +988,13 @@ export function Hero() {
               <div className={styles.mNavRight}>
                 {renderLangControls("mobile")}
                 <button
+                  ref={menuBtnRef}
                   type="button"
                   className={styles.menuBtn}
-                  aria-expanded="false"
+                  aria-expanded={menuOpen}
+                  aria-controls="site-menu"
                   aria-label={t.menu}
+                  onClick={() => setMenuOpen((open) => !open)}
                 >
                   {t.menu}
                 </button>
@@ -897,7 +1017,7 @@ export function Hero() {
             width={1702}
             height={2560}
             preload
-            sizes="320px"
+            sizes={mobileSizes("400px")}
             aria-hidden
           />
           <div className={styles.mBlock}>
@@ -907,8 +1027,7 @@ export function Hero() {
               alt=""
               width={1702}
               height={2560}
-              preload
-              sizes="320px"
+              sizes={mobileSizes("400px")}
               aria-hidden
             />
           </div>
@@ -931,7 +1050,7 @@ export function Hero() {
               width={1702}
               height={2560}
               preload
-              sizes="320px"
+              sizes={mobileSizes("400px")}
             />
           </div>
 
@@ -1035,6 +1154,53 @@ export function Hero() {
           <div className={`${styles.crop} ${styles.cropBl} ${styles.mCropBl}`} data-load="mid" aria-hidden />
         </div>
       </div>
+      {menuOpen
+        ? createPortal(
+            <div
+              ref={menuRef}
+              id="site-menu"
+              className={styles.menu}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t.menuLabel}
+            >
+              <div className={styles.menuBar}>
+                <span className={styles.menuBrand}>{t.name}</span>
+                <div className={styles.menuBarRight}>
+                  {renderLangControls("menu")}
+                  <button
+                    type="button"
+                    className={styles.menuClose}
+                    data-menu-close=""
+                    onClick={() => closeMenu(true)}
+                  >
+                    {t.menuClose}
+                  </button>
+                </div>
+              </div>
+              <div className={styles.menuRule} aria-hidden />
+              <nav className={styles.menuNav}>
+                <a href="#work" onClick={() => closeMenu(false)}>
+                  <b>/</b>
+                  {t.navWork}
+                </a>
+                <a href="#services" onClick={() => closeMenu(false)}>
+                  <b>/</b>
+                  {t.navServices}
+                </a>
+                <a href="#about" onClick={() => closeMenu(false)}>
+                  <b>/</b>
+                  {t.navAbout}
+                </a>
+                <a href="#contact" onClick={() => closeMenu(false)}>
+                  <b>/</b>
+                  {t.navContact}
+                </a>
+              </nav>
+            </div>,
+            document.body
+          )
+        : null}
     </section>
   );
 }

@@ -63,6 +63,8 @@ export type Dictionary = {
   scrollMobile: string;
   gmtPrefix: string;
   menu: string;
+  menuClose: string;
+  menuLabel: string;
   /* Manifesto */
   mHeaderLeft: string;
   mHeaderCenter: string;
@@ -153,6 +155,8 @@ export const dictionary: Record<Lang, Dictionary> = {
     scrollMobile: "( scroll ) ↓",
     gmtPrefix: "GMT+7 —",
     menu: "MENU +",
+    menuClose: "CLOSE",
+    menuLabel: "Menu",
     mHeaderLeft: "01 — Manifesto",
     mHeaderCenter: "Nikita — Portfolio, Vol. 01",
     mHeaderRight: "p. 02",
@@ -278,6 +282,8 @@ export const dictionary: Record<Lang, Dictionary> = {
     scrollMobile: "( листайте ) ↓",
     gmtPrefix: "GMT+7 —",
     menu: "МЕНЮ +",
+    menuClose: "ЗАКРЫТЬ",
+    menuLabel: "Меню",
     mHeaderLeft: "01 — Манифест",
     mHeaderCenter: "Nikita — Портфолио, т. 01",
     mHeaderRight: "с. 02",

@@ -269,6 +269,11 @@
   margin-top: 12px;
 }
 
+.dPets .cap {
+  width: calc(100% + 14px);
+  margin-right: -14px;
+}
+
 .cap em {
   color: var(--body-soft);
   font-size: 19px;

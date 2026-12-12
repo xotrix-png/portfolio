@@ -10,6 +10,7 @@ import { Em } from "@/components/ui/Em";
 import { PageFooter } from "@/components/ui/PageFooter";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { desktopSizes } from "@/lib/breakpoints";
 import { CaseLinks } from "./CaseLinks";
 import { caseTarget, pad2, withCount } from "./format";
 import { MobileCase } from "./WorkMobile";
@@ -185,7 +186,7 @@ export function WorkSpread({
             item={item}
             alt={meta.caption}
             parallax
-            sizes="1040px"
+            sizes={desktopSizes("1040px")}
           />
         </DesktopCover>
 

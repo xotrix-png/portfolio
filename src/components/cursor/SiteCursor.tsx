@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { FINE_POINTER_MQ, REDUCED_MOTION_MQ } from "@/lib/breakpoints";
 import styles from "./SiteCursor.module.css";
 
 type Mode =
@@ -28,8 +29,8 @@ const LERP_LENS = 0.14;
 
 function isFinePointer() {
   return (
-    window.matchMedia("(pointer: fine)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.matchMedia(FINE_POINTER_MQ).matches &&
+    !window.matchMedia(REDUCED_MOTION_MQ).matches
   );
 }
 
@@ -342,8 +343,8 @@ export function SiteCursor() {
 
   useEffect(() => {
     if (!mounted) return;
-    const fineMq = window.matchMedia("(pointer: fine)");
-    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fineMq = window.matchMedia(FINE_POINTER_MQ);
+    const motionMq = window.matchMedia(REDUCED_MOTION_MQ);
     const sync = () => setEnabled(isFinePointer());
     sync();
     fineMq.addEventListener("change", sync);

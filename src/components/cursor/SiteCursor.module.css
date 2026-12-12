@@ -290,7 +290,7 @@
   border-radius: 20px;
 }
 
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .root {
     display: none !important;
   }

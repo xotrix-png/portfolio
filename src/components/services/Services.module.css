@@ -523,6 +523,7 @@
   color: var(--ink);
   min-width: 0;
   white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .mRowName em {

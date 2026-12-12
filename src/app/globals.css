@@ -21,6 +21,26 @@
   --body-sm-lh: 1.45;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-inout: cubic-bezier(0.6, 0, 0.2, 1);
+  /*
+    --bp-desktop: 900px
+    The only layout switch. Media queries stay written as (min-width: 900px)
+    because custom media is not supported without a preprocessor.
+    The JS twin is DESKTOP_MQ in src/lib/breakpoints.ts.
+  */
+  --bp-desktop: 900px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  /* Mobile scale. Sections consume these below 900px. Desktop sizes stay above. */
+  --m-pad: 20px;
+  --m-section-y: clamp(32px, 8vw, 56px);
+  --m-title: clamp(46px, 13.5vw, 64px);
+  --m-title-em: clamp(54px, 16vw, 78px);
+  --m-body: clamp(16px, 4.5vw, 17.5px);
+  --m-body-lh: 1.42;
+  --m-mono: clamp(9.5px, 2.6vw, 10px);
+  --m-link: clamp(16px, 4.4vw, 18px);
 }
 
 *,
@@ -37,6 +57,13 @@ html {
   /* Always show the vertical bar so it cannot appear mid-scroll.
      That resize was refreshing the pinned sections and snapping the page back. */
   overflow-y: scroll;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Phone menu locks scroll here, never on body (that clips the fixed cursor). */
+html.menu-open {
+  overflow: hidden;
 }
 
 html,
@@ -100,13 +127,20 @@ img {
   max-width: none;
 }
 
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
 :focus-visible {
   outline: 1px solid var(--ink);
   outline-offset: 3px;
 }
 
-/* Global custom cursor — never clipped by section overflow */
-@media (pointer: fine) {
+/* Global custom cursor — never clipped by section overflow.
+   Same gate as SiteCursor: a fine pointer that can hover. */
+@media (hover: hover) and (pointer: fine) {
   html,
   body,
   a,

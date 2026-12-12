@@ -173,6 +173,24 @@ Hero's narrow-window photo (radius 72, still inside `[data-lens-scope="hero"]`) 
 
 Desktop first. Below **900px** new sections do not scale the artboard.
 
+The only switch is `900px`. CSS writes `@media (min-width: 900px)`. `--bp-desktop` in `globals.css` records the same number. JS reads `DESKTOP_MQ` from `src/lib/breakpoints.ts` (`useIsDesktop`, hero and manifesto frame measure, manifesto and process pins). Do not add `768` or `1024` layout queries.
+
+### Mobile scale
+
+Tokens in `globals.css`, for layout below 900px. Desktop type stays on the tokens above. Later mobile passes consume these; they do not restyle the desktop artboards.
+
+| Token | Value |
+|---|---|
+| `--m-pad` | 20px side padding |
+| `--m-section-y` | `clamp(32px, 8vw, 56px)` section vertical rhythm |
+| `--m-title` | `clamp(46px, 13.5vw, 64px)` |
+| `--m-title-em` | `clamp(54px, 16vw, 78px)` |
+| `--m-body` | `clamp(16px, 4.5vw, 17.5px)`, line-height `--m-body-lh` 1.42 |
+| `--m-mono` | `clamp(9.5px, 2.6vw, 10px)` |
+| `--m-link` | `clamp(16px, 4.4vw, 18px)` |
+
+`clamp` keeps 320px on the small end and lets 430px open up toward the large end. Safe-area insets are `--sat` `--sar` `--sab` `--sal`. The phone menu locks scroll with `html.menu-open`, never `overflow` on `body`.
+
 - `Artboard` is `display: none` under 900px by a media query. Both trees are in the server HTML.
 - The mobile tree is a single column, 20px side padding, same fonts, colours, labels, and data. Hide it at `min-width: 900px`.
 - Put the section `id` on the element that exists at every width. Use `<Artboard as="div">` inside that section.

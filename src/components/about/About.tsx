@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { useLang } from "@/components/LangProvider";
 import { Artboard } from "@/components/ui/Artboard";
@@ -11,6 +11,7 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SlashLink } from "@/components/ui/SlashLink";
 import { useReveal } from "@/components/ui/useReveal";
 import { about, type TextRun } from "@/content/about";
+import { desktopSizes, mobileSizes } from "@/lib/breakpoints";
 import { BEHANCE_PROFILE, TELEGRAM } from "@/content/links";
 import { AboutPet } from "./AboutPet";
 import styles from "./About.module.css";
@@ -55,69 +56,6 @@ function OxWrap({ text }: { text: string }) {
       {match[2]}
     </>
   );
-}
-
-/**
- * The shared cursor turns itself off when motion is reduced.
- * The colour circle still tracks the pointer, with no lerp.
- */
-function useStillLens(ref: RefObject<HTMLDivElement | null>) {
-  useEffect(() => {
-    const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const fineMq = window.matchMedia("(pointer: fine)");
-    let detach = () => {};
-
-    const bind = () => {
-      detach();
-      detach = () => {};
-      const el = ref.current;
-      if (!el || !reduceMq.matches || !fineMq.matches) return;
-
-      const photoOf = () => el.querySelector<HTMLElement>("[data-lens-img]");
-
-      const onMove = (e: PointerEvent) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.width < 1 || rect.height < 1) return;
-        const x = ((e.clientX - rect.left) / rect.width) * el.offsetWidth;
-        const y = ((e.clientY - rect.top) / rect.height) * el.offsetHeight;
-        el.style.setProperty("--photo-lx", `${x}px`);
-        el.style.setProperty("--photo-ly", `${y}px`);
-        el.style.setProperty("--photo-lr", "150px");
-        el.setAttribute("data-active", "");
-        const photo = photoOf();
-        if (!photo) return;
-        photo.style.transformOrigin = `${x}px ${y}px`;
-        photo.style.transform = "scale(1.12)";
-      };
-
-      const onLeave = () => {
-        el.removeAttribute("data-active");
-      };
-
-      el.addEventListener("pointermove", onMove);
-      el.addEventListener("pointerleave", onLeave);
-      detach = () => {
-        el.removeEventListener("pointermove", onMove);
-        el.removeEventListener("pointerleave", onLeave);
-        el.removeAttribute("data-active");
-        el.style.removeProperty("--photo-lx");
-        el.style.removeProperty("--photo-ly");
-        el.style.removeProperty("--photo-lr");
-        const photo = photoOf();
-        photo?.style.removeProperty("transform");
-        photo?.style.removeProperty("transform-origin");
-      };
-    };
-
-    bind();
-    reduceMq.addEventListener("change", bind);
-    fineMq.addEventListener("change", bind);
-    return () => {
-      detach();
-      reduceMq.removeEventListener("change", bind);
-      fineMq.removeEventListener("change", bind);
-    };
-  }, [ref]);
 }
 
 function Layers({
@@ -183,12 +121,10 @@ function Links({ behance, telegram }: { behance: string; telegram: string }) {
 
 export function About() {
   const rootRef = useRef<HTMLElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
   const { lang } = useLang();
   const t = about[lang];
 
   useReveal(rootRef);
-  useStillLens(portraitRef);
 
   const pets = (sizes: string) =>
     PETS.map((pet, i) => (
@@ -212,7 +148,6 @@ export function About() {
         <div className={styles.rule} data-reveal="rule" aria-hidden />
 
         <div
-          ref={portraitRef}
           className={styles.portrait}
           data-lens="photo"
           data-lens-radius="150"
@@ -223,7 +158,7 @@ export function About() {
             e.currentTarget.toggleAttribute("data-developed");
           }}
         >
-          <Layers alt={t.figCaption} sizes="600px" lens />
+          <Layers alt={t.figCaption} sizes={desktopSizes("600px")} lens />
         </div>
 
         <div className={styles.copy}>
@@ -239,7 +174,7 @@ export function About() {
           <OxWrap text={t.offScreen} />
         </p>
 
-        <div className={styles.dPets}>{pets("188px")}</div>
+        <div className={styles.dPets}>{pets(desktopSizes("188px"))}</div>
 
         <div className={styles.dLinks} data-reveal="">
           <Links behance={t.linkBehance} telegram={t.linkTelegram} />
@@ -291,7 +226,7 @@ export function About() {
               );
             }}
           >
-            <Layers alt={t.figCaptionTouch} sizes="100vw" />
+            <Layers alt={t.figCaptionTouch} sizes={mobileSizes("100vw")} />
           </button>
           <p
             className={`${styles.mono} ${styles.mCaption}`}
@@ -310,7 +245,7 @@ export function About() {
           <OxWrap text={t.offScreen} />
         </p>
 
-        <div className={styles.mPets}>{pets("110px")}</div>
+        <div className={styles.mPets}>{pets(mobileSizes("110px"))}</div>
 
         <div className={styles.mLinks} data-reveal="">
           <Links behance={t.linkBehance} telegram={t.linkTelegram} />

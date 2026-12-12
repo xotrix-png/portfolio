@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { Case } from "@/content/cases";
 import type { WorkCopy } from "@/content/work";
 import type { Lang } from "@/lib/dictionary";
+import { mobileSizes } from "@/lib/breakpoints";
 import { Em } from "@/components/ui/Em";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { CaseLinks, MarkLink } from "./CaseLinks";
@@ -87,7 +88,7 @@ export function MobileCase({
               alt={meta.caption}
               width={2080}
               height={1440}
-              sizes="100vw"
+              sizes={mobileSizes("100vw")}
               draggable={false}
             />
             <span className={styles.colorLayer} aria-hidden>
@@ -97,7 +98,7 @@ export function MobileCase({
                 alt=""
                 width={2080}
                 height={1440}
-                sizes="100vw"
+                sizes={mobileSizes("100vw")}
                 draggable={false}
               />
             </span>

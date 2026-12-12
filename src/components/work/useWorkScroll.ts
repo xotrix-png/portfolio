@@ -3,6 +3,7 @@
 import { useLayoutEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { COARSE_MQ, REDUCED_MOTION_MQ } from "@/lib/breakpoints";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,8 +18,8 @@ export function useWorkScroll(
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root || !desktop) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia(REDUCED_MOTION_MQ).matches) return;
+    if (window.matchMedia(COARSE_MQ).matches) return;
 
     const movers = Array.from(
       root.querySelectorAll<HTMLElement>("[data-parallax]")

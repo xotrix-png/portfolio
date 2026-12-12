@@ -11,11 +11,12 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { useIsDesktop } from "@/components/ui/useIsDesktop";
 import { useReveal } from "@/components/ui/useReveal";
 import { process, type ProcessStep } from "@/content/process";
+import { DESKTOP_MQ, REDUCED_MOTION_MQ } from "@/lib/breakpoints";
 import { ProcessFrame, Runs } from "./ProcessFrame";
 import { useProcessScroll } from "./useProcessScroll";
 import styles from "./Process.module.css";
 
-const REDUCED = "(prefers-reduced-motion: reduce)";
+const REDUCED = REDUCED_MOTION_MQ;
 
 function subscribeReduced(onChange: () => void) {
   const mq = window.matchMedia(REDUCED);
@@ -105,7 +106,7 @@ export function Process() {
 
   const onSwipeScroll = useCallback((e: UIEvent<HTMLDivElement>) => {
     if (
-      window.matchMedia("(min-width: 900px)").matches &&
+      window.matchMedia(DESKTOP_MQ).matches &&
       !window.matchMedia(REDUCED).matches
     ) {
       return;

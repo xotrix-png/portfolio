@@ -1,8 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { DESKTOP_MQ } from "@/lib/breakpoints";
 
-const QUERY = "(min-width: 900px)";
+const QUERY = DESKTOP_MQ;
 
 function subscribe(onChange: () => void) {
   const mq = window.matchMedia(QUERY);

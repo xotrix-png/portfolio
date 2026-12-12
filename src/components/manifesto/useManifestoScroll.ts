@@ -3,6 +3,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DESKTOP_MQ, REDUCED_MOTION_MQ, isDesktopViewport } from "@/lib/breakpoints";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,17 +18,12 @@ const ITEM_THRESHOLDS = [0, 18, 24]; // item 02 lights on "Tilda", 03 on "clean 
 
 function prefersReducedMotion() {
   if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return window.matchMedia(REDUCED_MOTION_MQ).matches;
 }
 
-/**
- * Pin / dots off on mobile artboard + narrow viewports.
- * Spec: <768; layout switches at 900 — use 900 so develop only runs
- * when dual-layer desktop words exist.
- */
+/** Pin / dots off below the desktop artboard, where the single mobile layer is shown. */
 function isCompactViewport() {
-  if (typeof window === "undefined") return false;
-  return window.innerWidth < 900;
+  return !isDesktopViewport();
 }
 
 function clamp(n: number, min: number, max: number) {
@@ -130,8 +126,8 @@ export function useManifestoScroll({
         }
       };
 
-      // Solid mode for mobile / reduced motion
-      if (reduced || compact) {
+      // Reduced motion: every word already ink, no scrub.
+      if (reduced) {
         section.setAttribute("data-solid", "1");
         applyProgress(1);
         getItems().forEach((it) => {
@@ -141,30 +137,24 @@ export function useManifestoScroll({
         });
         const bar = getProgress();
         if (bar) gsap.set(bar, { scaleX: 1 });
+        return () => {};
+      }
 
+      // Phone: no pin. Words develop as the section scrolls through.
+      if (compact) {
+        section.removeAttribute("data-solid");
+        applyProgress(0);
         const ctx = gsap.context(() => {
-          const lines = frame.querySelectorAll("[data-m-line]");
-          const textBlock = frame.querySelector("[data-m='text']");
-          if (!reduced) {
-            gsap.fromTo(
-              lines.length ? lines : textBlock,
-              { opacity: 0, y: 18 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.7,
-                stagger: 0.06,
-                ease: "power3.out",
-                scrollTrigger: {
-                  trigger: section,
-                  start: "top 80%",
-                  once: true,
-                },
-              }
-            );
-          }
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top top",
+            end: "bottom 58%",
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => applyProgress(self.progress),
+          });
         }, section);
-
+        ScrollTrigger.refresh();
         return () => ctx.revert();
       }
 
@@ -281,8 +271,23 @@ export function useManifestoScroll({
       cleanup = fn;
     });
 
+    const desktopMq = window.matchMedia(DESKTOP_MQ);
+    const onBreakpoint = () => {
+      cleanup?.();
+      cleanup = undefined;
+      setup().then((fn) => {
+        if (cancelled) {
+          fn?.();
+          return;
+        }
+        cleanup = fn;
+      });
+    };
+    desktopMq.addEventListener("change", onBreakpoint);
+
     return () => {
       cancelled = true;
+      desktopMq.removeEventListener("change", onBreakpoint);
       bobTween.current?.kill();
       bobTween.current = null;
       cleanup?.();

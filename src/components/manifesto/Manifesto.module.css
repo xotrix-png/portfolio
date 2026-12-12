@@ -40,7 +40,10 @@
 .mobile {
   width: 390px;
   height: 844px;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 108px 20px 18px;
 }
 
 @media (min-width: 900px) {
@@ -483,6 +486,10 @@
   --it-op: 0.38;
 }
 
+.mIt[data-dim="1"] .itRow {
+  opacity: var(--it-op, 0.38);
+}
+
 /* Progress + footer */
 .progressTrack {
   left: 64px;
@@ -656,38 +663,100 @@
 }
 
 .mTextBlock {
-  left: 20px;
-  top: 112px;
-  width: 350px;
-  height: 330px;
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
   z-index: 8;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 600;
-  font-size: 33px;
-  line-height: 1;
+  font-size: 32px;
+  line-height: 0.98;
   letter-spacing: -0.035em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
+.mTextBlock .textLine {
+  white-space: normal;
+}
+
+/* Russian lines run longer. Keep the footer inside the 844 frame. */
+.mobileRu {
+  padding-top: 100px;
+}
+
+.mobileRu .mTextBlock {
+  font-size: 27px;
+  line-height: 0.98;
+}
+
+.mobileRu .mEm,
+.mobileRu .mSer {
+  font-size: 32px;
+}
+
+.mobileRu .mIt {
+  padding: 6px 0 5px;
+}
+
+.mobileRu .mItText {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
 .mWord {
   position: relative;
   display: inline-block;
-  margin-right: 0.22em;
+  margin-right: 0.2em;
+  vertical-align: baseline;
+  --p: 0;
+}
+
+.mWordDot {
+  display: inline-block;
+  color: rgba(119, 114, 106, 0.62);
+  -webkit-text-fill-color: rgba(119, 114, 106, 0.62);
+  -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 48%);
+  mask-image: radial-gradient(circle, #000 42%, transparent 48%);
+  -webkit-mask-size: 3px 3px;
+  mask-size: 3px 3px;
+  opacity: calc(1 - var(--p));
+  pointer-events: none;
+  user-select: none;
+}
+
+.mWordSolid {
+  position: absolute;
+  left: 0;
+  top: 0;
   color: var(--ink);
   -webkit-text-fill-color: var(--ink);
+  opacity: var(--p);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
 }
 
 .mEm {
   font-family: var(--font-fraunces), serif;
   font-style: italic;
   font-weight: 300;
-  font-size: 40px;
+  font-size: 38px;
   line-height: 0.75;
   letter-spacing: -0.02em;
   font-variation-settings: "SOFT" 50, "opsz" 144;
   text-transform: none;
-  vertical-align: -0.15em;
+  vertical-align: -0.12em;
+}
+
+.mEm .mWordDot {
+  color: rgba(122, 31, 26, 0.55);
+  -webkit-text-fill-color: rgba(122, 31, 26, 0.55);
+}
+
+.mEm .mWordSolid {
   color: var(--ox);
   -webkit-text-fill-color: var(--ox);
 }
@@ -696,12 +765,15 @@
   font-family: var(--font-fraunces), serif;
   font-style: italic;
   font-weight: 300;
-  font-size: 40px;
+  font-size: 38px;
   line-height: 0.75;
   letter-spacing: -0.02em;
   font-variation-settings: "SOFT" 50, "opsz" 144;
   text-transform: none;
-  vertical-align: -0.15em;
+  vertical-align: -0.12em;
+}
+
+.mSer .mWordSolid {
   color: var(--ink);
   -webkit-text-fill-color: var(--ink);
 }
@@ -713,26 +785,40 @@
   top: 52%;
   height: 2px;
   background: var(--ox);
-  transform: rotate(-2deg) scaleX(1);
+  transform: rotate(-2deg) scaleX(var(--p));
   transform-origin: left center;
   pointer-events: none;
   z-index: 2;
 }
 
+.section[data-solid="1"] .mWordDot {
+  display: none;
+}
+
+.section[data-solid="1"] .mWordSolid {
+  position: static;
+  opacity: 1;
+}
+
+.section[data-solid="1"] .mStrike {
+  transform: rotate(-2deg) scaleX(1);
+}
+
 .mItems {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  top: 500px;
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
   display: flex;
   flex-direction: column;
   gap: 0;
+  margin-top: 22px;
   z-index: 5;
 }
 
 .mIt {
   border-top: 1px solid var(--line2);
-  padding: 10px 0 11px;
+  padding: 8px 0 7px;
   position: relative;
 }
 
@@ -764,23 +850,41 @@
 .mItText {
   margin-top: 3px;
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 13.5px;
+  line-height: 1.4;
   color: var(--body-soft);
 }
 
+.mBottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 6;
+}
+
 .mProgressTrack {
-  left: 20px;
-  right: 20px;
-  top: 786px;
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: 100%;
   height: 1px;
   background: var(--line);
   z-index: 5;
 }
 
+.mFootRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
 .mLinkWork {
-  left: 20px;
-  top: 804px;
+  position: relative;
+  left: auto;
+  top: auto;
   z-index: 6;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
@@ -788,12 +892,15 @@
   color: var(--ink);
   display: inline-flex;
   align-items: baseline;
+  min-height: 44px;
 }
 
 .mBottomRight {
-  right: 20px;
-  top: 809px;
+  position: relative;
+  right: auto;
+  top: auto;
   z-index: 5;
+  flex: 0 0 auto;
 }
 
 .mCloneWord {
