@@ -13,7 +13,10 @@ type Props = {
   /** Parked centre, as a fraction of the host box. */
   parkX?: number;
   parkY?: number;
-  /** Parked radius, as a fraction of the shorter side. */
+  /**
+   * Unused for the coarse lens. Every touch picture shares one diameter
+   * in lensMotion: about 150px, and at most ~45% of the picture width.
+   */
   parkR?: number;
   reveal?: string;
   plate: ReactNode;

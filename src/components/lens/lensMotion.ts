@@ -16,6 +16,11 @@ type LensState = {
 
 const states = new WeakMap<HTMLElement, LensState>();
 const RETURN_K = 0.14;
+/** Visual diameter. Capped so a narrow picture is not covered by the circle. */
+const TOUCH_DIAMETER_PX = 150;
+const TOUCH_WIDTH_CAP = 0.45;
+/** Visual lift so the finger sits below the circle while dragging. */
+const FINGER_LIFT_PX = 70;
 let raf = 0;
 let active: { host: HTMLElement; id: number } | null = null;
 let booted = false;
@@ -33,15 +38,50 @@ function num(raw: string | undefined, fallback: number) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-function parkOf(host: HTMLElement) {
+function measure(host: HTMLElement) {
   const w = host.offsetWidth || 1;
   const h = host.offsetHeight || 1;
-  const r = num(host.dataset.parkR, 0.2) * Math.min(w, h);
+  const rect = host.getBoundingClientRect();
+  const scaleX = rect.width > 1 ? rect.width / w : 1;
+  const scaleY = rect.height > 1 ? rect.height / h : 1;
+  const visualW = rect.width > 1 ? rect.width : w;
+  const visualH = rect.height > 1 ? rect.height : h;
+  const diameter = Math.min(TOUCH_DIAMETER_PX, visualW * TOUCH_WIDTH_CAP, visualH);
+  const r = Math.max(1, diameter / 2 / scaleX);
+  return { w, h, scaleY, r };
+}
+
+function clampCenter(x: number, y: number, r: number, w: number, h: number) {
+  const minX = Math.min(r, w / 2);
+  const maxX = Math.max(minX, w - r);
+  const minY = Math.min(r, h / 2);
+  const maxY = Math.max(minY, h - r);
   return {
-    x: num(host.dataset.parkX, 0.62) * w,
-    y: num(host.dataset.parkY, 0.4) * h,
-    r: Math.max(18, r),
+    x: Math.min(maxX, Math.max(minX, x)),
+    y: Math.min(maxY, Math.max(minY, y)),
   };
+}
+
+function parkOf(host: HTMLElement) {
+  const { w, h, r } = measure(host);
+  const parked = clampCenter(
+    num(host.dataset.parkX, 0.62) * w,
+    num(host.dataset.parkY, 0.4) * h,
+    r,
+    w,
+    h
+  );
+  return { x: parked.x, y: parked.y, r };
+}
+
+/** Drag target: same point as the finger, lifted, and kept inside the picture. */
+function dragOf(host: HTMLElement, touchX: number, touchY: number) {
+  const { w, h, scaleY, r } = measure(host);
+  const lift = FINGER_LIFT_PX / scaleY;
+  const room = touchY - r;
+  const used = Math.max(0, Math.min(lift, room));
+  const placed = clampCenter(touchX, touchY - used, r, w, h);
+  return { x: placed.x, y: placed.y, r };
 }
 
 function paint(host: HTMLElement, s: LensState) {
@@ -135,14 +175,14 @@ export function ensureTouchLens() {
     if (!host) return;
     if (e.cancelable) e.preventDefault();
     const p = localPoint(host, e.clientX, e.clientY);
-    const park = parkOf(host);
-    const s = states.get(host) ?? { ...park, tx: park.x, ty: park.y, hold: false };
+    const aim = dragOf(host, p.x, p.y);
+    const s = states.get(host) ?? { ...aim, tx: aim.x, ty: aim.y, hold: false };
     s.hold = true;
-    s.r = park.r;
-    s.x = p.x;
-    s.y = p.y;
-    s.tx = p.x;
-    s.ty = p.y;
+    s.r = aim.r;
+    s.x = aim.x;
+    s.y = aim.y;
+    s.tx = aim.x;
+    s.ty = aim.y;
     states.set(host, s);
     paint(host, s);
     active = { host, id: e.pointerId };
@@ -159,10 +199,12 @@ export function ensureTouchLens() {
     const s = states.get(active.host);
     if (!s) return;
     const p = localPoint(active.host, e.clientX, e.clientY);
-    s.tx = p.x;
-    s.ty = p.y;
-    s.x = p.x;
-    s.y = p.y;
+    const aim = dragOf(active.host, p.x, p.y);
+    s.r = aim.r;
+    s.tx = aim.x;
+    s.ty = aim.y;
+    s.x = aim.x;
+    s.y = aim.y;
     paint(active.host, s);
   };
 
