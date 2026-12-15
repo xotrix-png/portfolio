@@ -49,14 +49,17 @@
 
 .mobile {
   width: 390px;
-  height: 844px;
-  display: block;
-  /* Parked lens, so the mask is right before JS and on touch. */
-  --lx: 278px;
-  --ly: 476px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 8px 15px 14px;
+  /* Parked lens, portrait-local, so the mask is right before JS and on touch. */
+  --lx: 204px;
+  --ly: 144px;
   --lr: 72px;
-  --cx: 278px;
-  --cy: 476px;
+  --cx: 204px;
+  --cy: 144px;
   --cr: 72px;
 }
 
@@ -451,7 +454,7 @@
 }
 
 .mobile .cursor {
-  transform: translate3d(278px, 476px, 0);
+  transform: translate3d(204px, 144px, 0);
 }
 
 .cursorDot {
@@ -758,10 +761,11 @@
 
 /* ========== MOBILE ========== */
 .mNav {
-  position: absolute;
-  top: 22px;
-  left: 20px;
-  right: 20px;
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin: 0 0 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -922,43 +926,59 @@
 }
 
 .mRule {
-  left: 20px;
-  right: 20px;
-  top: 62px;
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: 100%;
+  margin: 0 0 8px;
 }
 
-.mIndex {
-  left: 20px;
-  top: 72px;
-  font-size: 11px;
+.mMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 2px;
 }
 
+.mIndex,
 .mPage {
-  right: 20px;
-  top: 72px;
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
   font-size: 11px;
 }
 
 .mName {
-  left: 14px;
-  top: 80px;
+  position: relative;
+  left: auto;
+  top: auto;
+  margin: 0;
   font-size: 150px;
-  line-height: 1;
+  line-height: 0.84;
   letter-spacing: -0.035em;
+  color: var(--ink);
   z-index: 5;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .mDef {
-  left: 22px;
-  top: 222px;
+  position: relative;
+  left: auto;
+  top: auto;
+  margin: 6px 0 0;
   z-index: 9;
   font-size: 11px;
 }
 
 .mHead {
-  left: 20px;
-  top: 247px;
-  width: 360px;
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  margin: 10px 0 0;
   font-size: 24.5px;
   font-weight: 600;
   line-height: 0.96;
@@ -966,6 +986,9 @@
   text-transform: uppercase;
   z-index: 8;
   font-family: var(--font-inter-tight), sans-serif;
+  color: var(--ink);
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .mHead em {
@@ -983,8 +1006,8 @@
 .mHeadRu {
   font-size: 17.5px;
   line-height: 1.02;
-  top: 240px;
-  width: 350px;
+  top: auto;
+  width: 100%;
 }
 
 .mHeadRu em {
@@ -993,12 +1016,20 @@
   font-size: 21px;
 }
 
+.mPortrait {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
 .mBlock {
   position: absolute;
-  left: 150px;
-  top: 336px;
-  width: 240px;
-  height: 330px;
+  left: 100px;
+  top: 18px;
+  width: 230px;
+  height: 280px;
   background: var(--ink);
   z-index: 2;
   overflow: hidden;
@@ -1006,9 +1037,9 @@
 
 .mPhoto {
   position: absolute;
-  left: 90px;
-  top: 311px;
-  height: 480px !important;
+  left: 40px;
+  top: 0;
+  height: 420px !important;
   width: auto !important;
   aspect-ratio: 1702 / 2560;
   max-width: none;
@@ -1026,8 +1057,8 @@
 .mBlockImg {
   position: absolute;
   left: -60px;
-  top: -25px;
-  height: 480px !important;
+  top: -18px;
+  height: 420px !important;
   width: auto !important;
   max-width: none;
   -webkit-mask-image: var(--portrait-body-mask);
@@ -1038,14 +1069,14 @@
 
 .mLensImg {
   position: absolute;
-  left: 90px;
-  top: 311px;
-  height: 480px !important;
+  left: 40px;
+  top: 0;
+  height: 420px !important;
   width: auto !important;
   aspect-ratio: 1702 / 2560;
   max-width: none;
   transform: scale(1.1);
-  transform-origin: 188px 165px;
+  transform-origin: 164px 144px;
   -webkit-mask-image: var(--portrait-body-mask);
   mask-image: var(--portrait-body-mask);
   -webkit-mask-repeat: no-repeat;
@@ -1053,22 +1084,26 @@
 }
 
 .mobile .mTouch {
-  --tlx: 188px;
-  --tly: 165px;
+  --tlx: 164px;
+  --tly: 144px;
   --tlr: 72px;
   position: absolute;
-  left: 90px;
-  top: 311px;
-  width: 320px;
-  height: 360px;
+  left: 40px;
+  top: 0;
+  width: 280px;
+  height: 320px;
   z-index: 8;
+}
+
+.mPortrait .lensHit {
+  inset: 0;
 }
 
 .mTouchImg {
   position: absolute;
   left: 0;
   top: 0;
-  height: 480px !important;
+  height: 420px !important;
   width: auto !important;
   max-width: none;
   aspect-ratio: 1702 / 2560;
@@ -1086,7 +1121,7 @@
   height: 144px;
   margin-left: -72px;
   margin-top: -72px;
-  transform: translate3d(278px, 476px, 0);
+  transform: translate3d(204px, 144px, 0);
 }
 
 .mRing::after {
@@ -1106,9 +1141,11 @@
 }
 
 .mSide {
-  left: 20px;
-  top: 372px;
-  width: 128px;
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  margin-top: 18px;
   z-index: 9;
 }
 
@@ -1141,16 +1178,20 @@
 }
 
 .mFig {
-  left: 150px;
-  top: 676px;
+  position: relative;
+  left: auto;
+  top: auto;
+  margin-top: 8px;
   z-index: 9;
   color: var(--ink);
   font-size: 11px;
 }
 
 .mSlash {
-  left: 20px;
-  top: 742px;
+  position: relative;
+  left: auto;
+  top: auto;
+  margin-top: 14px;
   z-index: 9;
   font-size: 17px;
   font-weight: 500;
@@ -1161,10 +1202,12 @@
 }
 
 .mFoot {
-  left: 20px;
-  right: 20px;
-  bottom: 22px;
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
   top: auto;
+  margin-top: 14px;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -1176,22 +1219,21 @@
 }
 
 .mCropTl {
-  left: 140px;
-  top: 326px;
+  left: 8px;
+  top: 8px;
 }
 
 .mCropBl {
-  left: 140px;
-  top: 658px;
+  left: 8px;
+  top: auto;
+  bottom: 8px;
 }
 
 /* Load-in initial state */
 .isLoading .loadItem,
 .isLoading .name,
 .isLoading .nameOxWrap,
-.isLoading .mName,
 .isLoading .head,
-.isLoading .mHead,
 .isLoading .block,
 .isLoading .mBlock,
 .isLoading .photo,

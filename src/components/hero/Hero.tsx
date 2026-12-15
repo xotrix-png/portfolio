@@ -43,11 +43,11 @@ const DESKTOP = {
 const MOBILE = {
   w: 390,
   h: 844,
-  lx: 278,
-  ly: 476,
+  lx: 204,
+  ly: 144,
   r: 72,
-  photoL: 90,
-  photoT: 311,
+  photoL: 40,
+  photoT: 0,
   tickGap: 86,
 };
 
@@ -189,7 +189,9 @@ export function Hero() {
       : vw / artboard.current.w;
     scaleRef.current = scale;
     const safeTop = mobile ? safeAreaTop() : 0;
-    heroRef.current.style.height = `${artboard.current.h * scale + safeTop}px`;
+    if (mobile) frame.style.height = "auto";
+    const layoutH = mobile ? frame.offsetHeight : artboard.current.h;
+    heroRef.current.style.height = `${layoutH * scale + safeTop}px`;
     const offset = mobile
       ? mobileArtboardOffset(vw, artboard.current.w, scale)
       : 0;
@@ -285,7 +287,9 @@ export function Hero() {
       }
       return {
         x: ((clientX - rect.left) / rect.width) * MOBILE.w,
-        y: ((clientY - rect.top) / rect.height) * MOBILE.h,
+        y:
+          ((clientY - rect.top) / rect.height) *
+          (mobileFrameRef.current?.offsetHeight || MOBILE.h),
       };
     };
 
@@ -547,8 +551,9 @@ export function Hero() {
       }
 
       const desktop = !isMobileViewport();
-      const headEl = desktop ? desktopHeadRef.current : mobileHeadRef.current;
+      const headEl = desktop ? desktopHeadRef.current : null;
       // Prefer explicit .hLine spans (keeps italic “refuse” in-line). Fall back to SplitType.
+      // Mobile headline stays visible immediately — it does not wait on this timeline.
       let lines: NodeListOf<Element> | Element[] | null =
         headEl?.querySelectorAll(`.${styles.hLine}`) ?? null;
       if (headEl && (!lines || lines.length === 0)) {
@@ -559,7 +564,7 @@ export function Hero() {
       ctx = gsap.context(() => {
         const navItems = heroRef.current?.querySelectorAll(`[data-load="nav"]`);
         const name = heroRef.current?.querySelectorAll(
-          `.${styles.name}:not(.${styles.nameOx}), .${styles.mName}`
+          `.${styles.name}:not(.${styles.nameOx})`
         );
         const nameOx = heroRef.current?.querySelectorAll(`.${styles.nameOxWrap}`);
         const photoStack = heroRef.current?.querySelectorAll(
@@ -1004,97 +1009,19 @@ export function Hero() {
           </header>
 
           <div className={`${styles.rule} ${styles.mRule}`} data-load="nav" aria-hidden />
-          <div className={`${styles.a} ${styles.mono} ${styles.mIndex}`} data-load="nav">
-            {t.pageIndex}
-          </div>
-          <div className={`${styles.a} ${styles.mono} ${styles.mPage}`} data-load="nav">
-            {t.pageNum}
+          <div className={styles.mMeta} data-load="nav">
+            <div className={`${styles.mono} ${styles.mIndex}`}>{t.pageIndex}</div>
+            <div className={`${styles.mono} ${styles.mPage}`}>{t.pageNum}</div>
           </div>
 
-          <Image
-            className={styles.mPhoto}
-            src="/img/portrait-halftone.webp"
-            alt=""
-            width={1702}
-            height={2560}
-            preload
-            sizes={mobileSizes("400px")}
-            aria-hidden
-          />
-          <div className={styles.mBlock}>
-            <Image
-              className={styles.mBlockImg}
-              src="/img/portrait-halftone-light.webp"
-              alt=""
-              width={1702}
-              height={2560}
-              sizes={mobileSizes("400px")}
-              aria-hidden
-            />
-          </div>
-
-          <div
-            className={styles.lensHit}
-            style={{ left: 90, top: 311, width: 320, height: 360 }}
-            data-lens="photo"
-            data-lens-radius="72"
-            aria-hidden
-          />
-
-          <div className={styles.lensColor} aria-hidden>
-            <Image
-              ref={mLensImgRef}
-              className={styles.mLensImg}
-              data-lens-img
-              src="/img/portrait-color.webp"
-              alt=""
-              width={1702}
-              height={2560}
-              preload
-              sizes={mobileSizes("400px")}
-            />
-          </div>
-
-          <TouchLens
-            chromeOnly
-            className={styles.mTouch}
-            parkX={188 / 320}
-            parkY={165 / 360}
-            parkR={72 / 320}
-            plate={
-              <Image
-                className={styles.mTouchImg}
-                src="/img/portrait-color.webp"
-                alt=""
-                width={1702}
-                height={2560}
-                sizes={mobileSizes("400px")}
-                draggable={false}
-              />
-            }
-          />
-
-          <div ref={mRingRef} className={`${styles.ring} ${styles.mRing}`} aria-hidden />
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={`mt-${i}`}
-              ref={(el) => {
-                mTickRefs.current[i] = el;
-              }}
-              className={i < 2 ? styles.tickV : styles.tickH}
-              style={{ left: 0, top: 0 }}
-              aria-hidden
-            />
-          ))}
-
-          <div className={`${styles.a} ${styles.serif} ${styles.mName}`}>{t.name}</div>
-          <div className={`${styles.a} ${styles.mono} ${styles.mDef}`} data-load="mid">
+          <div className={`${styles.serif} ${styles.mName}`}>{t.name}</div>
+          <div className={`${styles.mono} ${styles.mDef}`} data-load="mid">
             {t.nameDefMobile}
           </div>
 
           <h1
             ref={mobileHeadRef}
-            className={`${styles.a} ${styles.mHead} ${lang === "ru" ? styles.mHeadRu : ""}`}
+            className={`${styles.mHead} ${lang === "ru" ? styles.mHeadRu : ""}`}
           >
             {lang === "en" ? (
               <>
@@ -1117,7 +1044,7 @@ export function Hero() {
             )}
           </h1>
 
-          <div className={`${styles.a} ${styles.mSide}`} data-load="mid">
+          <div className={styles.mSide} data-load="mid">
             <div className={`${styles.mono} ${styles.mSvc}`}>
               {t.svcLabel}
               <div className={styles.mSvcItems}>
@@ -1140,16 +1067,93 @@ export function Hero() {
             <div className={`${styles.mono} ${styles.mHint}`}>{t.lensHintMobile}</div>
           </div>
 
-          <div ref={mCursorRef} className={styles.cursor} aria-hidden>
-            <div className={styles.mCursorDot} />
+          <div className={styles.mPortrait}>
+            <Image
+              className={styles.mPhoto}
+              src="/img/portrait-halftone.webp"
+              alt=""
+              width={1702}
+              height={2560}
+              preload
+              sizes={mobileSizes("400px")}
+              aria-hidden
+            />
+            <div className={styles.mBlock}>
+              <Image
+                className={styles.mBlockImg}
+                src="/img/portrait-halftone-light.webp"
+                alt=""
+                width={1702}
+                height={2560}
+                sizes={mobileSizes("400px")}
+                aria-hidden
+              />
+            </div>
+
+            <div
+              className={styles.lensHit}
+              data-lens="photo"
+              data-lens-radius="72"
+              aria-hidden
+            />
+
+            <div className={styles.lensColor} aria-hidden>
+              <Image
+                ref={mLensImgRef}
+                className={styles.mLensImg}
+                data-lens-img
+                src="/img/portrait-color.webp"
+                alt=""
+                width={1702}
+                height={2560}
+                preload
+                sizes={mobileSizes("400px")}
+              />
+            </div>
+
+            <TouchLens
+              chromeOnly
+              className={styles.mTouch}
+              parkX={164 / 280}
+              parkY={144 / 320}
+              parkR={72 / 280}
+              plate={
+                <Image
+                  className={styles.mTouchImg}
+                  src="/img/portrait-color.webp"
+                  alt=""
+                  width={1702}
+                  height={2560}
+                  sizes={mobileSizes("400px")}
+                  draggable={false}
+                />
+              }
+            />
+
+            <div ref={mRingRef} className={`${styles.ring} ${styles.mRing}`} aria-hidden />
+            {[0, 1, 2, 3].map((i) => (
+              <div
+                key={`mt-${i}`}
+                ref={(el) => {
+                  mTickRefs.current[i] = el;
+                }}
+                className={i < 2 ? styles.tickV : styles.tickH}
+                aria-hidden
+              />
+            ))}
+            <div ref={mCursorRef} className={styles.cursor} aria-hidden>
+              <div className={styles.mCursorDot} />
+            </div>
+            <div className={`${styles.crop} ${styles.cropTl} ${styles.mCropTl}`} aria-hidden />
+            <div className={`${styles.crop} ${styles.cropBl} ${styles.mCropBl}`} aria-hidden />
           </div>
 
-          <div className={`${styles.a} ${styles.mono} ${styles.mFig}`} data-load="mid">
+          <div className={`${styles.mono} ${styles.mFig}`} data-load="mid">
             <b style={{ color: "var(--ink)", fontWeight: 400 }}>{t.figMobilePrefix}</b>
             {t.figMobileRest}
           </div>
 
-          <div className={`${styles.a} ${styles.mSlash} ${styles.sl}`} data-load="mid">
+          <div className={`${styles.mSlash} ${styles.sl}`} data-load="mid">
             <a href="#work">
               <b>/</b>
               {t.linkWorkMobile}
@@ -1160,7 +1164,7 @@ export function Hero() {
             </a>
           </div>
 
-          <div className={`${styles.a} ${styles.mFoot}`} data-load="foot">
+          <div className={styles.mFoot} data-load="foot">
             <span className={`${styles.mono} ${styles.mFootOpen}`}>
               <span className={styles.dot} aria-hidden />
               {t.openFor}
@@ -1169,9 +1173,6 @@ export function Hero() {
               {t.scrollMobile}
             </a>
           </div>
-
-          <div className={`${styles.crop} ${styles.cropTl} ${styles.mCropTl}`} data-load="mid" aria-hidden />
-          <div className={`${styles.crop} ${styles.cropBl} ${styles.mCropBl}`} data-load="mid" aria-hidden />
         </div>
       </div>
       {menuOpen
