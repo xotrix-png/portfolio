@@ -1,3 +1,5 @@
+import { EMAIL } from "./links";
+
 export type TextRun = { text: string; em?: boolean };
 
 export type ContactCopy = {
@@ -13,8 +15,11 @@ export type ContactCopy = {
   fieldContact: string;
   fieldAbout: string;
   submit: string;
+  sending: string;
   success: string;
   error: string;
+  errorFields: string;
+  errorContact: string;
   copyright: string;
   behance: string;
   colophon: string;
@@ -26,7 +31,6 @@ export type ContactCopy = {
   langRu: string;
   langSep: string;
   langLabel: string;
-  briefFrom: string;
 };
 
 export const contact: { en: ContactCopy; ru: ContactCopy } = {
@@ -43,9 +47,11 @@ export const contact: { en: ContactCopy; ru: ContactCopy } = {
     fieldContact: "Contact (email or Telegram)",
     fieldAbout: "About the project",
     submit: "Send brief",
-    success:
-      "Thanks — your mail app should open. If it doesn’t, write to nucleusdesigncom@gmail.com.",
-    error: "Please leave a way to reach you.",
+    sending: "Sending…",
+    success: "Thanks — I’ll reply soon.",
+    error: `Couldn’t send. Please write to ${EMAIL}.`,
+    errorFields: "Please add your name, a way to reach you, and a note about the project.",
+    errorContact: "Use an email, or Telegram as @name or t.me/name.",
     copyright: "© 2026 Nikita — Nucleus Design",
     behance: "Behance",
     colophon: "Designed by hand in Figma. Built in code.",
@@ -57,7 +63,6 @@ export const contact: { en: ContactCopy; ru: ContactCopy } = {
     langRu: "RU",
     langSep: "/",
     langLabel: "Language",
-    briefFrom: "Brief from",
   },
   ru: {
     headerLeft: "06 — Контакты",
@@ -72,9 +77,11 @@ export const contact: { en: ContactCopy; ru: ContactCopy } = {
     fieldContact: "Контакт (почта или Telegram)",
     fieldAbout: "О проекте",
     submit: "Отправить бриф",
-    success:
-      "Спасибо — должно открыться почтовое приложение. Если нет, напишите на nucleusdesigncom@gmail.com.",
-    error: "Оставьте, пожалуйста, способ связаться.",
+    sending: "Отправка…",
+    success: "Спасибо — скоро отвечу.",
+    error: `Не удалось отправить. Напишите на ${EMAIL}.`,
+    errorFields: "Укажите имя, контакт и пару слов о проекте.",
+    errorContact: "Нужна почта или Telegram: @name или t.me/name.",
     copyright: "© 2026 Nikita — Nucleus Design",
     behance: "Behance",
     colophon: "Нарисовано вручную в Figma. Собрано кодом.",
@@ -86,6 +93,5 @@ export const contact: { en: ContactCopy; ru: ContactCopy } = {
     langRu: "RU",
     langSep: "/",
     langLabel: "Язык",
-    briefFrom: "Brief from",
   },
 };
