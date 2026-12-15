@@ -43,6 +43,8 @@ type Opts = {
   getProgress: () => HTMLElement | null;
   getArrow: () => HTMLElement | null;
   wordCount: number;
+  /** Rebuild the pin when the headline is re-split for another language. */
+  lang: string;
   onProgress?: (progress: number) => void;
 };
 
@@ -54,6 +56,7 @@ export function useManifestoScroll({
   getProgress,
   getArrow,
   wordCount,
+  lang,
   onProgress,
 }: Opts) {
   const bobTween = useRef<gsap.core.Tween | null>(null);
@@ -69,9 +72,22 @@ export function useManifestoScroll({
 
     let cancelled = false;
 
+    const killSectionTriggers = () => {
+      ScrollTrigger.getAll().forEach((st) => {
+        const trigger = st.trigger;
+        if (
+          trigger === section ||
+          (trigger instanceof Element && section.contains(trigger))
+        ) {
+          st.kill();
+        }
+      });
+    };
+
     const setup = async () => {
       await document.fonts.ready;
       if (cancelled) return;
+      killSectionTriggers();
 
       const frame = getFrame();
       if (!frame) return;
@@ -292,9 +308,7 @@ export function useManifestoScroll({
       bobTween.current?.kill();
       bobTween.current = null;
       cleanup?.();
-      ScrollTrigger.getAll().forEach((st) => {
-        if (st.trigger === section) st.kill();
-      });
+      killSectionTriggers();
     };
   }, [
     sectionRef,
@@ -304,5 +318,6 @@ export function useManifestoScroll({
     getProgress,
     getArrow,
     wordCount,
+    lang,
   ]);
 }

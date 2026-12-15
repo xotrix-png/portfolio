@@ -343,6 +343,7 @@ export const dictionary: Record<Lang, Dictionary> = {
     mBottomRight: "02 — Избранные работы, 3 проекта",
     mBottomRightMobile: "3 проекта",
     mLensPill: "( читать ближе ) ×1.16",
-    mBreakBefore: [],
+    // Six lines, same beats as EN, inside the 1436px column.
+    mBreakBefore: [4, 9, 13, 20, 26],
   },
 };

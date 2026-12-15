@@ -290,6 +290,7 @@ export function Manifesto() {
     getProgress,
     getArrow,
     wordCount: N,
+    lang,
   });
 
   const onWorkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -523,12 +524,13 @@ export function Manifesto() {
 
           <h2
             ref={textBlockRef}
-            className={`${styles.a} ${styles.textBlock}`}
+            className={`${styles.a} ${styles.textBlock}${isRu ? ` ${styles.textRu}` : ""}`}
             data-m="text"
             data-lens="text"
             data-cursor="text-lens"
           >
             <WordSpans
+              key={lang}
               words={words}
               lang={lang}
               mobile={false}
@@ -544,8 +546,12 @@ export function Manifesto() {
             aria-hidden
           >
             <div className={styles.textLensGlass} />
-            <div className={styles.textLensClone} data-lens-clone>
+            <div
+              className={`${styles.textLensClone}${isRu ? ` ${styles.textRu}` : ""}`}
+              data-lens-clone
+            >
               <WordSpans
+                key={`${lang}-lens`}
                 words={words}
                 lang={lang}
                 mobile={false}
@@ -614,7 +620,13 @@ export function Manifesto() {
           </div>
 
           <h2 className={`${styles.a} ${styles.mTextBlock}`} data-m="text">
-            <WordSpans words={words} lang={lang} mobile refsArr={mWordRefs} />
+            <WordSpans
+              key={`${lang}-m`}
+              words={words}
+              lang={lang}
+              mobile
+              refsArr={mWordRefs}
+            />
           </h2>
 
           {/* eslint-disable-next-line react-hooks/refs */}

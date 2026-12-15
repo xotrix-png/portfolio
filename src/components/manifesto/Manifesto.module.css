@@ -251,11 +251,17 @@
   z-index: 8;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 600;
-  font-size: 94px;
+  font-size: var(--m-size, 94px);
   line-height: 0.97;
   letter-spacing: -0.035em;
   text-transform: uppercase;
   color: var(--ink);
+}
+
+/* Russian runs wider. Six lines stay inside the 1436px column, above the items. */
+.textRu {
+  --m-size: clamp(68px, 74px, 78px);
+  --m-em: clamp(82px, 88px, 94px);
 }
 
 .textLine {
@@ -302,7 +308,7 @@
   font-family: var(--font-fraunces), serif;
   font-style: italic;
   font-weight: 300;
-  font-size: 112px;
+  font-size: var(--m-em, 112px);
   line-height: 0.75;
   letter-spacing: -0.02em;
   font-variation-settings: "SOFT" 50, "opsz" 144;
@@ -324,7 +330,7 @@
   font-family: var(--font-fraunces), serif;
   font-style: italic;
   font-weight: 300;
-  font-size: 112px;
+  font-size: var(--m-em, 112px);
   line-height: 0.75;
   letter-spacing: -0.02em;
   font-variation-settings: "SOFT" 50, "opsz" 144;
@@ -587,7 +593,7 @@
   width: 100%;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 600;
-  font-size: 94px;
+  font-size: var(--m-size, 94px);
   line-height: 0.97;
   letter-spacing: -0.035em;
   text-transform: uppercase;
@@ -609,7 +615,7 @@
   font-family: var(--font-fraunces), serif;
   font-style: italic;
   font-weight: 300;
-  font-size: 112px;
+  font-size: var(--m-em, 112px);
   line-height: 0.75;
   letter-spacing: -0.02em;
   font-variation-settings: "SOFT" 50, "opsz" 144;
@@ -623,7 +629,7 @@
   font-family: var(--font-fraunces), serif;
   font-style: italic;
   font-weight: 300;
-  font-size: 112px;
+  font-size: var(--m-em, 112px);
   line-height: 0.75;
   letter-spacing: -0.02em;
   font-variation-settings: "SOFT" 50, "opsz" 144;
