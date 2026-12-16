@@ -231,7 +231,7 @@ a.oxLink b {
   font-family: var(--font-jetbrains), monospace;
   font-style: normal;
   font-weight: 400;
-  font-size: 15px;
+  font-size: max(15px, var(--text-floor));
   letter-spacing: var(--mono-track);
   color: var(--body-soft);
   margin-left: 10px;
@@ -358,7 +358,7 @@ a.oxLink b {
 }
 
 .nudge.linkIndex {
-  font-size: 17px;
+  font-size: max(17px, var(--text-floor));
 }
 
 a.linkIndex,
@@ -377,7 +377,7 @@ a.linkIndex,
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 300;
   color: var(--ox);
-  font-size: 23px;
+  font-size: max(23px, var(--text-floor));
   line-height: 0;
   margin-right: 0.28em;
   vertical-align: -0.12em;
@@ -432,7 +432,7 @@ a.linkIndex,
 
 .idxNum {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 14px;
+  font-size: max(14px, var(--text-floor));
   font-weight: 400;
   letter-spacing: var(--mono-track);
   color: var(--ox);
@@ -468,7 +468,7 @@ a.linkIndex,
 
 .meta {
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 17px;
+  font-size: max(17px, var(--text-floor));
   font-weight: 400;
   line-height: var(--body-sm-lh);
   color: var(--body-soft);
@@ -674,12 +674,14 @@ a.linkIndex,
   line-height: 0.9;
   text-transform: uppercase;
   color: var(--ink);
-  overflow-wrap: break-word;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .mNiche {
   margin-top: 6px;
-  font-size: 22px;
+  font-size: max(22px, var(--text-floor));
   line-height: 1.1;
   color: var(--ink);
   text-transform: lowercase;
@@ -701,7 +703,7 @@ a.linkIndex,
 }
 
 .mSpec .specVal {
-  font-size: 15px;
+  font-size: max(15px, var(--text-floor));
 }
 
 .mLinks {
@@ -744,13 +746,15 @@ a.linkIndex,
   line-height: 0.95;
   text-transform: uppercase;
   color: var(--ink);
-  overflow-wrap: break-word;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .mItemNiche {
   margin-top: 4px;
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 17px;
+  font-size: max(17px, var(--text-floor));
   line-height: var(--body-sm-lh);
   color: var(--body-soft);
 }

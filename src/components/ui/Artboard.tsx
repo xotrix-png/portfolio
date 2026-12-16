@@ -3,6 +3,7 @@
 import { useCallback, useLayoutEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { applyTypeFloor } from "@/lib/typeFloor";
 import styles from "./Artboard.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -77,6 +78,7 @@ export function Artboard({
     outer.style.height = nextH;
     frame.style.transform = `scale(${scale})`;
     frame.style.transformOrigin = "top left";
+    applyTypeFloor(frame, scale, "desktop");
 
     if (heightChanged) scheduleRefresh();
   }, [w, h]);
@@ -104,6 +106,7 @@ export function Artboard({
       ref={frameRef}
       className={styles.frame}
       data-cursor-frame=""
+      data-type-frame=""
       style={{ width: w, height: h }}
     >
       {children}

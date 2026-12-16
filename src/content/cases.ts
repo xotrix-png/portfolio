@@ -1,6 +1,8 @@
 // src/content/cases.ts — single source of truth for Work. New case = one object here + two cover files.
 // Do not hard-code project names anywhere in the Work components.
 
+import { ecommerceHyphenDeep, ruTypografDeep } from "@/lib/ruTypograf";
+
 export type Case = {
   slug: string;
   title: string; // brand name, never translated
@@ -16,7 +18,7 @@ export type Case = {
   ru: { niche: string; scope: string[]; built: string; caption: string };
 };
 
-export const cases: Case[] = [
+const caseList: Case[] = [
   {
     slug: "monterre",
     title: "Montérre",
@@ -90,3 +92,9 @@ export const cases: Case[] = [
     },
   },
 ];
+
+export const cases: Case[] = caseList.map((item) => ({
+  ...item,
+  en: ecommerceHyphenDeep(item.en),
+  ru: ruTypografDeep(item.ru),
+}));

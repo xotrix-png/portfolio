@@ -1,7 +1,7 @@
 .link {
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
-  font-size: 21px;
+  font-size: max(21px, var(--text-floor));
   color: var(--ink);
   display: inline-flex;
   align-items: baseline;

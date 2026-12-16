@@ -1,3 +1,5 @@
+import { localize } from "@/lib/ruTypograf";
+
 export type TextRun = { text: string; em?: boolean };
 
 export type WorkCopy = {
@@ -55,7 +57,7 @@ export type WorkCopy = {
   lensPillIndexAfter: string;
 };
 
-export const work: { en: WorkCopy; ru: WorkCopy } = {
+export const work: { en: WorkCopy; ru: WorkCopy } = localize({
   en: {
     headerLeft: "02 — Selected work",
     headerCenter: "Nikita — Portfolio, Vol. 01",
@@ -122,7 +124,7 @@ export const work: { en: WorkCopy; ru: WorkCopy } = {
     introA2After: ".",
     figCaptionPrefix: "Фиг. 03.",
     figCaptionRest: " — ",
-    figHint: "растр — наведи, чтобы проявить",
+    figHint: "растр — наведите, чтобы проявить",
     figHintOn: "проявлено — полный цвет",
     specNiche: "Ниша",
     specScope: "Состав работ",
@@ -135,11 +137,11 @@ export const work: { en: WorkCopy; ru: WorkCopy } = {
     comingSoon: "(скоро)",
     conceptTag: "концепт-проект",
     footerBLeftLead: "Далее —",
-    footerBRightBefore: "( листай ) — затем ",
+    footerBRightBefore: "( листайте ) — затем ",
     footerBRightLink: "/ все работы (03)",
     footerCLeftLead: "Далее —",
     footerCLeftLink: "/ все работы (03)",
-    footerCRight: "( листай ) — полный список",
+    footerCRight: "( листайте ) — полный список",
     titleD: [{ text: "Все " }, { text: "работы", em: true }],
     introD1: "Полный список. Новые кейсы появляются здесь первыми —",
     introD2: "избранные получают ещё и разворот выше.",
@@ -152,7 +154,7 @@ export const work: { en: WorkCopy; ru: WorkCopy } = {
     ghostNiche: "Следующий кейс — место свободно",
     ghostScope: "Бренд · Сайт · Магазин",
     ghostLink: "Обсудить проект",
-    hint: "наведи на строку — линза покажет обложку",
+    hint: "наведите на строку — линза покажет обложку",
     discuss: "Обсудить проект",
     footerDFeatured: "Избранное:",
     footerDIndex: "· всего:",
@@ -160,8 +162,8 @@ export const work: { en: WorkCopy; ru: WorkCopy } = {
     footerDNext: "( 03 — Услуги ) далее ↓",
     titleSlash: "/",
     doneName: "Nikita",
-    lensPillCover: "( наведи ) проявляется — ×1.1",
+    lensPillCover: "( наведите ) проявляется — ×1.1",
     lensPillIndexBefore: "( превью )",
     lensPillIndexAfter: "— открыть ↗",
   },
-};
+});

@@ -1,3 +1,5 @@
+import { localize } from "@/lib/ruTypograf";
+
 export type TextRun = { text: string; em?: boolean };
 
 export type ProcessStep = {
@@ -26,7 +28,7 @@ export type ProcessCopy = {
   steps: ProcessStep[];
 };
 
-export const process: { en: ProcessCopy; ru: ProcessCopy } = {
+export const process: { en: ProcessCopy; ru: ProcessCopy } = localize({
   en: {
     headerLeft: "04 — Process",
     headerCenter: "Nikita — Portfolio, Vol. 01",
@@ -89,9 +91,9 @@ export const process: { en: ProcessCopy; ru: ProcessCopy } = {
     youGetLabel: "( Вы получаете )",
     footerRight: "( 05 — Обо мне ) далее ↓",
     footerRightMobile: "( 05 — Обо мне ) ↓",
-    cursorLabel: "тяни ↔",
-    swipe: "листай →",
-    swipeBoth: "← листай →",
+    cursorLabel: "тяните ↔",
+    swipe: "листайте →",
+    swipeBoth: "← листайте →",
     bullet: "●",
     arrow: "→",
     carousel: "карусель",
@@ -132,4 +134,4 @@ export const process: { en: ProcessCopy; ru: ProcessCopy } = {
       },
     ],
   },
-};
+});

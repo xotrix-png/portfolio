@@ -28,6 +28,7 @@ import {
   safeAreaTop,
 } from "@/lib/breakpoints";
 import { dictionary } from "@/lib/dictionary";
+import { applyTypeFloor } from "@/lib/typeFloor";
 import styles from "./Hero.module.css";
 
 const DESKTOP = {
@@ -189,6 +190,7 @@ export function Hero() {
       : vw / artboard.current.w;
     scaleRef.current = scale;
     const safeTop = mobile ? safeAreaTop() : 0;
+    applyTypeFloor(frame, scale, mobile ? "mobile" : "desktop");
     if (mobile) frame.style.height = "auto";
     const layoutH = mobile ? frame.offsetHeight : artboard.current.h;
     heroRef.current.style.height = `${layoutH * scale + safeTop}px`;
@@ -658,7 +660,7 @@ export function Hero() {
     <div
       className={styles.langToggle}
       role="group"
-      aria-label="Language"
+      aria-label={t.langLabel}
       data-lang-id={id}
     >
       <button
@@ -696,6 +698,7 @@ export function Hero() {
           ref={desktopFrameRef}
           className={`${styles.frame} ${styles.desktop}`}
           data-cursor-frame="hero-desktop"
+          data-type-frame=""
           data-photo-l={DESKTOP.photoL}
           data-photo-t={DESKTOP.photoT}
         >
@@ -981,6 +984,7 @@ export function Hero() {
           ref={mobileFrameRef}
           className={`${styles.frame} ${styles.mobile}`}
           data-cursor-frame="hero-mobile"
+          data-type-frame=""
           data-photo-l={MOBILE.photoL}
           data-photo-t={MOBILE.photoT}
         >

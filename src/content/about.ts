@@ -1,3 +1,5 @@
+import { localize } from "@/lib/ruTypograf";
+
 export type TextRun = { text: string; em?: boolean };
 
 export type AboutCopy = {
@@ -18,7 +20,7 @@ export type AboutCopy = {
   footerRight: string;
 };
 
-export const about: { en: AboutCopy; ru: AboutCopy } = {
+export const about: { en: AboutCopy; ru: AboutCopy } = localize({
   en: {
     headerLeft: "05 — About",
     headerCenter: "Nikita — Portfolio, Vol. 01",
@@ -76,9 +78,9 @@ export const about: { en: AboutCopy; ru: AboutCopy } = {
         { text: "." },
       ],
     ],
-    figCaption: "Фиг. 06 — наведи, чтобы проявить",
+    figCaption: "Фиг. 06 — наведите, чтобы проявить",
     figCaptionOn: "Фиг. 06 — проявлено под линзой",
-    figCaptionTouch: "Фиг. 06 — нажми, чтобы проявить",
+    figCaptionTouch: "Фиг. 06 — нажмите, чтобы проявить",
     figCaptionTouchOn: "Фиг. 06 — проявлено",
     offScreen: "( Вне экрана )",
     pets: [
@@ -91,4 +93,4 @@ export const about: { en: AboutCopy; ru: AboutCopy } = {
     footerLeft: "Nikita — дизайнер и разработчик",
     footerRight: "( 06 — Контакты ) далее ↓",
   },
-};
+});

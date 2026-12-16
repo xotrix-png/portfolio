@@ -2,14 +2,16 @@ import type { ReactNode } from "react";
 import styles from "./PageChrome.module.css";
 
 function withOxParens(text: string): ReactNode {
-  const match = text.match(/^\(\s*([\s\S]*?)\s*\)\s*([\s\S]*)$/);
+  const match = text.match(/^\(\s*([\s\S]*?)\s*\)(\s*)([\s\S]*)$/);
   if (!match) return text;
+  const gap = match[2].length > 0 ? " " : "";
   return (
     <>
       <span className={styles.ox}>( </span>
       {match[1]}
       <span className={styles.ox}> )</span>
-      {match[2]}
+      {gap}
+      {match[3].trimStart()}
     </>
   );
 }

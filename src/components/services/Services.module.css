@@ -161,7 +161,7 @@
 }
 
 .rowNum {
-  font-size: 14px;
+  font-size: max(14px, var(--text-floor));
   color: var(--ox);
 }
 
@@ -297,6 +297,9 @@
   display: flex;
   gap: 12px;
   color: var(--ink);
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .includedList li::before {
@@ -325,9 +328,12 @@
   font-size: var(--mono-sm);
   letter-spacing: var(--mono-sm-track);
   color: var(--body-soft);
-  width: 64px;
+  width: auto;
+  min-width: 64px;
   text-transform: uppercase;
   flex-shrink: 0;
+  hyphens: none;
+  white-space: nowrap;
 }
 
 .chip {
@@ -353,7 +359,7 @@
 .flowArrow {
   margin-left: 76px;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 14px;
+  font-size: max(14px, var(--text-floor));
   color: var(--body-soft);
 }
 
@@ -377,7 +383,7 @@
 
 .nextLink {
   margin-top: 22px;
-  font-size: 21px;
+  font-size: max(21px, var(--text-floor));
 }
 
 .bodyCol {
@@ -443,7 +449,7 @@
   font-style: italic;
   font-weight: 300;
   font-variation-settings: "SOFT" 50, "opsz" 144;
-  font-size: 19px;
+  font-size: max(19px, var(--text-floor));
   line-height: 1.1;
   color: var(--ink);
 }
@@ -523,7 +529,14 @@
   color: var(--ink);
   min-width: 0;
   white-space: normal;
-  overflow-wrap: break-word;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+/* Longest RU word (МНОГОСТРАНИЧНЫЕ) stays whole. ~25px by 390, full size once it fits. */
+.section.ru .mRowName {
+  font-size: clamp(21px, 6.5vw, 31px);
 }
 
 .mRowName em {
@@ -531,9 +544,13 @@
   margin-left: 0.18em;
 }
 
+.section.ru .mRowName em {
+  font-size: 1.13em;
+}
+
 .mRowLiner {
   grid-column: 2 / 3;
-  font-size: 14px;
+  font-size: max(14px, var(--text-floor));
   line-height: var(--body-sm-lh);
   color: var(--body-soft);
   font-weight: 400;
@@ -577,23 +594,23 @@
 }
 
 .mRowBody h6 {
-  font-size: 11px;
+  font-size: max(11px, var(--text-floor));
   margin-bottom: 8px;
 }
 
 .mRowBody .includedList li {
-  font-size: 15px;
+  font-size: max(15px, var(--text-floor));
   padding: 6px 0;
 }
 
 .mRowBody .chip {
-  font-size: 14px;
+  font-size: max(14px, var(--text-floor));
   padding: 5px 10px;
 }
 
 .mRowBody .stepKey {
-  width: 48px;
-  font-size: 11px;
+  width: auto;
+  font-size: max(12px, var(--text-floor));
 }
 
 .mRowBody .flowArrow {
@@ -605,7 +622,7 @@
 }
 
 .mRowBody .nextSerif {
-  font-size: 19px;
+  font-size: max(19px, var(--text-floor));
 }
 
 .mRowBody .nextLink {
@@ -626,7 +643,7 @@
 
 .mFoot {
   margin: 0;
-  font-size: 11px;
+  font-size: max(11px, var(--text-floor));
   line-height: 1.7;
 }
 
@@ -635,7 +652,7 @@
   align-items: center;
   min-height: 44px;
   margin: 0;
-  font-size: 11px;
+  font-size: max(11px, var(--text-floor));
   flex-shrink: 0;
 }
 

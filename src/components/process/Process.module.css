@@ -110,7 +110,7 @@
 
 .num {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 15px;
+  font-size: max(15px, var(--text-floor));
   font-weight: 400;
   letter-spacing: var(--mono-track);
   color: var(--acc);
@@ -337,7 +337,7 @@
 
 .url {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 9px;
+  font-size: max(9px, var(--text-floor));
   letter-spacing: 0.06em;
   text-transform: none;
   fill: currentColor;
@@ -410,7 +410,7 @@
 
 .mobile .num,
 .mobile .getLabel {
-  font-size: 11px;
+  font-size: max(11px, var(--text-floor));
 }
 
 .mobile .sketch {
@@ -423,6 +423,9 @@
 .mobile .name {
   margin-top: 20px;
   font-size: 38px;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .mobile .name em {
@@ -431,7 +434,7 @@
 
 .mobile .desc {
   margin-top: 10px;
-  font-size: 15px;
+  font-size: max(15px, var(--text-floor));
 }
 
 .mobile .get {
@@ -440,7 +443,7 @@
 
 .mobile .getValue {
   margin-top: 5px;
-  font-size: 23px;
+  font-size: max(23px, var(--text-floor));
 }
 
 .mobile .frameActive {
@@ -450,7 +453,7 @@
 .swipe {
   margin: 2px 0 0;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: max(11px, var(--text-floor));
   font-weight: 400;
   letter-spacing: var(--mono-track);
   text-transform: uppercase;
@@ -468,7 +471,7 @@
 
 .mProgress {
   position: static;
-  font-size: 11px;
+  font-size: max(11px, var(--text-floor));
 }
 
 .mProgress .bar {
@@ -479,7 +482,7 @@
 .mNext {
   margin: 0;
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: max(11px, var(--text-floor));
   font-weight: 400;
   letter-spacing: var(--mono-track);
   text-transform: uppercase;

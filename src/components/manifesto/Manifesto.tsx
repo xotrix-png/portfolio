@@ -19,6 +19,7 @@ import {
   mobileArtboardScale,
 } from "@/lib/breakpoints";
 import { scrollToId } from "@/lib/lenis";
+import { applyTypeFloor } from "@/lib/typeFloor";
 import { useManifestoScroll } from "./useManifestoScroll";
 import styles from "./Manifesto.module.css";
 
@@ -217,19 +218,29 @@ export function Manifesto() {
     const scale = mobile ? mobileArtboardScale(vw, ab.w) : vw / ab.w;
     scaleRef.current = scale;
     section.style.width = "100%";
-    section.style.height = `${ab.h * scale}px`;
     const frame = mobile ? mobileRef.current : desktopRef.current;
     const other = mobile ? desktopRef.current : mobileRef.current;
+    let frameH = ab.h;
     if (frame) {
       const offset = mobile ? mobileArtboardOffset(vw, ab.w, scale) : 0;
       frame.style.transform = offset
         ? `translate3d(${offset}px,0,0) scale(${scale})`
         : `scale(${scale})`;
       frame.style.transformOrigin = "top left";
+      applyTypeFloor(frame, scale, mobile ? "mobile" : "desktop");
+      if (mobile) {
+        frame.style.height = "auto";
+        frameH = Math.max(ab.h, Math.ceil(frame.scrollHeight));
+        frame.style.height = `${frameH}px`;
+      }
     }
-    if (other) other.style.transform = "none";
+    if (other) {
+      other.style.transform = "none";
+      other.style.height = "";
+    }
+    section.style.height = `${frameH * scale}px`;
     syncTextLensRect();
-  }, [syncTextLensRect]);
+  }, [syncTextLensRect, isRu]);
 
   useLayoutEffect(() => {
     measure();
@@ -403,6 +414,7 @@ export function Manifesto() {
           ref={desktopRef}
           className={`${styles.frame} ${styles.desktop}`}
           data-cursor-frame="manifesto-desktop"
+          data-type-frame=""
         >
           <div
             className={styles.rule}
@@ -452,7 +464,7 @@ export function Manifesto() {
               <Image
                 className={styles.figHalftone}
                 src="/img/manifesto-fig-halftone.webp"
-                alt="Fig. 02 — the hand that draws every layout"
+                alt={t.mFigAlt}
                 width={800}
                 height={1000}
                 sizes={desktopSizes("260px")}
@@ -599,6 +611,7 @@ export function Manifesto() {
         <div
           ref={mobileRef}
           className={`${styles.frame} ${styles.mobile}${isRu ? ` ${styles.mobileRu}` : ""}`}
+          data-type-frame=""
         >
           <div
             className={styles.rule}

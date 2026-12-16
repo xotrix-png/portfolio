@@ -156,7 +156,7 @@
 }
 
 .dLinks a {
-  font-size: 22px;
+  font-size: max(22px, var(--text-floor));
 }
 
 .dForm {
@@ -219,7 +219,7 @@
   color: var(--ink);
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 400;
-  font-size: 22px;
+  font-size: max(22px, var(--text-floor));
   letter-spacing: -0.015em;
   padding: 8px 0 12px;
   caret-color: var(--ox);
@@ -253,7 +253,7 @@ textarea.field {
   color: var(--ink);
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
-  font-size: 22px;
+  font-size: max(22px, var(--text-floor));
   letter-spacing: 0;
   text-transform: none;
 }
@@ -337,7 +337,7 @@ textarea.field {
 
 .footRow .behance,
 .mFoot .behance {
-  font-size: 15px;
+  font-size: max(15px, var(--text-floor));
 }
 
 .behance b {
@@ -447,6 +447,15 @@ textarea.field {
   margin-top: 84px;
 }
 
+/* «НАПИШИТЕ» is longer than the English line. Shrink only until the word fits. */
+.ru .mTitle h2 {
+  font-size: clamp(46px, 14.4vw, 64px) !important;
+}
+
+.ru .mTitle h2 em {
+  font-size: 1.1875em !important;
+}
+
 .mTitle .word:last-child {
   display: block;
 }
@@ -460,14 +469,14 @@ textarea.field {
 }
 
 .mPill .pillText {
-  font-size: 11px;
+  font-size: max(11px, var(--text-floor));
 }
 
 .mLead {
   margin: 28px 0 0;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 400;
-  font-size: 20px;
+  font-size: max(20px, var(--text-floor));
   line-height: var(--body-sm-lh);
   letter-spacing: -0.012em;
   color: var(--ink);
@@ -482,7 +491,7 @@ textarea.field {
 }
 
 .mLinks a {
-  font-size: 18px;
+  font-size: max(18px, var(--text-floor));
   min-height: 44px;
   align-items: center;
   max-width: 100%;
@@ -493,7 +502,7 @@ textarea.field {
 }
 
 .mobile .field {
-  font-size: 17px;
+  font-size: max(17px, var(--text-floor));
 }
 
 .mobile textarea.field {
@@ -507,7 +516,7 @@ textarea.field {
 .mobile .submit {
   align-items: center;
   min-height: 44px;
-  font-size: 18px;
+  font-size: max(18px, var(--text-floor));
 }
 
 .mFootRule {
@@ -541,7 +550,7 @@ textarea.field {
 
 .mFoot .colophon {
   margin-top: 14px;
-  font-size: 17px;
+  font-size: max(17px, var(--text-floor));
   white-space: normal;
   max-width: 100%;
 }

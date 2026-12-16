@@ -429,7 +429,7 @@
   color: var(--ox);
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 300;
-  font-size: 18px;
+  font-size: max(18px, var(--text-floor));
   line-height: 1;
   transition: transform 0.3s ease;
 }
@@ -442,7 +442,7 @@
   margin-top: 12px;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 600;
-  font-size: 22px;
+  font-size: max(22px, var(--text-floor));
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--ink);
@@ -468,7 +468,7 @@
 .itText {
   margin-top: 8px;
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 17.5px;
+  font-size: max(17.5px, var(--text-floor));
   line-height: 1.45;
   color: var(--body-soft);
   opacity: var(--it-op, 1);
@@ -523,7 +523,7 @@
   z-index: 6;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
-  font-size: 20px;
+  font-size: max(20px, var(--text-floor));
   color: var(--ink);
   display: inline-flex;
   align-items: baseline;
@@ -695,12 +695,14 @@
 
 .mobileRu .mTextBlock {
   font-size: 27px;
-  line-height: 0.98;
+  line-height: 1.5;
 }
 
 .mobileRu .mEm,
 .mobileRu .mSer {
   font-size: 32px;
+  line-height: 1.45;
+  vertical-align: baseline;
 }
 
 .mobileRu .mIt {
@@ -708,7 +710,7 @@
 }
 
 .mobileRu .mItText {
-  font-size: 13px;
+  font-size: max(13px, var(--text-floor));
   line-height: 1.35;
 }
 
@@ -832,7 +834,7 @@
   margin-top: 6px;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 600;
-  font-size: 16px;
+  font-size: max(16px, var(--text-floor));
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--ink);
@@ -842,7 +844,7 @@
   font-family: var(--font-fraunces), serif;
   font-style: italic;
   font-weight: 300;
-  font-size: 19px;
+  font-size: max(19px, var(--text-floor));
   letter-spacing: -0.01em;
   color: var(--ox);
   text-transform: none;
@@ -856,7 +858,7 @@
 .mItText {
   margin-top: 3px;
   font-family: var(--font-inter-tight), sans-serif;
-  font-size: 13.5px;
+  font-size: max(13.5px, var(--text-floor));
   line-height: 1.4;
   color: var(--body-soft);
 }
@@ -894,7 +896,7 @@
   z-index: 6;
   font-family: var(--font-inter-tight), sans-serif;
   font-weight: 500;
-  font-size: 16px;
+  font-size: max(16px, var(--text-floor));
   color: var(--ink);
   display: inline-flex;
   align-items: baseline;

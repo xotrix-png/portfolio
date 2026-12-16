@@ -293,7 +293,11 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" ref={rootRef} className={styles.section}>
+    <section
+      id="contact"
+      ref={rootRef}
+      className={lang === "ru" ? `${styles.section} ${styles.ru}` : styles.section}
+    >
       <div className={styles.sr} aria-live="polite" ref={liveRef} />
 
       <Artboard as="div" className={styles.desk}>

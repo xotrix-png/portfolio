@@ -1,3 +1,5 @@
+import { ecommerceHyphenDeep, ruTypografDeep } from "./ruTypograf";
+
 export type Lang = "en" | "ru";
 
 export type ManifestoWord = {
@@ -90,6 +92,8 @@ export type Dictionary = {
   mBottomRight: string;
   mBottomRightMobile: string;
   mLensPill: string;
+  langLabel: string;
+  mFigAlt: string;
   /** Word indices that start a new line (after previous word). Empty = natural wrap. */
   mBreakBefore: number[];
 };
@@ -219,6 +223,8 @@ export const dictionary: Record<Lang, Dictionary> = {
     mBottomRight: "02 — Selected work, 03 projects",
     mBottomRightMobile: "03 projects",
     mLensPill: "( read closer ) ×1.16",
+    langLabel: "Language",
+    mFigAlt: "Fig. 02 — the hand that draws every layout",
     // Lines: DRAWN by hand | … NO AI | … myself: IN | … CLEAN | CODE. One… FIRST | SKETCH…
     mBreakBefore: [6, 13, 20, 26, 31],
   },
@@ -230,7 +236,7 @@ export const dictionary: Record<Lang, Dictionary> = {
     navAbout: "Обо мне",
     navContact: "Контакты",
     openFor: "Открыт к проектам",
-    letsTalk: "Давай поговорим",
+    letsTalk: "Давайте поговорим",
     pageIndex: "( 00 — Титул )",
     pageNum: "с. 01",
     vol: "Портфолио — т. 01 — 2026/27",
@@ -333,7 +339,7 @@ export const dictionary: Record<Lang, Dictionary> = {
     mItem2TitleA: "Tilda",
     mItem2Em: "и",
     mItem2TitleB: "Framer",
-    mItem2Text: "Быстрый запуск, и вам легко самому править и обновлять.",
+    mItem2Text: "Быстрый запуск, и вам легко самим править и обновлять.",
     mItem3Label: "Код",
     mItem3Title: "Своя",
     mItem3Em: "сборка",
@@ -343,7 +349,12 @@ export const dictionary: Record<Lang, Dictionary> = {
     mBottomRight: "02 — Избранные работы, 3 проекта",
     mBottomRightMobile: "3 проекта",
     mLensPill: "( читать ближе ) ×1.16",
+    langLabel: "Язык",
+    mFigAlt: "Фиг. 02 — рука, которая рисует каждый макет",
     // Six lines, same beats as EN, inside the 1436px column.
     mBreakBefore: [4, 9, 13, 20, 26],
   },
 };
+
+dictionary.en = ecommerceHyphenDeep(dictionary.en);
+dictionary.ru = ruTypografDeep(dictionary.ru);

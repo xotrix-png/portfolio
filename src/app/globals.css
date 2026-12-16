@@ -11,13 +11,16 @@
   --ink-card-text: #cfc9be;
   --ox-on-ink: #c46a60;
   --glass: #f2efe8;
-  /* Small type. Display headings stay on their own sizes. */
-  --mono-size: 13px;
+  /* Small type. Display headings stay on their own sizes.
+     --text-floor is 12px on unscaled mobile. Scaled frames set their own
+     (0px at desktop scale ≥ 1, so 1920 matches the design). */
+  --text-floor: 12px;
+  --mono-size: max(13px, var(--text-floor));
   --mono-track: 0.05em;
-  --mono-sm: 12px;
+  --mono-sm: max(12px, var(--text-floor));
   --mono-sm-track: 0.05em;
-  --mono-sup: 16px;
-  --body-sm: 18px;
+  --mono-sup: max(16px, var(--text-floor));
+  --body-sm: max(18px, var(--text-floor));
   --body-sm-lh: 1.45;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-inout: cubic-bezier(0.6, 0, 0.2, 1);
@@ -39,8 +42,18 @@
   --m-title-em: clamp(54px, 16vw, 78px);
   --m-body: clamp(16px, 4.5vw, 17.5px);
   --m-body-lh: 1.42;
-  --m-mono: clamp(9.5px, 2.6vw, 10px);
+  --m-mono: max(12px, var(--text-floor));
   --m-link: clamp(16px, 4.4vw, 18px);
+}
+
+/* Recompute type tokens against this frame's scale floor. */
+[data-type-frame] {
+  --text-floor: 0px;
+  --mono-size: max(13px, var(--text-floor));
+  --mono-sm: max(12px, var(--text-floor));
+  --mono-sup: max(16px, var(--text-floor));
+  --body-sm: max(18px, var(--text-floor));
+  --m-mono: max(12px, var(--text-floor));
 }
 
 *,
@@ -130,7 +143,33 @@ img {
 input,
 textarea,
 select {
-  font-size: 16px;
+  font-size: max(16px, var(--text-floor));
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li {
+  hyphens: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 :focus-visible {

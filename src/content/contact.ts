@@ -1,3 +1,4 @@
+import { localize } from "@/lib/ruTypograf";
 import { EMAIL } from "./links";
 
 export type TextRun = { text: string; em?: boolean };
@@ -33,7 +34,7 @@ export type ContactCopy = {
   langLabel: string;
 };
 
-export const contact: { en: ContactCopy; ru: ContactCopy } = {
+export const contact: { en: ContactCopy; ru: ContactCopy } = localize({
   en: {
     headerLeft: "06 — Contact",
     headerCenter: "Nikita — Portfolio, Vol. 01",
@@ -68,7 +69,7 @@ export const contact: { en: ContactCopy; ru: ContactCopy } = {
     headerLeft: "06 — Контакты",
     headerCenter: "Nikita — Портфолио, т. 01",
     headerRight: "с. 07",
-    title: [{ text: "Напиши " }, { text: "мне", em: true }],
+    title: [{ text: "Напишите " }, { text: "мне", em: true }],
     status: "Открыт к проектам — 1 кв. 2027",
     lead: "По вопросам брендинга, лендингов, многостраничных сайтов и e-commerce — пишите. Я сам проектирую и собираю.",
     emailLabel: "nucleusdesigncom@gmail.com",
@@ -94,4 +95,4 @@ export const contact: { en: ContactCopy; ru: ContactCopy } = {
     langSep: "/",
     langLabel: "Язык",
   },
-};
+});

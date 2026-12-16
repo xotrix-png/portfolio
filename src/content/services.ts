@@ -1,3 +1,5 @@
+import { localize } from "@/lib/ruTypograf";
+
 export type TextRun = { text: string; em?: boolean };
 
 export type ServiceRow = {
@@ -35,7 +37,7 @@ export type ServicesCopy = {
   rows: [ServiceRow, ServiceRow, ServiceRow, ServiceRow];
 };
 
-export const services: { en: ServicesCopy; ru: ServicesCopy } = {
+export const services: { en: ServicesCopy; ru: ServicesCopy } = localize({
   en: {
     headerLeft: "03 — Services",
     headerCenter: "Nikita — Portfolio, Vol. 01",
@@ -196,7 +198,7 @@ export const services: { en: ServicesCopy; ru: ServicesCopy } = {
           "Все ключевые страницы, десктоп и мобильная версия",
           "Анимации и переходы между страницами",
           "Сборка и запуск",
-          "Лёгкое редактирование: меняйте тексты и добавляйте страницы сами",
+          "Лёгкое редактирование: меняйте тексты и добавляйте страницы самостоятельно",
         ],
         secondLabel: "Сборка",
         secondChips: ["Tilda", "Framer", "Код"],
@@ -221,4 +223,4 @@ export const services: { en: ServicesCopy; ru: ServicesCopy } = {
       },
     ],
   },
-};
+});
