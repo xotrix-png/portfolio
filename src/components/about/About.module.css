@@ -278,6 +278,7 @@
   color: var(--body-soft);
   font-size: max(19px, var(--text-floor));
   line-height: 1.35;
+  font-weight: 500;
 }
 
 /* —— Narrow column —— */

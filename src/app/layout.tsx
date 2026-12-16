@@ -36,7 +36,7 @@ const jetbrainsMono = JetBrains_Mono({
 const cormorant = Cormorant_Garamond({
   subsets: ["latin", "cyrillic"],
   style: ["italic"],
-  weight: ["300"],
+  weight: ["300", "500"],
   variable: "--font-cormorant",
   display: "swap",
 });

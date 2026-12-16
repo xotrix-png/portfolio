@@ -74,7 +74,7 @@ export const about: { en: AboutCopy; ru: AboutCopy } = localize({
       ],
       [
         { text: "Вне экрана: два кота, новые города и работа, которую я " },
-        { text: "по-настоящему люблю", em: true },
+        { text: "по\u2011настоящему люблю", em: true },
         { text: "." },
       ],
     ],
@@ -85,7 +85,7 @@ export const about: { en: AboutCopy; ru: AboutCopy } = localize({
     offScreen: "( Вне экрана )",
     pets: [
       "31 октября — немного макияжа",
-      "Сиамка — главный арт-директор",
+      "Сиамка — главный арт\u2011директор",
       "Черепаховая — отдел контроля качества",
     ],
     linkBehance: "Behance",

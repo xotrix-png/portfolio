@@ -7,10 +7,15 @@
   line-height: 0.9;
   font-size: var(--ttl-size, 112px);
   color: var(--ink);
-  text-wrap: balance;
   hyphens: none;
   word-break: normal;
   overflow-wrap: normal;
+}
+
+@media (max-width: 900px) {
+  .ttl {
+    text-wrap: balance;
+  }
 }
 
 .ttl em {

@@ -167,9 +167,13 @@ h6 {
   overflow-wrap: normal;
 }
 
-p,
-li {
-  text-wrap: pretty;
+/* pretty evens short lines. Desktop (min-width 900) keeps the default wrap
+   so 1920 line breaks stay as they were before it was introduced. */
+@media (max-width: 900px) {
+  p,
+  li {
+    text-wrap: pretty;
+  }
 }
 
 :focus-visible {
