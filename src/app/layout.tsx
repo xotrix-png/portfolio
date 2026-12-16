@@ -41,15 +41,34 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const title = "Nucleus Design — Nikita, Designer & Developer";
+const description =
+  "Independent designer & developer. Branding, landing pages, multipage websites and e-commerce — from the first sketch to live code.";
+
 export const metadata: Metadata = {
-  title: "Nikita — Designer & Developer",
-  description:
-    "Independent designer and developer. Brands and websites that refuse to look like a template.",
+  metadataBase: new URL("https://portfolio-six-pi-47.vercel.app"),
+  title,
+  description,
   openGraph: {
-    title: "Nikita — Designer & Developer",
-    description:
-      "Independent designer and developer. Brands and websites that refuse to look like a template.",
     type: "website",
+    url: "/",
+    siteName: "Nucleus Design",
+    title,
+    description,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Nucleus Design — Nikita, designer & developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
   },
 };
 
